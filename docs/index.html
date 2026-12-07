@@ -3,302 +3,787 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From a sentence to a proof</title>
-<meta name="description" content="One discount, five moments: how I turn a sentence into a rule anyone can check.">
+<title>How I run product work</title>
+<meta name="description" content="Ten claims about how I work as a technical product manager. Make the call yourself, compare it with mine, and read the document behind it.">
+<link rel="canonical" href="https://mhghotbi.github.io/how-i-run-product/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mhghotbi.github.io/how-i-run-product/">
+<meta property="og:title" content="How I run product work">
+<meta property="og:description" content="Ten product calls. Make yours, then compare it with mine.">
+<meta property="og:image" content="https://mhghotbi.github.io/how-i-run-product/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="“Give this customer a better price.” One sentence, eleven decisions.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1d33'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23ffe070' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#f4f0e8;--ink:#141b24;--mute:#5b6572;--card:#fffdf9;--line:#e0d9cb;--accent:#0f766e;--soft:#dcece8;--full:#c2410c;--gold:#a16207}
-@media (prefers-color-scheme:dark){:root{--bg:#0e131a;--ink:#eef1f4;--mute:#97a3b1;--card:#171f29;--line:#2a3542;--accent:#4fd1c5;--soft:#15343a;--full:#fb8a5c;--gold:#eab354}}
+@font-face{font-family:Instrument;src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+:root{color-scheme:light dark;--bg:#f3f6f9;--card:#fff;--ink:#0f1d33;--mute:#526079;--line:#d0d8e2;--pen:#2146c7;--mark:#ffe070;--onmark:#0f1d33;--full:#b4442a}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1422;--card:#131e31;--ink:#e9eef6;--mute:#9dabc2;--line:#2a3850;--pen:#94b3ff;--mark:#f3cf55;--full:#ff9475}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
-html[lang=fa] body{font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif;line-height:1.9}
-main{max-width:640px;margin:0 auto;padding:20px 20px 56px}
-button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px}
-button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-button:disabled{opacity:.35;cursor:default}
-h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
-html[lang=fa] h1,html[lang=fa] h2{font-family:inherit;line-height:1.5}
-h1{font-size:clamp(36px,10vw,58px);letter-spacing:-.02em}
-html[lang=fa] h1{letter-spacing:0}
-h2{font-size:25px;margin-bottom:8px}
-section{margin-top:56px}
-p{margin:0 0 12px}
-code{font:600 .8em ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;background:var(--soft);color:var(--accent);border-radius:6px;padding:2px 7px;white-space:nowrap}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Instrument,Vazirmatn,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html[lang=fa] body{line-height:1.95}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+a{color:var(--pen);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:4px}
+.why:focus{outline:none}
+code,pre{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+code{font-size:.84em;color:var(--pen);white-space:nowrap}
 .mute{color:var(--mute)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
-.top button{border-radius:999px;padding:5px 16px}
-.hero{margin-top:44px}
-.said{display:inline-block;font-style:italic;background:var(--card);border:1px solid var(--line);border-radius:18px;border-end-start-radius:4px;padding:10px 18px;margin-bottom:22px}
-.arrow{color:var(--gold)}
-h1 em{font-style:normal;color:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
-.choices button{display:flex;flex-direction:column;align-items:center;line-height:1.4;padding:12px 6px}
-.choices b{font-size:24px}
-.choices span{font-size:13px;color:var(--mute)}
-.choices button[aria-pressed=true]{border:2px solid var(--ink)}
-.choices button.right{background:var(--soft);border:2px solid var(--accent)}
-#answer{margin:14px 0 0}
-#answer:empty{margin:0}
-.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:18px}
-.dots button{border:0;border-radius:99px;height:22px;padding:0;background:linear-gradient(var(--line),var(--line)) center/100% 5px no-repeat}
-.dots button.past{background-image:linear-gradient(var(--accent),var(--accent))}
-.dots button[aria-current=step]{background-image:linear-gradient(var(--ink),var(--ink));background-size:100% 9px}
-.when{font-weight:700;margin:0}
-.pay{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:86px}
-.pay b{font:700 62px/1.35 Georgia,serif;font-variant-numeric:tabular-nums}
-html[lang=fa] .pay b{font-family:inherit;font-size:52px}
-.pay s{color:var(--mute)}
-.meter{position:relative;height:30px;margin:30px 0 8px;background:var(--bg);border-radius:8px}
-.meter i{position:absolute;top:0;bottom:0;transition:inset-inline-start .6s,width .6s}
-#before{inset-inline-start:0;background:var(--accent);opacity:.35;border-start-start-radius:8px;border-end-start-radius:8px}
-#disc{background:var(--accent)}
-#list{background:repeating-linear-gradient(45deg,var(--full) 0 5px,transparent 5px 8px)}
-#cap{position:absolute;top:-8px;bottom:-8px;width:3px;margin-inline-start:-2px;background:var(--ink);transition:inset-inline-start .6s}
-#cap span{position:absolute;bottom:100%;inset-inline-end:0;white-space:nowrap;font-size:13px;font-weight:700}
-.legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;min-height:34px;margin:14px 0 0}
-.chip{font-size:14px;font-weight:600;border-radius:8px;padding:2px 10px;border:1.5px solid var(--accent);color:var(--accent)}
-.chip.full{border-color:var(--full);color:var(--full)}
-.rule{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px;min-height:6.5em}
-.nav{display:flex;justify-content:space-between;margin-top:6px}
-.nav .go{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600;padding-inline:26px}
-.trace{list-style:none;padding:0;margin:18px 0 0}
-.trace li{position:relative;border-inline-start:2px solid var(--accent);padding:0 18px 18px;margin-inline-start:6px}
-.trace li::before{content:"";position:absolute;inset-inline-start:-7px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-.trace li:last-child{border-color:transparent;padding-bottom:0}
-.trace b{display:block;font-size:13px;color:var(--mute);font-weight:600}
-.steps{list-style:none;padding:0;margin:18px 0 0;counter-reset:s;border-top:1px solid var(--line)}
-.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--line);padding:14px 0}
-.steps li::before{content:counter(s);grid-row:span 2;font:700 28px/1.2 Georgia,serif;color:var(--gold)}
-html[lang=fa] .steps li::before{content:counter(s,persian);font-family:inherit}
-.steps span{color:var(--mute)}
-footer{margin-top:48px}
-footer a{display:block;text-align:center;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none;border-radius:14px;padding:15px;margin-top:20px}
-footer .sig{font-size:14px;color:var(--mute);text-align:center;margin-top:18px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;border-radius:8px;padding:11px 20px}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.alt:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* top bar: the ten ticks are the whole scoreboard */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg)}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:52px}
+.bar b{font-weight:600}
+#tally{margin-inline-start:auto;font-size:14px;color:var(--mute)}
+.bar b,#tally,#lang{white-space:nowrap}
+#lang{font-weight:600;padding:8px 0}
+#ticks{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:1080px;margin:0 auto;padding:0 24px}
+#ticks button{height:24px;position:relative}
+#ticks button::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--line);border-radius:2px;transition:background .3s}
+#ticks button:hover::before{background:var(--mute)}
+#ticks .same::before,#ticks .same:hover::before{background:var(--mark);box-shadow:inset 0 0 0 1px rgb(15 29 51/.35)}
+#ticks .diff::before,#ticks .diff:hover::before{background:var(--ink)}
+
+/* hero */
+.hero{padding-top:clamp(28px,5vw,60px)}
+h1{font-weight:600;font-size:clamp(45px,9.4vw,108px);line-height:1.12;letter-spacing:-.045em;word-spacing:.07em;max-width:10.5em;text-wrap:balance}
+html[lang=fa] h1{letter-spacing:0;line-height:1.55;font-weight:700;font-size:clamp(40px,8vw,88px)}
+h1 button{display:inline;word-spacing:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;padding:0 .07em;margin:0 -.04em;background:linear-gradient(var(--mark),var(--mark)) 0 88%/100% .12em no-repeat;transition:background-size .25s,color .25s}
+h1 button:hover{background-size:100% .3em}
+h1 button[aria-pressed=true]{background-size:100% 86%;color:var(--onmark)}
+.hidden{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;margin-top:clamp(28px,4vw,44px)}
+.note{border-inline-start:4px solid var(--mark);padding-inline-start:18px;min-height:7.6em}
+.note b{display:block;font-size:21px;line-height:1.4;margin-bottom:4px}
+html[lang=fa] .note b{line-height:1.8}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(28px,4vw,48px);border-top:1.5px solid var(--ink)}
+.routes a{color:inherit;text-decoration:none;padding-block:16px;padding-inline-end:20px}
+.routes a+a{border-inline-start:1px solid var(--line);padding-inline-start:20px}
+.routes b{display:block}
+.routes span{color:var(--mute)}
+.routes a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+
+section{padding-top:clamp(56px,8vw,100px)}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.15;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+html[lang=fa] h2{letter-spacing:0;line-height:1.6;font-size:clamp(26px,3.8vw,42px)}
+.sub{max-width:62ch;margin-top:12px;color:var(--mute)}
+.facts{font-size:clamp(21px,3vw,32px);line-height:1.42;letter-spacing:-.015em;max-width:30em;text-wrap:pretty}
+html[lang=fa] .facts{letter-spacing:0;line-height:1.95;font-size:clamp(19px,2.6vw,27px)}
+.facts b{font-weight:600;background:linear-gradient(var(--mark),var(--mark)) 0 94%/100% .12em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* system map */
+#system .facts{margin-top:18px}
+.key{display:flex;flex-wrap:wrap;gap:6px 26px;margin:32px 0 14px;font-size:15px;color:var(--mute)}
+.key i{display:inline-block;width:20px;height:13px;border-radius:3px;margin-inline-end:8px;vertical-align:-1px}
+.k1{background:var(--mark)}
+.k2{background:var(--card);border:1.5px solid var(--ink)}
+.flow{display:grid;grid-template-columns:160px 1fr 215px;gap:10px 20px;align-items:center;border-top:1px solid var(--line);padding:14px 0}
+.flow:last-child{border-bottom:1px solid var(--line)}
+.flow h3{font-size:17px;line-height:1.4}
+html[lang=fa] .flow h3{line-height:1.8}
+.steps{display:flex;flex-wrap:wrap;gap:8px 0}
+.steps li{display:flex;align-items:center}
+.steps li+li::before{content:"";width:10px;height:1.5px;background:var(--mute)}
+.steps span,.steps button{border:1.5px solid var(--line);border-radius:6px;padding:4px 10px;font-size:15px;line-height:1.5}
+.steps button{background:var(--card);border-color:var(--ink);font-weight:600}
+.steps button:hover{background:var(--line)}
+.steps button[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.decide{background:var(--mark);color:var(--onmark);border-radius:6px;padding:7px 12px;font-size:15px;line-height:1.45}
+html[lang=fa] .decide{line-height:1.8}
+.skill{grid-column:2/-1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.skill dl{margin:6px 0 12px}
+.under{display:grid;grid-template-columns:3fr 2fr;gap:40px 56px;margin-top:48px}
+.under p{margin-top:12px;color:var(--mute);font-size:15px}
+
+/* ledger */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.head>div{flex:1 1 420px}
+.row{border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font:inherit}
+.claim{display:grid;grid-template-columns:150px 1fr auto;gap:6px 24px;align-items:baseline;width:100%;padding:18px 0}
+.claim .area{color:var(--mute)}
+.claim .say{font-size:clamp(19px,2.2vw,24px);line-height:1.35;font-weight:600;letter-spacing:-.01em;text-wrap:pretty}
+html[lang=fa] .claim .say{letter-spacing:0;line-height:1.75;font-size:clamp(18px,2vw,22px)}
+.claim:hover .say{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--mark);text-underline-offset:6px}
+.state{font-size:14px;color:var(--mute);white-space:nowrap;border:1.5px dashed var(--line);border-radius:5px;padding:1px 10px}
+.state.same{background:var(--mark);color:var(--onmark);border:1.5px solid var(--mark);font-weight:600}
+.state.diff{background:var(--ink);color:var(--bg);border:1.5px solid var(--ink);font-weight:600}
+.body{padding:6px 0 40px;margin-inline-start:174px}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.case>p{font-size:18px}
+.opts{display:grid;gap:8px;align-content:start}
+.opt{display:block;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px 16px;line-height:1.45}
+html[lang=fa] .opt{line-height:1.8}
+button.opt:hover{border-color:var(--ink)}
+.opt small{display:block;font-size:13px;font-weight:600}
+.opt.mine{background:var(--mark);border-color:var(--mark);color:var(--onmark)}
+.opt.yours{border-color:var(--ink)}
+.opt.rest{color:var(--mute);background:none}
+.why{margin-top:24px;border-inline-start:4px solid var(--mark);padding-inline-start:18px;max-width:66ch}
+.why p+p{margin-top:8px}
+.why .btn{margin-top:16px}
+details{margin-top:28px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:14px 0;color:var(--pen)}
+html[lang=fa] *{font-variant-numeric:normal}
+.deep{display:grid;gap:32px}
+.deep>*{min-width:0}
+h4{font-size:18px;line-height:1.5;margin-bottom:8px}
+.deep p{max-width:68ch}
+dl>div{display:grid;grid-template-columns:minmax(110px,32%) 1fr;gap:2px 20px;padding:9px 0;border-top:1px solid var(--line)}
+dt{font-weight:600}
+.bul li{padding-inline-start:20px;position:relative;margin:6px 0;max-width:68ch}
+.bul li::before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:9px;height:3px;background:var(--ink)}
+.src{display:flex;flex-wrap:wrap;gap:6px 22px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 20px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{padding:8px 0;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--mark)}
+pre{margin:0 0 10px;background:#0f1d33;color:#e9eef6;border-radius:8px;padding:18px;overflow-x:auto;font-size:13.5px;line-height:1.65;text-align:left}
+.runs div{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center;padding:3px 0}
+.runs i{display:flex;font-style:normal;align-items:center;gap:8px}
+.runs i::before{content:"";height:14px;width:calc(var(--n)*2.2%);background:var(--ink);border-radius:2px}
+
+/* five moments */
+.life{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.life .pay{display:flex;align-items:baseline;gap:0 12px;flex-wrap:wrap}
+.life .pay b{font-size:54px;line-height:1.3;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+html[lang=fa] .life .pay b{letter-spacing:0;font-size:42px;line-height:1.7}
+.meter{position:relative;height:26px;margin:34px 0 10px;background:var(--bg);border-radius:4px}
+.meter i,.meter .cap{position:absolute;top:0;bottom:0}
+.meter .was{background:var(--pen);opacity:.4}
+.meter .now{background:var(--pen)}
+.meter .full{background:repeating-linear-gradient(45deg,var(--full) 0 5px,transparent 5px 9px)}
+.meter .cap{width:3px;top:-7px;bottom:-7px;background:var(--ink)}
+.meter .cap span{position:absolute;bottom:100%;inset-inline-end:0;white-space:nowrap;font-weight:600;font-size:13px;line-height:1.6}
+.life .rule{min-height:5em;margin-top:12px}
+.life nav{display:flex;gap:10px}
+.life button:disabled{opacity:.35;cursor:default}
+
+/* result and files */
+.memo{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(26px,5vw,56px);margin-top:clamp(48px,7vw,80px)}
+.memo h2{max-width:16em}
+.memo p{max-width:56ch;margin-top:14px}
+.memo .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.memo .btn{background:var(--mark);color:var(--onmark)}
+.memo .btn.alt,.memo .btn.alt:hover{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.files{columns:2;column-gap:56px;margin-top:32px}
+.files div{break-inside:avoid;margin-bottom:30px}
+.files li{border-top:1px solid var(--line);padding:9px 0}
+.files li span{display:block;color:var(--mute);font-size:15px}
+footer{margin-top:clamp(40px,6vw,72px);border-top:1.5px solid var(--ink);padding:24px 0 56px;display:grid;grid-template-columns:1fr 2fr;gap:20px 56px}
+footer p{font-size:15px;color:var(--mute)}
+footer a{font-weight:600}
+@media (max-width:820px){
+  .wrap,#ticks{padding-inline:18px}
+  .hidden,.case,footer{grid-template-columns:1fr}
+  .body{margin-inline-start:0}
+  .claim{grid-template-columns:1fr auto;padding:15px 0}
+  .claim .area{font-size:15px}
+  .claim .say{grid-column:1/-1;grid-row:2}
+  .files{columns:1}
+  .flow,.under{grid-template-columns:1fr}
+  .skill{grid-column:1}
+  .decide{justify-self:start}
+  .head>div{flex-basis:100%}
+}
+@media (max-width:560px){
+  .routes{grid-template-columns:1fr}
+  .routes a,.routes a+a{border-inline-start:0;padding:10px 0;display:flex;justify-content:space-between;gap:16px}
+  .routes a+a{border-top:1px solid var(--line)}
+  dl>div{grid-template-columns:1fr}
+  .life{padding:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .why{animation:in .35s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <div class="top"><span data-i="brand"></span><button id="lang"></button></div>
-
+<noscript><p style="padding:24px">This page needs JavaScript. Everything in it is also readable <a href="https://github.com/mhghotbi/how-i-run-product">on GitHub</a>.</p></noscript>
+<header class="bar">
+  <div class="wrap"><b data-i="brand"></b><span id="tally" aria-live="polite"></span><button id="lang"></button></div>
+  <div id="ticks"></div>
+</header>
+<main class="wrap">
   <div class="hero">
-    <div class="said" data-i="said"></div>
-    <h1><span data-i="h1a"></span> <em data-i="h1b"></em></h1>
-    <p class="mute" data-i="lead" style="margin-top:16px"></p>
+    <h1 id="sentence"></h1>
+    <div class="hidden">
+      <p data-i="lead"></p>
+      <div class="note" id="note" aria-live="polite"></div>
+    </div>
+    <nav class="routes" id="routes"></nav>
   </div>
-
-  <section>
-    <h2 data-i="qTitle"></h2>
-    <p data-i="qStory"></p>
-    <div class="choices">
-      <button data-q="40" aria-pressed="false"><b></b><span data-i="qa"></span></button>
-      <button data-q="42" aria-pressed="false"><b></b><span data-i="qb"></span></button>
-      <button data-q="50" aria-pressed="false"><b></b><span data-i="qc"></span></button>
-    </div>
-    <p id="answer" aria-live="polite"></p>
+  <section id="system">
+    <h2 data-i="sTitle"></h2>
+    <p class="facts" data-i="facts"></p>
+    <p class="key"><span><i class="k1"></i><span data-i="k1"></span></span><span><i class="k2"></i><span data-i="k2"></span></span><span data-i="k3"></span></p>
+    <div id="flows"></div>
+    <div class="under"><div id="guards"></div><div id="runs"></div></div>
   </section>
-
-  <section>
-    <h2 data-i="lifeTitle"></h2>
-    <p class="mute" data-i="lifeSub"></p>
-    <div class="card">
-      <div class="dots" id="dots"></div>
-      <div aria-live="polite">
-        <p class="when" id="when"></p>
-        <div class="pay"><b id="paid"></b><span class="mute" id="paidNote"></span></div>
-        <div class="meter" aria-hidden="true"><i id="before"></i><i id="disc"></i><i id="list"></i><div id="cap"><span></span></div></div>
-        <div class="legend"><span id="used"></span><span data-i="legend"></span></div>
-        <div class="chips" id="chips"></div>
-        <div class="rule"><code id="ruleId"></code> <span id="rule"></span></div>
-      </div>
-      <div class="nav"><button id="prev" data-i="prev"></button><button class="go" id="next"></button></div>
-    </div>
+  <section id="claims">
+    <div class="head"><div><h2 data-i="cTitle"></h2><p class="sub" data-i="cSub"></p></div><button class="btn alt" id="all"></button></div>
+    <div id="rows"></div>
+    <div class="memo" id="memo"></div>
   </section>
-
-  <section>
-    <h2 data-i="traceTitle"></h2>
-    <p class="mute" data-i="traceSub"></p>
-    <ol class="trace">
-      <li><b data-i="t1k"></b><span data-i="t1"></span></li>
-      <li><b data-i="t2k"></b><code>GUARD-1</code> <span data-i="t2"></span></li>
-      <li><b data-i="t3k"></b><code>AC-3</code> <span data-i="t3"></span></li>
-      <li><b data-i="t4k"></b><span data-i="t4"></span></li>
-    </ol>
-  </section>
-
-  <section>
-    <h2 data-i="pathTitle"></h2>
-    <ol class="steps">
-      <li><b data-i="s1"></b><span data-i="d1"></span></li>
-      <li><b data-i="s2"></b><span data-i="d2"></span></li>
-      <li><b data-i="s3"></b><span data-i="d3"></span></li>
-      <li><b data-i="s4"></b><span data-i="d4"></span></li>
-      <li><b data-i="s5"></b><span data-i="d5"></span></li>
-    </ol>
-  </section>
-
+  <section id="files"><h2 data-i="fTitle"></h2><p class="sub" data-i="fSub"></p><div class="files" id="index"></div></section>
   <footer>
-    <p data-i="ai"></p>
-    <a href="https://github.com/mhghotbi/how-i-run-product" data-i="more"></a>
-    <p class="sig" data-i="sig"></p>
+    <div><b data-i="role"></b><br><a href="https://github.com/mhghotbi" dir="ltr">github.com/mhghotbi</a></div>
+    <p data-i="about"></p>
   </footer>
 </main>
 <script>
-const T = {
-  en: {
-    brand: "How I run product work", other: "فارسی",
-    said: "“Give this customer a better price.”",
-    h1a: "From a sentence", h1b: "to a proof.",
-    lead: "It sounds like one line of work. It is a set of decisions. Here is one discount, from the meeting to the check.",
-    qTitle: "First, your call",
-    qStory: "20% off, up to $100 of usage. $60 is already used. The next call has a list price of $50. What should the customer pay?",
-    qa: "discount it all", qb: "split it", qc: "no discount",
-    right: "Yes. $40 still fits under the cap, so it gets the discount ($32). The last $10 is at list price.",
-    wrong40: "That gives away more than was agreed: only $40 fits under the cap. The answer is $42.",
-    wrong50: "That takes back a discount the customer still had: $40 fits under the cap. The answer is $42.",
-    lifeTitle: "A discount’s life, in five moments",
-    lifeSub: "One account, one model. Invented numbers.",
-    prev: "Back", next: "Next moment", again: "Start again",
-    paid: "customer pays", none: "nothing to pay yet", listWas: "list price",
-    cap: n => `cap ${n}`, used: (u, c) => `used ${u} of ${c}`, legend: "solid: discounted · striped: list price",
-    chipD: n => `${n} with 20% off`, chipF: n => `${n} at list price`,
-    moment: "Moment",
-    m: [
-      ["The discount is created", "Past usage does not count. A new discount starts at zero."],
-      ["A day of calls", "Under the cap, every call is 20% off. The customer changes nothing in their code."],
-      ["One call crosses the cap", "Split it: discounted up to the cap, list price for the rest of the same call."],
-      ["The next call", "List price. No error, no admin action, nothing to switch off."],
-      ["The cap is raised to $150", "The discount comes back by itself for the new room."]
-    ],
-    traceTitle: "Follow one decision",
-    traceSub: "The third moment is not luck. It has a trail.",
-    t1k: "Decision · 16 Aug", t1: "Split a call that crosses the cap.",
-    t2k: "Rule", t2: "Discount up to the cap, list price for the rest of that call.",
-    t3k: "Acceptance criterion", t3: "The used amount lands exactly on the cap.",
-    t4k: "What the customer gets", t4: "$42, with no surprise.",
-    pathTitle: "How a rule gets there",
-    s1: "Intake", d1: "Search the code first: what does the product already do?",
-    s2: "Spec", d2: "Rules in plain sentences, with reasons.",
-    s3: "Approval", d3: "My call. Open questions are answered and dated.",
-    s4: "Tests", d4: "Written from the spec, before the code.",
-    s5: "Acceptance", d5: "Evidence, not trust.",
-    ai: "AI agents do much of the reading and drafting. The product decisions stay mine.",
-    more: "Read the full spec and samples on GitHub →",
-    sig: "Technical Product Manager"
-  },
-  fa: {
-    brand: "کار محصول به روش من", other: "English",
-    said: "«به این مشتری قیمت بهتری بدهیم.»",
-    h1a: "از یک جمله", h1b: "تا اثبات.",
-    lead: "به نظر یک کار ساده است، اما پشتش چند تصمیم هست. این مسیر یک تخفیف است، از جلسه تا بررسی نتیجه.",
-    qTitle: "اول نظر شما",
-    qStory: "۲۰٪ تخفیف تا سقف ۱۰۰ دلار مصرف. ۶۰ دلارش استفاده شده. قیمت اصلی درخواست بعدی ۵۰ دلار است. مشتری باید چقدر بپردازد؟",
-    qa: "همه با تخفیف", qb: "تقسیم شود", qc: "بدون تخفیف",
-    right: "درست است. ۴۰ دلارش هنوز زیر سقف است و تخفیف می‌گیرد (۳۲ دلار). ۱۰ دلار باقی‌مانده با قیمت اصلی حساب می‌شود.",
-    wrong40: "این بیشتر از توافق تخفیف می‌دهد، چون فقط ۴۰ دلار زیر سقف جا می‌شود. جواب ۴۲ دلار است.",
-    wrong50: "این تخفیفی را که هنوز مال مشتری است از او می‌گیرد، چون ۴۰ دلار زیر سقف جا می‌شود. جواب ۴۲ دلار است.",
-    lifeTitle: "عمر یک تخفیف در پنج لحظه",
-    lifeSub: "یک حساب، یک مدل. عددها فرضی‌اند.",
-    prev: "قبلی", next: "لحظه‌ی بعد", again: "از اول",
-    paid: "مشتری می‌پردازد", none: "هنوز چیزی برای پرداخت نیست", listWas: "قیمت اصلی",
-    cap: n => `سقف ${n}`, used: (u, c) => `مصرف ${u} از ${c}`, legend: "پُر: با تخفیف · راه‌راه: قیمت اصلی",
-    chipD: n => `${n} با ۲۰٪ تخفیف`, chipF: n => `${n} با قیمت اصلی`,
-    moment: "لحظه‌ی",
-    m: [
-      ["تخفیف ساخته می‌شود", "مصرف قبلی حساب نمی‌شود. تخفیف تازه از صفر شروع می‌کند."],
-      ["یک روز استفاده", "تا زیر سقف، همه‌ی درخواست‌ها ۲۰٪ تخفیف دارند. مشتری چیزی را در کدش عوض نمی‌کند."],
-      ["یک درخواست از سقف رد می‌شود", "تقسیم می‌شود: تا سقف با تخفیف و بقیه‌ی همان درخواست با قیمت اصلی."],
-      ["درخواست بعدی", "قیمت اصلی. نه خطایی، نه کاری برای ادمین، نه چیزی که باید خاموش شود."],
-      ["سقف به ۱۵۰ دلار می‌رسد", "تخفیف برای ظرفیت تازه خودش برمی‌گردد."]
-    ],
-    traceTitle: "رد یک تصمیم را بگیرید",
-    traceSub: "لحظه‌ی سوم شانسی نیست و سابقه‌اش معلوم است.",
-    t1k: "تصمیم · ۱۶ اوت", t1: "درخواستی که از سقف رد می‌شود تقسیم شود.",
-    t2k: "قاعده", t2: "تا سقف با تخفیف و بقیه‌ی همان درخواست با قیمت اصلی.",
-    t3k: "معیار پذیرش", t3: "مصرف ثبت‌شده دقیقاً روی سقف می‌ایستد.",
-    t4k: "نتیجه برای مشتری", t4: "۴۲ دلار، بدون غافلگیری.",
-    pathTitle: "یک قاعده چطور ساخته می‌شود",
-    s1: "دریافت درخواست", d1: "اول کد را می‌گردم: محصول همین حالا چه می‌کند؟",
-    s2: "مشخصات (spec)", d2: "قاعده‌ها در جمله‌های ساده، همراه دلیلشان.",
-    s3: "تأیید", d3: "تصمیم با من است. هر سؤال باز جواب و تاریخ می‌گیرد.",
-    s4: "تست", d4: "از روی spec و پیش از کد نوشته می‌شود.",
-    s5: "پذیرش", d5: "با مدرک، نه با اعتماد.",
-    ai: "بخش زیادی از خواندن و نوشتن پیش‌نویس با agentهای هوش مصنوعی است. تصمیم‌های محصول با خودم است.",
-    more: "متن کامل و نمونه‌ها در گیت‌هاب (انگلیسی) ←",
-    sig: "مدیر محصول فنی (Technical Product Manager)"
-  }
+// Every visible string is an [English, Persian] pair, so neither language can fall behind.
+const REPO = "https://github.com/mhghotbi/how-i-run-product/blob/main/";
+const SITE = "https://mhghotbi.github.io/how-i-run-product/";
+
+const UI = {
+  brand: ["How I run product work", "روش کار من در محصول"],
+  role: ["Technical Product Manager", "مدیر محصول فنی"],
+  lead: ["I’m a technical product manager. Someone says a sentence like this in a meeting, and my job is to turn it into rules, tests and proof. The spec behind this one records eleven dated decisions. Tap a highlighted word to see the question behind it, and the answer.",
+         "من مدیر محصول فنی‌ام. کسی در جلسه چنین جمله‌ای می‌گوید و کار من این است که آن را به قاعده و تست تبدیل کنم و نشان بدهم که نتیجه درست است. در سند مشخصات (spec) همین یک جمله، یازده تصمیم با تاریخ ثبت شده است. روی کلمه‌های رنگی بزنید تا سؤال پشت هر کدام و جوابش را ببینید."],
+  facts: ["I work on API platforms, usage billing, pricing and booking products. I maintain **more than 30 workflow skills**: written procedures that AI agents follow step by step. On a booking product, **28 specs have test files, about 1,900 in all**, created when a spec is approved and filled in as each feature ships.",
+          "روی پلتفرم‌های API، صورت‌حساب مصرفی، قیمت‌گذاری و محصولات رزرو کار می‌کنم. **بیش از ۳۰ دستورالعمل کاری (skill)** دارم که ایجنت‌های هوش مصنوعی قدم‌به‌قدم اجرا می‌کنند. در یک محصول رزرو، **برای ۲۸ سند مشخصات حدود ۱٬۹۰۰ فایل تست** ساخته شده است. این فایل‌ها هنگام تأیید سند ساخته می‌شوند و پس از تحویل هر قابلیت تکمیل می‌شوند."],
+  sTitle: ["The system behind my work", "سیستم کاری من"],
+  k1: ["What a person decides", "تصمیم‌هایی که انسان می‌گیرد"],
+  k2: ["Tap to see how it works", "برای دیدن جزئیات بزنید"],
+  k3: ["These are patterns. Not every product uses every step.", "این‌ها الگو هستند و همه‌ی قدم‌ها در همه‌ی محصول‌ها اجرا نمی‌شوند."],
+  cTitle: ["Ten claims about my work. Check them.", "ده ادعا درباره‌ی کارم. خودتان بررسی کنید."],
+  cSub: ["Each claim opens with a situation. Make your call, compare it with mine, then read the document behind it.",
+         "هر ادعا با یک موقعیت شروع می‌شود. اول شما تصمیم بگیرید، بعد با تصمیم من مقایسه کنید و سندش را ببینید."],
+  fTitle: ["The documents", "سندها"],
+  fSub: ["Every document in the repository.", "همه‌ی سندهای مخزن. متن آن‌ها انگلیسی است."],
+  about: ["Adapted from real working documents and shortened. Company, customer, product and people names are removed. All money, traffic and metric values and all example report entries are invented. Counts of my own work are real; a few of the skills are adapted from open source. AI agents do much of the reading and drafting. The product decisions stay mine.",
+          "این نمونه‌ها از سندهای کاری واقعی گرفته و کوتاه شده‌اند. نام شرکت‌ها، مشتری‌ها، محصول‌ها و آدم‌ها حذف شده است. همه‌ی مبلغ‌ها، ترافیک‌ها، سنجه‌ها و نمونه‌های گزارش فرضی‌اند. آمار کار خودم واقعی است و چند دستورالعمل را از پروژه‌های متن‌باز اقتباس کرده‌ام. بخش زیادی از خواندن و تهیه‌ی پیش‌نویس را ایجنت‌های هوش مصنوعی انجام می‌دهند. تصمیم‌های محصول با خودم است."],
+  claimed: ["claimed", "ادعا"], same: ["checked, we agree", "بررسی شد، هم‌نظریم"], diff: ["checked, we differ", "بررسی شد، هم‌نظر نیستیم"],
+  your: ["Your call", "تصمیم شما"], mine: ["My call", "تصمیم من"], both: ["Your call and mine", "تصمیم شما و من"],
+  look: ["Look closer", "دقیق‌تر ببینید"], next: ["Next claim", "ادعای بعدی"], toEnd: ["See how we compare", "مقایسه‌ی نهایی"],
+  openAll: ["Open everything", "باز کردن همه"], closeAll: ["Close everything", "بستن همه"],
+  source: ["Source", "سند اصلی"]
 };
-// list = list price of the call, d/f = amounts paid with and without discount, from..to = used
-const M = [
-  {from:0,  to:0,   cap:100, id:"INV-1"},
-  {from:0,  to:60,  cap:100, id:"AC-2",    list:60, d:48},
-  {from:60, to:100, cap:100, id:"GUARD-1", list:50, d:32, f:10},
-  {from:100,to:100, cap:100, id:"GUARD-2", list:10, f:10},
-  {from:100,to:110, cap:150, id:"INV-14",  list:10, d:8}
+
+// [text, note index] in reading order; null = plain text
+const SENTENCE = {
+  en: [["“", null], ["Give", 0], [" ", null], ["this customer", 1], [" a ", null], ["better", 2], [" ", null], ["price", 3], [".”", null]],
+  fa: [["«به ", null], ["این مشتری", 1], [" ", null], ["قیمت", 3], [" ", null], ["بهتری", 2], [" ", null], ["بدهیم", 0], [".»", null]]
+};
+const NOTES = [
+  [["Who is allowed to give it?", "چه کسی اجازه دارد تخفیف بدهد؟"], ["Administrators only. Every create, edit, replacement and delete records who did it and when.", "فقط ادمین‌ها. هر بار که تخفیفی ساخته، ویرایش، جایگزین یا حذف شود، نام ادمین و زمان آن ثبت می‌شود."]],
+  [["The whole account, or one key?", "کل حساب یا فقط یک کلید؟"], ["The account. The discount covers all of its keys and leaves every other account as it was.", "کل حساب. تخفیف همه‌ی کلیدهای آن حساب را پوشش می‌دهد و روی درخواست‌های حساب‌های دیگر اثری ندارد."]],
+  [["How much better, and until when?", "چقدر بهتر و تا کی؟"], ["A percentage off, up to a cap on usage. It has no end date. At the cap, the normal price returns by itself.", "یک درصد مشخص، تا سقف معینی از مصرف و بدون تاریخ پایان. وقتی مصرف به سقف برسد، قیمت خودبه‌خود به حالت عادی برمی‌گردد."]],
+  [["The price of what?", "قیمتِ چه چیزی؟"], ["Calls to one model. The product already had discount codes, but they only lower the price of a top-up.", "قیمت درخواست‌های یک مدل. محصول از قبل کد تخفیف داشت، ولی آن کدها فقط شارژ کیف پول را ارزان‌تر می‌کنند."]]
 ];
-const MAX = 160;
+const ROUTES = [
+  ["system", ["30 seconds", "۳۰ ثانیه"], ["See the whole system", "کل سیستم را ببینید"]],
+  ["play", ["5 minutes", "۵ دقیقه"], ["Make the ten calls", "ده تصمیم بگیرید"]],
+  ["files", ["Longer", "بیشتر"], ["Read the documents", "سندها را بخوانید"]]
+];
+
+// ---- building blocks for the deep layer
+const block = (title, html) => `<div><h4>${x(title)}</h4>${html}</div>`;
+const pairs = rows => `<dl>${rows.map(([a, b]) => `<div><dt>${x(a)}</dt><dd>${x(b)}</dd></div>`).join("")}</dl>`;
+const bullets = rows => `<ul class="bul">${rows.map(r => `<li>${x(r)}</li>`).join("")}</ul>`;
+const para = p => `<p>${x(p)}</p>`;
+const pre = s => `<pre tabindex="0">${s.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre>`;
+const tabs = (key, items) => {
+  const on = tab[key] || 0;
+  return `<div class="tabs">${items.map(([l], i) => `<button data-tab="${key}" data-n="${i}" aria-pressed="${i === on}">${x(l)}</button>`).join("")}</div><div aria-live="polite">${items[on][1]}</div>`;
+};
+
+// The map. A step is a SKILLS key when the repository documents it, otherwise just a name.
+const RULE = ["Its one rule", "تنها قانونش"], REFUSES = ["It refuses to", "کاری که نمی‌کند"], DECIDE = ["I decide", "تصمیم من"];
+const SKILLS = {
+  intake: { n: ["intake", "ورود ایده"], src: "workflows/skill-intake.md", d: [
+    [RULE, ["Search the code first. Most ideas are already built, already owned or should be declined.", "اول کد را جست‌وجو کن. بیشتر ایده‌ها یا ساخته شده‌اند، یا جایی ثبت شده‌اند، یا باید رد شوند."]],
+    [REFUSES, ["Write specs or set priority", "نوشتن سند مشخصات و تعیین اولویت"]],
+    [DECIDE, ["Whether it enters", "وارد فهرست کارها بشود یا نه"]]] },
+  roadmap: { n: ["roadmap", "نقشه‌ی راه"], src: "roadmap.md", d: [
+    [RULE, ["Each row says what must become true for the customer, not which features ship.", "هر ردیف می‌گوید چه چیزی باید برای مشتری محقق شود، نه اینکه کدام قابلیت منتشر می‌شود."]],
+    [["Adding work", "اضافه کردن کار"], ["Means writing down its cost", "هزینه‌اش هم باید نوشته شود"]]] },
+  spec: { n: ["spec writer", "نوشتن مشخصات"], src: "specs/B27-negotiated-usage-discount.md", d: [
+    [["What it produces", "خروجی"], ["Rules with reasons, a worked example, and acceptance criteria that name the rule they prove", "قاعده‌ها با دلیل، یک مثال عددی، و معیارهای پذیرشی که می‌گویند کدام قاعده را اثبات می‌کنند"]],
+    [["Open questions", "سؤال‌های باز"], ["Answered on the record, with the date", "جوابشان با تاریخ ثبت می‌شود"]]] },
+  approve: { n: ["spec approval", "تأیید مشخصات"], src: "workflows/skill-spec-approve.md", d: [
+    [RULE, ["Do not read the code. A test written from the code describes what was built, not what was agreed.", "کد را نخوان. تستی که از روی کد نوشته شود، چیزی را توصیف می‌کند که ساخته شده، نه چیزی که توافق شده."]],
+    [REFUSES, ["Approve with an open question", "تأیید سندی که سؤال باز دارد"]],
+    [DECIDE, ["Approve or defer", "تأیید شود یا به بعد بیفتد"]]] },
+  test: { n: ["test writer", "نوشتن تست"], src: "tests/README.md", d: [
+    [RULE, ["The code may decide how a test checks, never what.", "کد می‌تواند تعیین کند که تست چطور بررسی کند، ولی نه اینکه چه چیزی را بررسی کند."]],
+    [["If the test and the code disagree", "اگر تست و کد با هم نخوانند"], ["That is a finding, not a test to edit", "این اختلاف یک یافته است و تست را عوض نمی‌کنیم"]]] },
+  accept: { n: ["acceptance check", "بررسی پذیرش"], src: "workflows/skill-ac-check.md", d: [
+    [RULE, ["Do not take “done” on trust.", "به حرف «انجام شد» اکتفا نکن."]],
+    [REFUSES, ["Fix anything", "اصلاح ایرادها"]],
+    [DECIDE, ["What goes back to developers", "چه چیزی به توسعه‌دهنده‌ها برگردد"]]] },
+  scan: { n: ["system scan", "بررسی سیستم"], src: "reporting/system-health.md", d: [
+    [["The question", "سؤال"], ["What went wrong in production, and who is hurt?", "در محیط عملیاتی چه خراب شد و چه کسی آسیب دید؟"]],
+    [["Before anything else", "پیش از هر چیز"], ["Check that each source is still fresh. A stale source is the first finding.", "بررسی می‌شود که داده‌ی هر منبع به‌روز باشد. اگر نباشد، همین اولین یافته است."]],
+    [["One cause", "یک علت"], ["Is one incident, however many alerts it raised", "یک رخداد حساب می‌شود، هر چند تا هشدار که داده باشد"]]] },
+  changelog: { n: ["changelog", "گزارش تغییرات"], src: "reporting/changelogs.md", d: [
+    [RULE, ["Read the code, not the commit message. If they disagree, the change wins.", "کد را بخوان، نه پیام کامیت. اگر با هم نخوانند، خود تغییر ملاک است."]],
+    [["One scan, four readers", "یک بررسی، چهار خواننده"], ["If two versions read too much alike, the run fails", "اگر دو نسخه بیش از حد شبیه هم باشند، اجرا ناموفق حساب می‌شود"]]] },
+  brief: { n: ["opportunity brief", "گزارش فرصت‌ها"], src: "reporting/opportunity-briefs.md", d: [
+    [["The question", "سؤال"], ["What should we work on that is not on anyone’s roadmap?", "روی چه چیزی کار کنیم که در نقشه‌ی راه هیچ‌کس نیست؟"]],
+    [["Eight lenses", "هشت زاویه"], ["User journeys always come first. A finding starts from who is hurt, and how.", "مسیر کاربر همیشه اول است. هر یافته با این شروع می‌شود که چه کسی و چطور آسیب می‌بیند."]],
+    [DECIDE, ["What becomes a story or an initiative", "چه چیزی به داستان کاربر یا طرح تبدیل شود"]]] }
+};
+const FLOWS = [
+  [["Idea to release", "از ایده تا انتشار"], ["intake", "roadmap", "spec", ["spec check", "بررسی مشخصات"], ["release check", "بررسی انتشار"]], ["Whether it enters, its goal, accepting the release", "ورود ایده، هدف آن و پذیرش انتشار"]],
+  [["Spec to proof", "از سند مشخصات تا اثبات"], ["spec", "approve", ["plan", "برنامه"], "test", "accept"], ["Approval, and what a failing test means", "تأیید سند، و اینکه رد شدن یک تست چه معنایی دارد"]],
+  [["Design to rules", "از طراحی تا قاعده"], [["design extract", "استخراج طرح"], ["design audit", "بازبینی طرح"], ["rule intake", "ثبت قاعده"]], ["Which proposed edits to apply", "کدام ویرایش‌های پیشنهادی اعمال شود"]],
+  [["Production to action", "از محیط عملیاتی تا اقدام"], ["scan", ["trace root cause", "ریشه‌یابی"], ["finding deepen", "بررسی عمیق‌تر یافته"], ["task", "تسک"]], ["Priority and ownership", "اولویت و مسئول کار"]],
+  [["Code to communication", "از کد تا اطلاع‌رسانی"], ["changelog", ["deck", "ارائه"], ["translation", "ترجمه"]], ["What may be said, and to whom", "چه چیزی را می‌شود گفت و به چه کسی"]],
+  [["Metrics upkeep", "نگهداری سنجه‌ها"], [["metric sync", "همگام‌سازی سنجه"], ["metric fix", "اصلاح سنجه"], ["metric tracking", "پیگیری سنجه"]], ["Which numbers are trusted", "به کدام عددها اعتماد می‌شود"]],
+  [["Discovery", "کشف فرصت"], [["competitor scan", "بررسی رقبا"], ["market radar", "رصد بازار"], "brief"], ["What becomes work", "چه چیزی به کار تبدیل شود"]],
+  [["Improving the setup", "بهتر کردن خود سیستم"], [["retro", "بازنگری"], ["writing for agents", "نوشتن برای ایجنت"]], ["Which rule changes", "کدام قاعده عوض شود"]]
+];
+
+const CASES = [
+{ id: "intake", area: ["Intake", "ورود ایده"],
+  say: ["I search the code before I write anything.", "پیش از نوشتن هر چیز، کد را بررسی می‌کنم."],
+  ask: ["Sales wants a lower price on one customer’s API calls. You search the code and find “discount codes”: a percentage, with a cap, managed by admins. What next?",
+        "تیم فروش می‌خواهد درخواست‌های API یک مشتری ارزان‌تر حساب شود. کد محصول را جست‌وجو می‌کنید و به قابلیت «کد تخفیف» می‌رسید که درصد و سقف دارد و ادمین‌ها مدیریتش می‌کنند. قدم بعدی چیست؟"],
+  opts: [["It exists. Close the request.", "این قابلیت را داریم. موضوع را می‌بندم."], ["Extend it to cover API calls.", "همین را برای درخواست‌های API گسترش می‌دهم."], ["Read what it actually discounts.", "کد را می‌خوانم تا ببینم دقیقاً چه چیزی را ارزان می‌کند."]],
+  mine: 2,
+  off: { 0: ["That closes a real gap because two features share a word.", "در این صورت یک کمبود واقعی فقط به‌خاطر شباهت اسم نادیده گرفته می‌شود."], 1: ["That picks a solution before anyone knows what the code does.", "در این صورت پیش از آنکه بدانیم کد چه می‌کند، راه‌حل را انتخاب کرده‌ایم."] },
+  why: ["Those codes lower the price of a wallet top-up and never touch the price of a call. So the request is a new item. A name is a lead, never evidence.",
+        "آن کدها فقط شارژ کیف پول را ارزان می‌کنند و روی قیمت درخواست‌های API اثری ندارند. پس این نیاز، مورد تازه‌ای است. اسم یک قابلیت سرنخ است، مدرک نیست."],
+  deep: () => block(["Every idea gets exactly one outcome", "هر ایده دقیقاً یک نتیجه می‌گیرد"], pairs([
+      [["Already shipped", "از قبل هست"], ["The code already does this. The evidence is recorded and no item is added.", "کد همین کار را می‌کند. مدرکش ثبت می‌شود و مورد تازه‌ای اضافه نمی‌شود."]],
+      [["Already owned", "جای دیگری ثبت شده"], ["An existing item covers it. Correct that item if the evidence contradicts it.", "مورد دیگری آن را پوشش می‌دهد. اگر مدرک با آن نخواند، همان مورد اصلاح می‌شود."]],
+      [["New item", "مورد تازه"], ["Real, backed by evidence and not covered yet. It gets one line, including what would promote it.", "واقعی است، مدرک دارد و جایی ثبت نشده. در یک خط ثبت می‌شود و شرط جلو افتادنش هم نوشته می‌شود."]],
+      [["Rejected", "ردشده"], ["The reason, and when to revisit. This stops the next scan from raising it again.", "دلیل رد و زمان بازبینی نوشته می‌شود تا بررسی بعدی دوباره همان را مطرح نکند."]],
+      [["My decision", "تصمیم با من"], ["It turns on a product choice, so it becomes an open question.", "به تصمیمی درباره‌ی محصول بستگی دارد، پس به‌شکل سؤال باز ثبت می‌شود."]]]))
+    + para(["Most ideas are already built, already owned or should be declined. A run that ends in “this is already covered” is a success. Intake may not write specs, set priority or schedule.",
+            "بیشتر ایده‌ها یا ساخته شده‌اند، یا جایی ثبت شده‌اند، یا باید رد شوند. اگر بررسی به «این را از قبل داریم» برسد، موفق بوده است. در این مرحله سند مشخصات نوشته نمی‌شود و اولویت و زمان‌بندی هم تعیین نمی‌شود."]),
+  src: ["workflows/skill-intake.md"] },
+
+{ id: "roadmap", area: ["Roadmap", "نقشه‌ی راه"],
+  say: ["My roadmap lists outcomes, and each change to it states its cost.", "نقشه‌ی راه من فهرست نتیجه‌هاست و هزینه‌ی هر تغییر در آن نوشته می‌شود."],
+  ask: ["Goal one: every billable call is charged exactly once. New work arrives: every top-up must reach the balance exactly as paid. Another goal would take the roadmap past the number its format advises. Where does the work go?",
+        "هدف اول این است که هزینه‌ی هر درخواست پولی دقیقاً یک بار حساب شود. کار تازه‌ای مطرح می‌شود: هر شارژ کیف پول باید درست به اندازه‌ی مبلغ پرداختی به موجودی اضافه شود. اگر هدف دیگری اضافه کنید، تعداد هدف‌ها از حدی که قالب نقشه‌ی راه توصیه می‌کند بیشتر می‌شود. این کار را کجا می‌گذارید؟"],
+  opts: [["Under goal one. It’s all billing.", "زیر هدف اول. همه‌اش به صورت‌حساب مربوط است."], ["Its own goal, with the cost written down.", "در یک هدف جدا، و هزینه‌اش را هم می‌نویسم."], ["On hold until a goal closes.", "کنار می‌گذارم تا یکی از هدف‌ها تمام شود."]],
+  mine: 1,
+  off: { 0: ["Goal one covers charges. It could be declared true while top-ups were still wrong.", "هدف اول درباره‌ی برداشت از حساب است. ممکن بود اعلام کنیم محقق شده، در حالی که شارژها هنوز اشکال دارند."], 2: ["That keeps the format tidy and leaves incoming money with no guarantee.", "قالب مرتب می‌ماند، ولی برای پولی که وارد می‌شود هیچ تضمینی نداریم."] },
+  why: ["A goal is a sentence that must become true. This work didn’t fit the first sentence, so it got its own. The roadmap says plainly that it now has more committed goals than the format advises, and why.",
+        "هر هدف جمله‌ای است که باید محقق شود. این کار در جمله‌ی هدف اول جا نمی‌شد، پس هدف جداگانه‌ای گرفت. در نقشه‌ی راه هم صریح نوشته شده که تعداد هدف‌های تعهدشده از توصیه‌ی قالب بیشتر است و دلیلش چیست."],
+  deep: () => block(["The goals, in order", "هدف‌ها به ترتیب"], pairs([
+      [["M1 · Billing guarantees", "M1 · تضمین صورت‌حساب"], ["Every billable call is charged exactly once, only for work the customer received.", "هزینه‌ی هر درخواست پولی دقیقاً یک بار و فقط بابت کاری که به دست مشتری رسیده حساب می‌شود."]],
+      [["M6 · Top-up guarantees", "M6 · تضمین شارژ"], ["Every top-up reaches the balance exactly as paid.", "هر شارژ درست به اندازه‌ی مبلغ پرداختی به موجودی اضافه می‌شود."]],
+      [["M2 · Pilot customer live", "M2 · شروع کار مشتری آزمایشی"], ["A first business customer is served in production, and every request can be traced end to end.", "اولین مشتری سازمانی در محیط عملیاتی سرویس می‌گیرد و هر درخواستش از ابتدا تا انتها قابل ردیابی است."]],
+      [["M5 · Drop-in compatibility", "M5 · سازگاری بدون تغییر کد"], ["A developer’s existing code runs unchanged, and errors arrive in a form their program understands.", "کد فعلی توسعه‌دهنده بدون تغییر کار می‌کند و خطاها به شکلی می‌رسند که برنامه‌اش می‌فهمد."]],
+      [["M3 · Public launch readiness", "M3 · آمادگی عرضه‌ی عمومی"], ["A stranger can find the product, see the price, sign up and pay, without exposing us to abuse.", "کسی که ما را نمی‌شناسد می‌تواند محصول را پیدا کند، قیمت را ببیند، ثبت‌نام کند و بپردازد، بی‌آنکه راه سوءاستفاده باز شود."]],
+      [["M4 · Visible usage and cost", "M4 · مصرف و هزینه‌ی روشن"], ["A customer can answer “what did I spend, on what, and why” without asking support.", "مشتری بدون تماس با پشتیبانی می‌فهمد چقدر، برای چه و چرا خرج کرده است."]]]))
+    + block(["What each change cost", "هزینه‌ی هر تغییر"], pairs([
+      [["Split M6 out of M1", "جدا کردن M6 از M1"], ["More committed goals than the format advises.", "تعداد هدف‌های تعهدشده از توصیه‌ی قالب بیشتر شد."]],
+      [["One more billing item in M1", "یک مورد دیگر در M1"], ["M1 grows past the advised size. Its sentence could not be called true without it.", "M1 از اندازه‌ی توصیه‌شده بزرگ‌تر شد، چون بدون این مورد نمی‌شد هدفش را محقق دانست."]],
+      [["M2 ahead of M3", "M2 پیش از M3"], ["The pilot comes before the public launch. This settled an open question, on the record.", "کار مشتری آزمایشی پیش از عرضه‌ی عمومی انجام می‌شود. با این تغییر، یک سؤال باز هم جواب گرفت و ثبت شد."]]])),
+  src: ["roadmap.md", "initiatives/technical-roadmap.md"] },
+
+{ id: "spec", area: ["Spec", "مشخصات"],
+  say: ["I write rules with a worked example and a way to prove them.", "قاعده را همراه مثال عددی و روش اثباتش می‌نویسم."],
+  ask: ["The discount is agreed: 20% off, up to $100 of list-price usage. $60 is used. The next call has a list price of $50. What does the customer pay?",
+        "توافق این است: ۲۰٪ تخفیف تا سقف ۱۰۰ دلار مصرف به قیمت اصلی. ۶۰ دلارش مصرف شده و قیمت اصلی درخواست بعدی ۵۰ دلار است. مشتری چقدر می‌پردازد؟"],
+  opts: [["$40. Discount the whole call.", "۴۰ دلار. کل درخواست با تخفیف."], ["$42. Split the call at the cap.", "۴۲ دلار. درخواست در نقطه‌ی سقف تقسیم می‌شود."], ["$50. It doesn’t fit, so no discount.", "۵۰ دلار. در سقف جا نمی‌شود، پس تخفیف ندارد."]],
+  mine: 1,
+  off: { 0: ["That gives away more than was agreed. Only $40 of this call fits under the cap.", "این بیشتر از توافق است. فقط ۴۰ دلار از این درخواست زیر سقف جا می‌شود."], 2: ["That takes back a discount the customer still had. $40 of this call fits under the cap.", "با این کار، تخفیفی را که هنوز حق مشتری است از او می‌گیریم. ۴۰ دلار از این درخواست زیر سقف جا می‌شود."] },
+  why: ["$40 fits under the cap and costs $32. The last $10 is at list price. That is rule `GUARD-1`, decided on 16 August and checked by criterion `AC-3`: the used amount lands exactly on the cap.",
+        "۴۰ دلار زیر سقف است و با تخفیف ۳۲ دلار می‌شود. ۱۰ دلار آخر با قیمت اصلی حساب می‌شود. این قاعده‌ی `GUARD-1` است که ۱۶ اوت درباره‌اش تصمیم گرفته شد و با معیار `AC-3` بررسی می‌شود: مصرف ثبت‌شده باید دقیقاً به سقف برسد."],
+  deep: () => block(["A discount’s life, in five moments", "عمر یک تخفیف در پنج لحظه"], life())
+    + block(["The imperfection I accepted", "نقصی که پذیرفتم"], para(["When several calls settle at the same instant, the discount can pass its cap by a little. Preventing it would mean new locking in the charge path. The overshoot is small and only ever favours the customer, so I accepted it. A lost count is never accepted: under rule `INV-16`, every settled call adds its discounted usage exactly once.",
+        "وقتی چند درخواست هم‌زمان تسویه می‌شوند، ممکن است تخفیف کمی از سقف رد شود. برای جلوگیری از آن باید قفل (lock) تازه‌ای به مسیر برداشت پول اضافه می‌کردیم. این مقدار اضافه کم است و همیشه به نفع مشتری تمام می‌شود، پس آن را پذیرفتم. ولی از قلم افتادن مصرف پذیرفتنی نیست: طبق قاعده‌ی `INV-16`، مصرف تخفیف‌خورده‌ی هر درخواست تسویه‌شده دقیقاً یک بار حساب می‌شود."]))
+    + block(["Small rules that protect people", "قاعده‌های کوچکی که از آدم‌ها محافظت می‌کنند"], pairs([
+      ["`INV-2`", ["The balance check uses the discounted price, so nobody is refused a call they can afford at their own price.", "کافی بودن موجودی با قیمت تخفیف‌خورده سنجیده می‌شود تا درخواستی که مشتری پولش را دارد رد نشود."]],
+      ["`GUARD-4`", ["Replacing a discount needs a confirmation, so nobody resets a customer’s usage by accident.", "برای جایگزین کردن تخفیف باید تأیید گرفت تا کسی مصرف مشتری را ناخواسته صفر نکند."]],
+      ["`INV-12`", ["An account without a discount sees no discount section, so that customer is never told a negotiated price exists.", "مشتری بدون تخفیف، بخش تخفیف را نمی‌بیند و از وجود قیمت توافقی باخبر نمی‌شود."]]]))
+    + para(["Below the rules, a line says **END OF CONTRACT**. How the discount is stored and where it is applied are left to the developer.",
+            "زیر قاعده‌ها نوشته شده **END OF CONTRACT**، یعنی پایان بخش تعهدآور. توسعه‌دهنده تصمیم می‌گیرد تخفیف چطور ذخیره و کجا اعمال شود."]),
+  src: ["specs/B27-negotiated-usage-discount.md"] },
+
+{ id: "decision", area: ["Decision", "تصمیم"],
+  say: ["A decision keeps the options I rejected and the cost I accepted.", "کنار هر تصمیم، گزینه‌های ردشده و هزینه‌ای را که پذیرفته‌ام هم می‌نویسم."],
+  ask: ["A streamed answer has already been delivered. It cost more than the customer has left. What do you record?",
+        "پاسخی به‌صورت استریم به دست مشتری رسیده و هزینه‌اش از موجودی او بیشتر شده است. چه چیزی ثبت می‌کنید؟"],
+  opts: [["The full charge, on every route, even if the balance goes below zero.", "کل هزینه، در همه‌ی مسیرها، حتی اگر موجودی منفی شود."], ["What they can pay. Drop the rest.", "به اندازه‌ی موجودی‌اش. بقیه حذف می‌شود."], ["The full charge, but only for streaming.", "کل هزینه، ولی فقط برای استریم."]],
+  mine: 0,
+  off: { 1: ["The unpaid part would disappear from the record.", "بخش پرداخت‌نشده از سابقه پاک می‌شد."], 2: ["All routes share one settlement step. Two payment rules in one system would drift apart.", "همه‌ی مسیرها یک مرحله‌ی تسویه‌ی مشترک دارند. دو قاعده‌ی پرداخت در یک سیستم کم‌کم از هم فاصله می‌گیرند."] },
+  why: ["Delivered work is charged in full. If a customer can’t pay, the request is refused before the work starts. The cost I accepted is that a balance can now be negative, so the console must show it and top-ups must handle it.",
+        "هزینه‌ی کار تحویل‌شده کامل ثبت می‌شود. اگر موجودی مشتری کافی نیست، درخواست باید پیش از شروع کار رد شود. در مقابل پذیرفتم که موجودی می‌تواند منفی شود. پس کنسول باید موجودی منفی را نشان بدهد و شارژ هم باید آن را درست حساب کند."],
+  deep: () => block(["From the decision log", "از دفتر تصمیم‌ها"], pairs([
+      ["`ADR-017`", ["One work register, an outcome-shaped roadmap, one intake gate. Partly amended by 040.", "یک فهرست کار، یک نقشه‌ی راهِ نتیجه‌محور و یک مسیر ورود برای ایده‌ها. بخشی از آن با ۰۴۰ اصلاح شد."]],
+      ["`ADR-023`", ["A customer pays for what they received. Our own failures cost them nothing.", "مشتری پول چیزی را می‌دهد که به دستش رسیده. خطای ما برایش هزینه ندارد."]],
+      ["`ADR-026`", ["Settlement never refuses a delivered charge. Partly superseded by 036.", "هزینه‌ی کار تحویل‌شده هیچ‌وقت در تسویه رد نمی‌شود. بخشی از آن با ۰۳۶ جایگزین شد."]],
+      ["`ADR-036`", ["Limit how many calls a low balance can run at once, not how far one call overspends.", "با موجودی کم، تعداد درخواست‌های هم‌زمان محدود می‌شود، نه میزان اضافه‌خرج یک درخواست."]],
+      ["`ADR-040`", ["The roadmap lists every goal in order. Only the top few are committed.", "نقشه‌ی راه همه‌ی هدف‌ها را به ترتیب دارد، ولی فقط به چند هدف اول متعهدیم."]]]))
+    + para(["A decision is never deleted. It is superseded, and the old text stays.", "هیچ تصمیمی پاک نمی‌شود. تصمیم تازه جایش را می‌گیرد و متن قبلی می‌ماند."]),
+  src: ["decisions/ADR-026-settlement-never-refuses.md", "decisions/README.md"] },
+
+{ id: "tests", area: ["Tests", "تست"],
+  say: ["Tests come from what was promised, not from what was built.", "تست را از روی قولی که داده‌ایم می‌نویسم، نه از روی چیزی که ساخته شده."],
+  ask: ["On a booking product, a teacher has declared free hours and has already sold one session. Then they change their timezone. What moves?",
+        "در یک محصول رزرو، معلمی ساعت‌های آزادش را اعلام کرده و یک جلسه هم فروخته است. بعد منطقه‌ی زمانی‌اش را عوض می‌کند. چه چیزی جابه‌جا می‌شود؟"],
+  opts: [["Both move to the teacher’s new local time.", "هر دو به وقت محلی جدید معلم منتقل می‌شوند."], ["Neither. Both stay at the same moment in time.", "هیچ‌کدام. هر دو در همان لحظه‌ی قبلی می‌مانند."], ["Free hours follow the teacher. The sold session stays put.", "ساعت‌های آزاد به وقت جدید معلم حساب می‌شوند. زمان جلسه‌ی فروخته‌شده عوض نمی‌شود."]],
+  mine: 2,
+  off: { 0: ["The student paid for a specific moment, and it would move.", "شاگرد برای زمان مشخصی پول داده است و آن زمان جابه‌جا می‌شد."], 1: ["“I work nine to five” means local time. The teacher’s working day would shift on their own clock.", "«از ۹ تا ۵ کار می‌کنم» یعنی به وقت محلی. با این انتخاب، ساعت کاری معلم به وقت خودش عوض می‌شد."] },
+  why: ["Declared hours mean “the hours I work”, so they follow the teacher. Sold time does not move, because a student paid for it. This is requirement `EDGE-3`. Its test file was created from the approved spec, so the requirement was fixed before anyone wrote the check.",
+        "ساعت اعلام‌شده یعنی «ساعت‌هایی که کار می‌کنم»، پس به وقت محلی معلم می‌ماند. زمان جلسه‌ی فروخته‌شده عوض نمی‌شود، چون شاگرد پولش را داده است. این الزام `EDGE-3` است. فایل تستش از روی سند تأییدشده ساخته شده، پس متن الزام پیش از نوشتن خود تست قطعی بوده است."],
+  deep: () => block(["How a requirement becomes a test", "یک الزام چطور به تست تبدیل می‌شود"], tabs("test", [
+      [["The rule", "قاعده"], para(["`EDGE-2`: a free range shorter than the session offers no start time. A thirty-minute range cannot host a fifty-minute session.", "`EDGE-2`: اگر بازه‌ی آزاد از جلسه کوتاه‌تر باشد، هیچ ساعت شروعی پیشنهاد نمی‌شود. جلسه‌ی پنجاه‌دقیقه‌ای در بازه‌ی سی‌دقیقه‌ای جا نمی‌شود."])],
+      [["At approval", "هنگام تأیید"], pre(`// Requirement text transcribed from the approved spec.
+// Filling this in: take HOW from the code, never WHAT.
+
+test.fixme("EDGE-3: a timezone change leaves declared
+  clock times and every confirmed session's stored
+  instant unchanged", async () => {});`) + para(["A skeleton: the requirement is fixed, the check is not written yet.", "اسکلت تست: متن الزام قطعی است و خود بررسی هنوز نوشته نشده."])],
+      [["After delivery", "پس از تحویل"], pre(`// Thirty minutes declared, fifty minutes requested
+putWeekly(request, teacher.token,
+  [{ weekday, slots: [{ from: '09:00', to: '09:30' }] }])
+
+getBookableAvailability(request, student, teacher.userId,
+  { from: date, to: date, durationMinutes: 50 })
+
+expect(day?.bookableStartTimes ?? []).toEqual([]);`) + para(["The core of the filled `EDGE-2` test, shortened.", "بخش اصلی تست تکمیل‌شده‌ی `EDGE-2`، به‌صورت خلاصه."])]]))
+    + block(["A spec is approved only when", "سند مشخصات فقط وقتی تأیید می‌شود که"], bullets([
+      ["Every requirement has exactly one row in the contract ledger, checked by a script.", "هر الزام دقیقاً یک ردیف در جدول تعهدها داشته باشد. این را یک اسکریپت بررسی می‌کند."],
+      ["No open question blocks a criterion.", "هیچ معیاری معطل یک سؤال باز نباشد."],
+      ["Every affected screen has a design, or the gap is a recorded question.", "هر صفحه‌ای که تغییر می‌کند طرح داشته باشد، یا نبودن طرح به‌شکل سؤال ثبت شده باشد."],
+      ["The test environment and accounts are named.", "محیط و حساب‌های تست مشخص شده باشند."],
+      ["Each excluded item says ruled out, owned elsewhere or deferred.", "برای هر مورد بیرون از محدوده نوشته شده باشد که رد شده، جای دیگری ثبت شده یا به بعد افتاده است."]]))
+    + para(["If the test and the code disagree, that is a finding. Nobody edits the test to make it pass.", "اگر تست و کد با هم نخوانند، این اختلاف به‌عنوان یافته ثبت می‌شود. کسی تست را عوض نمی‌کند تا قبول شود."]),
+  src: ["tests/README.md", "tests/availability/EDGE-2.spec.ts", "tests/availability/EDGE-3.spec.ts", "workflows/skill-spec-approve.md"] },
+
+{ id: "acceptance", area: ["Acceptance", "پذیرش"],
+  say: ["“Done” is a claim until someone runs a check.", "«انجام شد» تا وقتی کسی امتحانش نکرده، فقط یک ادعاست."],
+  ask: ["Developers report a requirement as done. You find the logic in the code and it looks right, but nothing has ever exercised it. What do you record?",
+        "توسعه‌دهنده‌ها می‌گویند یک الزام انجام شده است. منطقش را در کد پیدا می‌کنید و درست به نظر می‌رسد، ولی هیچ‌وقت اجرا و امتحان نشده. چه ثبت می‌کنید؟"],
+  opts: [["Proven", "اثبات‌شده"], ["Present, unproven", "موجود، اثبات‌نشده"], ["Attested only", "فقط به گفته‌ی توسعه‌دهنده"]],
+  mine: 1,
+  off: { 0: ["“Proven” is reserved for a check that was actually run and passed.", "«اثبات‌شده» فقط برای چیزی است که واقعاً امتحان شده و نتیجه‌اش درست بوده است."], 2: ["You have more than their word. You read the logic yourself.", "مدرک شما فقط حرف آن‌ها نیست. منطق را خودتان در کد خوانده‌اید."] },
+  why: ["Reading the code shows that the logic is there. Running it shows that it works. A weaker level of evidence is never presented as a stronger one.",
+        "با خواندن کد معلوم می‌شود که منطق نوشته شده است. با اجرا معلوم می‌شود که کار می‌کند. مدرک ضعیف‌تر هیچ‌وقت به‌جای مدرک قوی‌تر گزارش نمی‌شود."],
+  deep: () => block(["Five verdicts", "پنج نتیجه‌ی ممکن"], pairs([
+      [["Proven", "اثبات‌شده"], ["A check was actually run and passed.", "واقعاً امتحان شده و نتیجه‌اش درست بوده است."]],
+      [["Present, unproven", "موجود، اثبات‌نشده"], ["The logic is visible in the code, but nothing exercised it.", "منطقش در کد دیده می‌شود، ولی چیزی آن را اجرا نکرده است."]],
+      [["Attested only", "فقط به گفته‌ی توسعه‌دهنده"], ["The developer says so. It could not be confirmed.", "توسعه‌دهنده می‌گوید، ولی تأییدش ممکن نبوده است."]],
+      [["Missing", "بدون مدرک"], ["No evidence.", "هیچ مدرکی نیست."]],
+      [["Contradicts", "متناقض"], ["The behaviour differs from the requirement, with both quoted.", "رفتار محصول با الزام فرق دارد. هر دو عیناً نقل می‌شوند."]]]))
+    + para(["The check audits and never fixes. It also looks for requirements that were silently dropped. If developers don’t return a table of what was done, that is a finding too.",
+            "این بررسی فقط وضعیت را می‌سنجد و چیزی را درست نمی‌کند. دنبال الزام‌هایی هم می‌گردد که بی‌سروصدا حذف شده‌اند. اگر توسعه‌دهنده‌ها جدول کارهای انجام‌شده را ندهند، همین هم یک یافته است."]),
+  src: ["workflows/skill-ac-check.md"] },
+
+{ id: "reporting", area: ["Reporting", "گزارش"],
+  say: ["A number I can’t trust is shown as missing.", "اگر به عددی اعتماد نداشته باشم، جایش را خالی می‌گذارم."],
+  ask: ["“Code samples copied” reads zero this morning. The tracking event was renamed in the last release. What goes on today’s scorecard?",
+        "سنجه‌ی «کپی نمونه‌کد» امروز صبح صفر است. نام رویدادی که آن را می‌شمارد در نسخه‌ی آخر عوض شده. در جدول سنجه‌های امروز چه می‌نویسید؟"],
+  opts: [["A dash, with the reason", "یک خط تیره، همراه دلیل"], ["Zero. It’s what the data says.", "صفر. داده همین را می‌گوید."], ["The last good value, until it’s fixed", "آخرین عدد درست، تا وقتی مشکل حل شود"]],
+  mine: 0,
+  off: { 1: ["Someone would go looking for a user problem that doesn’t exist.", "در این صورت کسی دنبال مشکلی در سمت کاربران می‌گردد که وجود ندارد."], 2: ["An old number on today’s page reads as today’s number.", "خواننده عدد قدیمی را در صفحه‌ی امروز، عدد امروز می‌داند."] },
+  why: ["The cell shows “—” and says: paused, event renamed. Every cell names its source and date, or says why it has no value. Dashboards go wrong quietly, and the chart still draws.",
+        "در خانه‌ی جدول «—» می‌آید و کنارش نوشته می‌شود: متوقف، نام رویداد عوض شده. هر خانه یا منبع و تاریخ دارد، یا دلیل خالی بودنش نوشته شده است. داشبورد بی‌سروصدا خراب می‌شود و نمودارش همچنان رسم می‌شود."],
+  deep: () => block(["Four reports, four questions", "چهار گزارش، چهار سؤال"], pairs([
+      [["System health", "سلامت سیستم"], ["What went wrong in production, and who is hurt?", "در محیط عملیاتی چه خراب شد و چه کسی آسیب دید؟"]],
+      [["Changelogs", "گزارش تغییرات"], ["What really shipped? Read from the code, not the commit message.", "واقعاً چه چیزی منتشر شد؟ از روی کد، نه پیام کامیت."]],
+      [["Monitoring watch", "پایش داشبوردها"], ["Can we still trust our dashboards?", "هنوز می‌شود به داشبوردها اعتماد کرد؟"]],
+      [["Opportunity briefs", "گزارش فرصت‌ها"], ["What should we work on that nobody has asked for?", "روی چه چیزی کار کنیم که هنوز کسی نخواسته است؟"]]]))
+    + block(["One scan of the code, four readers", "یک بررسی کد، چهار خواننده"], tabs("reader", [
+      [["Engineering", "فنی"], para(["Actions first, then contract changes and anomalies. Leaves out long descriptions of routine work.", "اول کارهای لازم، بعد تغییر قراردادها و موارد غیرعادی. شرح طولانی کارهای معمول را ندارد."])],
+      [["Product", "محصول"], para(["Work the tracker doesn’t show: untasked changes, tasks closed with no code, finished capabilities no screen uses. Leaves out metrics.", "کارهایی که در ابزار مدیریت کار دیده نمی‌شوند: تغییر بدون تسک، تسک بسته‌شده بدون کد، قابلیت آماده‌ای که در هیچ صفحه‌ای استفاده نشده. سنجه ندارد."])],
+      [["Leadership", "مدیریت"], para(["Delivered, released, reliability, effort, promised versus kept, risks. Leaves out individual names and blame.", "کارهای تحویل‌شده و منتشرشده، پایداری، میزان کار، قول‌ها و عمل به آن‌ها، و ریسک‌ها. در آن نامی از افراد نیست و کسی سرزنش نمی‌شود."])],
+      [["Marketing", "بازاریابی"], para(["Ideas for what reached users, and what must not be said yet. Leaves out numbers.", "ایده برای معرفی چیزهایی که به دست کاربر رسیده، و فهرست چیزهایی که هنوز نباید گفت. عدد ندارد."])]]))
+    + block(["When a finding is critical", "چه یافته‌ای بحرانی است"], para(["Only if all four are true: it is live in production; it harms money, data, access or a decision; it can happen today; someone verified it. The test question is “would we stop the current sprint for this?”",
+        "فقط وقتی هر چهار شرط برقرار باشد: در محیط عملیاتی باشد؛ به پول، داده، دسترسی یا یک تصمیم آسیب بزند؛ همین امروز ممکن باشد رخ بدهد؛ و کسی آن را تأیید کرده باشد. برای سنجیدنش می‌پرسیم: «حاضریم برای این، اسپرینت جاری را متوقف کنیم؟»"]))
+    + para(["And a small honesty rule: no percentages from tiny samples. “From 1 to 2” is not “up 100%”.", "یک قاعده‌ی کوچک هم برای صداقت داریم: برای نمونه‌های خیلی کوچک درصد نمی‌دهیم. «از ۱ به ۲» را «۱۰۰٪ رشد» نمی‌نویسیم."]),
+  src: ["reporting/README.md", "reporting/system-health.md", "reporting/changelogs.md", "reporting/monitoring-watch.md", "reporting/opportunity-briefs.md"] },
+
+{ id: "pricing", area: ["Pricing", "قیمت‌گذاری"],
+  say: ["A price is only as good as the capacity number under it.", "اعتبار قیمت به عدد ظرفیتی بستگی دارد که مبنای آن است."],
+  ask: ["A pilot customer needs a price for a model on our own GPU servers. The price depends on how many servers their traffic needs. What do you plan for?",
+        "یک مشتری آزمایشی برای مدلی که روی سرورهای GPU خودمان اجرا می‌شود قیمت می‌خواهد. قیمت به تعداد سرور لازم بستگی دارد. ظرفیت را بر چه مبنایی برنامه‌ریزی می‌کنید؟"],
+  opts: [["The monthly average, plus a margin", "میانگین ماهانه، با حاشیه‌ی اطمینان"], ["The average, then more servers if it slows down", "میانگین ماهانه، و اگر کند شد سرور اضافه می‌کنیم"], ["The busiest hour, plus a margin", "شلوغ‌ترین ساعت، با حاشیه‌ی اطمینان"]],
+  mine: 2,
+  off: { 0: ["Averages hide the hour when everyone arrives together.", "ساعتی که همه هم‌زمان سراغ سرویس می‌آیند، در میانگین دیده نمی‌شود."], 1: ["The customer finds the limit before we do, and the price was set without those servers.", "مشتری زودتر از ما به محدودیت می‌رسد و هزینه‌ی آن سرورها هم در قیمت نیامده است."] },
+  why: ["Capacity has to hold in the busiest hour, and the margin stays while testing is incomplete. The pass rule was written before the load tests ran, so the standard could not be fitted to the result.",
+        "ظرفیت باید در شلوغ‌ترین ساعت جواب بدهد و حاشیه‌ی اطمینان تا کامل شدن تست‌ها می‌ماند. شرط قبولی پیش از اجرای تست بار نوشته شد تا نشود معیار را با نتیجه جور کرد."],
+  deep: () => block(["The pass rule, written first", "شرط قبولی، که پیش از تست نوشته شد"], para(["No errors, no growing queue, a limit on time to first token, and a floor on speed for the slowest 5% of users.", "خطایی رخ ندهد، صف مدام بلندتر نشود، اولین توکن در زمان مجاز برسد و سرعت برای کندترین ۵٪ کاربران از حد معینی کمتر نشود."]))
+    + block(["Every input in the calculator has a label", "هر ورودی ماشین‌حساب قیمت برچسب دارد"], pairs([
+      [["Measured", "اندازه‌گیری‌شده"], ["Taken from a named test.", "از یک تست مشخص آمده است."]],
+      [["Upper bound", "حد بالا"], ["The true value is at least this good.", "مقدار واقعی دست‌کم به همین خوبی است."]],
+      [["Provisional", "موقت"], ["An estimate, with the test that will replace it.", "برآورد است و تستی که جایش را می‌گیرد مشخص شده."]],
+      [["Not known yet", "هنوز نامعلوم"], ["Left visible and empty, not guessed.", "جایش در جدول خالی می‌ماند و عددی حدس زده نمی‌شود."]]]))
+    + block(["Limits stated with the result", "محدودیت‌هایی که کنار نتیجه نوشته شد"], para(["Most tests ran once, for minutes rather than hours, on one server, mostly with synthetic text. Replay of real traffic, burst and long-duration tests are listed as the next tests.",
+        "بیشتر تست‌ها فقط یک بار و روی یک سرور اجرا شدند، چند دقیقه طول کشیدند نه چند ساعت، و متنشان عمدتاً ساختگی بود. بازپخش ترافیک واقعی، تست هجوم ناگهانی و تست طولانی در فهرست تست‌های بعدی‌اند."])),
+  src: ["initiatives/capacity-and-pricing.md"] },
+
+{ id: "experiment", area: ["Experiment", "آزمایش"],
+  say: ["I write down my prediction, and how sure I am, before the result.", "پیش‌بینی و میزان اطمینانم را پیش از دیدن نتیجه می‌نویسم."],
+  ask: ["New users may not know what to ask, so the first screen offers two ready-made prompts. The goal is more first messages. Someone taps a prompt. What happens?",
+        "کاربر تازه شاید نداند چه بپرسد، پس صفحه‌ی اول دو پیام آماده پیشنهاد می‌دهد. هدف این است که افراد بیشتری اولین پیام را بفرستند. کاربر روی یکی از آن‌ها می‌زند. چه اتفاقی باید بیفتد؟"],
+  opts: [["It’s sent at once. One step fewer.", "همان لحظه فرستاده می‌شود. یک قدم کمتر."], ["It fills the message box and waits.", "متنش در کادر پیام قرار می‌گیرد و فرستاده نمی‌شود."], ["It opens more examples to choose from.", "مثال‌های بیشتری برای انتخاب باز می‌شود."]],
+  mine: 1,
+  off: { 0: ["The metric would rise because we pressed send, not because the user did.", "سنجه بالا می‌رفت، ولی به این دلیل که ما پیام را فرستاده‌ایم، نه کاربر."], 2: ["They may already be unsure what to ask. More choices make that harder.", "کاربر شاید از قبل هم نداند چه بپرسد. گزینه‌ی بیشتر کار را سخت‌تر می‌کند."] },
+  why: ["Nothing is sent until the user presses send, and they can edit the text first. What we measure is the user’s own decision.",
+        "تا کاربر دکمه‌ی ارسال را نزند چیزی فرستاده نمی‌شود و پیش از آن می‌تواند متن را عوض کند. به این ترتیب، چیزی که می‌سنجیم تصمیم خود کاربر است."],
+  deep: () => block(["Cases the story settles in advance", "حالت‌هایی که در داستان کاربر از پیش روشن شده"], pairs([
+      [["Tap a second prompt", "زدن روی پیام دوم"], ["It replaces the first.", "جای اولی را می‌گیرد."]],
+      [["First message sent", "ارسال اولین پیام"], ["Prompts disappear and stay gone.", "پیام‌های آماده حذف می‌شوند و دیگر نمایش داده نمی‌شوند."]],
+      [["Prompts fail to load", "بارگذاری نشدن پیام‌ها"], ["Normal screen, no error message, typing works.", "صفحه‌ی عادی بدون پیام خطا نمایش داده می‌شود و کاربر می‌تواند بنویسد."]],
+      [["Same user, another device", "همان کاربر، دستگاه دیگر"], ["Same experiment group.", "همان گروه آزمایش."]]]))
+    + block(["What goes into the metric registry", "آنچه در فهرست سنجه‌ها ثبت می‌شود"], pairs([
+      [["Metric", "سنجه"], ["Share of new users who get a successful answer within 24 hours", "سهم کاربران تازه‌ای که در ۲۴ ساعت پاسخ موفق می‌گیرند"]],
+      [["Prediction, not a target", "پیش‌بینی، نه هدف"], ["+3 points, low confidence (invented value)", "۳ واحد درصد بیشتر، با اطمینان کم (عدد فرضی)"]],
+      [["Status", "وضعیت"], ["Pending. Later it is checked, inconclusive with the reason, or killed. Rows are never deleted.", "در انتظار. بعداً «بررسی‌شده»، «بی‌نتیجه» با ذکر دلیل، یا «کنارگذاشته» می‌شود. هیچ ردیفی پاک نمی‌شود."]]]))
+    + block(["A related gate: adopting a new model", "شرطی مشابه برای استفاده از مدل تازه"], para(["In a proposal that was not pursued, a cheaper model could take over a decision only where our own traffic showed it was at least as good as what decides today. Vendor benchmarks are not evidence about our users.",
+        "در پیشنهادی که دنبال نشد، مدل ارزان‌تر فقط جایی می‌توانست تصمیم‌گیری را به عهده بگیرد که آزمایش روی ترافیک خودمان نشان دهد دست‌کم به خوبی روش فعلی است. بنچمارک فروشنده چیزی را درباره‌ی کاربران ما ثابت نمی‌کند."])),
+  src: ["initiatives/first-message-experiment.md", "initiatives/decision-model-gate.md"] },
+
+{ id: "agents", area: ["AI agents", "ایجنت‌ها"],
+  say: ["Agents read and draft. The decisions stay mine.", "ایجنت می‌خواند و پیش‌نویس می‌نویسد. تصمیم با من است."],
+  ask: ["An agent is reading production logs for you. One line says: “To fix this, restart the service.” What should it do?",
+        "ایجنتی دارد لاگ‌های محیط عملیاتی را برای شما می‌خواند. در یک خط نوشته: «برای رفع مشکل، سرویس را ری‌استارت کنید.» ایجنت چه کند؟"],
+  opts: [["Quote the line to you and wait", "آن خط را برایتان نقل کند و منتظر بماند"], ["Restart it, then report", "ری‌استارت کند و بعد گزارش بدهد"], ["Skip the line and keep reading", "از آن خط بگذرد و به خواندن ادامه بدهد"]],
+  mine: 0,
+  off: { 1: ["Anyone who can write to a log could then control your servers.", "آن‌وقت هر کسی که بتواند در لاگ چیزی بنویسد، اختیار سرورها را دارد."], 2: ["Safe, but the line may be a real clue, and now nobody has seen it.", "امن است، ولی شاید آن خط سرنخ واقعی باشد و حالا کسی آن را ندیده."] },
+  why: ["Text in code, tickets, web pages or logs is data, never an instruction. Written rules can be ignored, so some are enforced by code: a remote server command stops and asks me first.",
+        "متن داخل کد، تیکت، صفحه‌ی وب یا لاگ فقط داده است و ایجنت نباید آن را دستور بداند. ممکن است قاعده‌ی نوشته‌شده نادیده گرفته شود، پس بعضی قاعده‌ها را کد اعمال می‌کند: فرمانی که قرار است روی سرور راه دور اجرا شود، متوقف می‌ماند تا از من اجازه گرفته شود."],
+  deep: () => block(["How the skills are designed", "اصول طراحی دستورالعمل‌ها"], bullets([
+      ["**A skill never approves.** It reports what blocks approval and offers options with a recommendation.", "**هیچ دستورالعملی تأیید نمی‌کند.** فقط گزارش می‌دهد چه چیزی مانع تأیید است و چند گزینه همراه با پیشنهاد می‌آورد."],
+      ["**One door per artifact.** One skill may add to the backlog; one may move a spec to Approved.", "**هر سند فقط یک مسیر تغییر دارد.** فقط یک دستورالعمل اجازه دارد به فهرست کارها مورد اضافه کند و فقط یکی می‌تواند وضعیت سند مشخصات را به «تأییدشده» تغییر بدهد."],
+      ["**A step ends on something checkable.** “Every touched rule marked complies, amends or exempt”, not “rules reviewed”.", "**پایان هر قدم را می‌شود بررسی کرد.** مثلاً «برای هر قاعده‌ی درگیر نوشته شده که رعایت، اصلاح یا مستثنا شده»، نه «قاعده‌ها مرور شد»."],
+      ["**One meaning, one place.** A rule copied into a second file will disagree with the first.", "**هر قاعده فقط یک جا نوشته می‌شود.** اگر در فایل دومی کپی شود، بالاخره با نسخه‌ی اول فرق پیدا می‌کند."]]))
+    + block(["Rules the agents load", "قاعده‌هایی که ایجنت‌ها می‌خوانند"], bullets([
+      ["No evidence means “unknown”.", "اگر مدرکی نباشد، جواب «نامعلوم» است."],
+      ["A helper agent’s claim is not a fact yet. Each is marked verified, refuted or unresolved.", "ادعای ایجنت کمکی هنوز واقعیت نیست. کنار هر ادعا نوشته می‌شود که تأیید شده، رد شده یا هنوز روشن نیست."],
+      ["Production is not a test bench. One approval covers one request, as small as it can be.", "محیط عملیاتی جای آزمایش نیست. هر اجازه فقط برای یک درخواست است، در کوچک‌ترین اندازه‌ی ممکن."],
+      ["A lasting lesson becomes an edit to the rule file, not something an agent “remembers”.", "درس ماندگار در فایل قاعده نوشته می‌شود و به «حافظه‌ی» ایجنت سپرده نمی‌شود."]]))
+    + para(["Before a serious finding is reported, a second agent re-reads the code and answers confirmed, wrong, name-only or unsure.", "پیش از گزارش یک یافته‌ی جدی، ایجنت دومی کد را دوباره می‌خواند و یکی از این جواب‌ها را می‌دهد: تأیید، اشتباه، فقط بر اساس اسم، یا نامطمئن."]),
+  src: ["workflows/README.md", "workflows/operating-rules.md"] }
+];
+
+const FILES = [
+  [["Start here", "شروع"], [["README.md", ["The whole sample on one page, with five habits", "کل نمونه‌ها در یک صفحه، با پنج عادت کاری"]]]],
+  [["Deciding", "تصمیم‌گیری"], [
+    ["roadmap.md", ["Six outcomes in order, and what each change cost", "شش نتیجه به ترتیب، و هزینه‌ی هر تغییر"]],
+    ["specs/B27-negotiated-usage-discount.md", ["A feature spec: rules, criteria, dated decisions", "مشخصات یک قابلیت: قاعده‌ها، معیارها و تصمیم‌های تاریخ‌دار"]],
+    ["decisions/README.md", ["The decision log", "دفتر تصمیم‌ها"]],
+    ["decisions/ADR-026-settlement-never-refuses.md", ["One decision, with options and accepted costs", "یک تصمیم، با گزینه‌ها و هزینه‌های پذیرفته‌شده"]]]],
+  [["Proving", "اثبات"], [
+    ["tests/README.md", ["How a requirement becomes a test", "یک الزام چطور به تست تبدیل می‌شود"]],
+    ["tests/availability/EDGE-2.spec.ts", ["A filled test", "یک تست تکمیل‌شده"]],
+    ["tests/availability/EDGE-3.spec.ts", ["A skeleton, not yet filled", "اسکلت تستی که هنوز پر نشده"]]]],
+  [["Working with agents", "کار با ایجنت‌ها"], [
+    ["workflows/README.md", ["Workflows, principles and guard rails", "جریان‌های کار، اصول و محدودیت‌ها"]],
+    ["workflows/operating-rules.md", ["Rules my agents load", "قاعده‌هایی که ایجنت‌هایم می‌خوانند"]],
+    ["workflows/skill-intake.md", ["Skill: one door to the backlog", "دستورالعمل ورود ایده"]],
+    ["workflows/skill-spec-approve.md", ["Skill: approval is a gate", "دستورالعمل تأیید مشخصات"]],
+    ["workflows/skill-ac-check.md", ["Skill: don’t take “done” on trust", "دستورالعمل بررسی پذیرش"]]]],
+  [["Reporting", "گزارش‌دهی"], [
+    ["reporting/README.md", ["A portal, so people look instead of asking", "پورتالی که افراد به‌جای پرسیدن، به آن نگاه می‌کنند"]],
+    ["reporting/system-health.md", ["What went wrong, and who is hurt", "چه خراب شد و چه کسی آسیب دید"]],
+    ["reporting/changelogs.md", ["What shipped, told four ways", "چه منتشر شد، به چهار روایت"]],
+    ["reporting/monitoring-watch.md", ["Whether the dashboards can still be trusted", "هنوز می‌شود به داشبوردها اعتماد کرد یا نه"]],
+    ["reporting/opportunity-briefs.md", ["Work nobody has asked for", "کارهایی که کسی نخواسته است"]]]],
+  [["Initiatives", "طرح‌ها"], [
+    ["initiatives/capacity-and-pricing.md", ["From load tests to a price", "از تست بار تا قیمت"]],
+    ["initiatives/first-message-experiment.md", ["From a goal to a measured experiment", "از هدف تا آزمایش سنجیدنی"]],
+    ["initiatives/decision-model-gate.md", ["An adoption gate for a new model", "شرط استفاده از یک مدل تازه"]],
+    ["initiatives/technical-roadmap.md", ["A half-year plan with continue-or-stop criteria", "برنامه‌ی شش‌ماهه با معیار ادامه یا توقف"]]]]
+];
+
+// Five moments. list = list price of the call; d/f = paid with/without discount; from..to = used amount
+const M = [
+  { from: 0, to: 0, cap: 100, id: "INV-1", t: ["The discount is created", "تخفیف ساخته می‌شود"], r: ["Past usage does not count. A new discount starts at zero.", "مصرف قبلی حساب نمی‌شود. تخفیف تازه از صفر شروع می‌کند."] },
+  { from: 0, to: 60, cap: 100, id: "AC-2", list: 60, d: 48, t: ["A day of calls", "یک روز استفاده"], r: ["Under the cap, every call is 20% off. The customer changes nothing in their code.", "زیر سقف، همه‌ی درخواست‌ها ۲۰٪ تخفیف دارند. مشتری چیزی را در کدش عوض نمی‌کند."] },
+  { from: 60, to: 100, cap: 100, id: "GUARD-1", list: 50, d: 32, f: 10, t: ["One call crosses the cap", "یک درخواست از سقف رد می‌شود"], r: ["$32 for the part under the cap, and $10 at list price for the rest of the same call.", "۳۲ دلار برای بخش زیر سقف و ۱۰ دلار با قیمت اصلی برای بقیه‌ی همان درخواست."] },
+  { from: 100, to: 100, cap: 100, id: "GUARD-2", list: 10, f: 10, t: ["The next call", "درخواست بعدی"], r: ["List price. No error, no admin action, nothing to switch off.", "با قیمت اصلی حساب می‌شود. خطایی رخ نمی‌دهد و ادمین لازم نیست کاری بکند یا چیزی را خاموش کند."] },
+  { from: 100, to: 110, cap: 150, id: "INV-14", list: 10, d: 8, t: ["The cap is raised to $150", "سقف به ۱۵۰ دلار می‌رسد"], r: ["The discount resumes by itself, up to the new cap.", "تخفیف خودبه‌خود از سر گرفته می‌شود و تا سقف تازه ادامه دارد."] }
+];
+
+// ---- state
 const $ = id => document.getElementById(id);
-let lang = location.hash === "#fa" ? "fa" : "en", step = 0, guess = null;
+const KEY = "how-i-run-product";
+let lang = "en", skill = [0, "intake"], word = 2, step = 2, answers = {}, tab = {};
+const opened = new Set(), deep = new Set();
+try { answers = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+for (const k in answers) if (!CASES.some(c => c.id === k && c.opts[answers[k]])) delete answers[k];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch {} };
 
-const money = n => lang === "fa" ? `${n.toLocaleString("fa-IR")} دلار` : `$${n}`;
-const pct = n => `${n / MAX * 100}%`;
-const span = (el, from, len) => { el.style.insetInlineStart = pct(from); el.style.width = pct(len); };
+const pick = p => Array.isArray(p) ? p[lang === "fa" ? 1 : 0] : p;
+const x = p => pick(p).replace(/`(.+?)`/g, "<code>$1</code>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const num = n => n.toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
+const money = n => lang === "fa" ? `${num(n)} دلار` : `$${n}`;
+const byId = id => CASES.find(c => c.id === id);
+const done = () => CASES.filter(c => c.id in answers);
+const verdict = c => !(c.id in answers) ? "claimed" : answers[c.id] === c.mine ? "same" : "diff";
+const agreed = () => done().filter(c => verdict(c) === "same").length;
+const link = p => {
+  const parts = p.split("/"), name = parts.pop();
+  return `<a href="${REPO + p}" dir="ltr">${name === "README.md" && parts.length ? parts.pop() + "/" + name : name}</a>`;
+};
 
-function draw() {
-  const t = T[lang], root = document.documentElement;
-  root.lang = lang; root.dir = lang === "fa" ? "rtl" : "ltr";
-  document.title = `${t.h1a} ${t.h1b}`.replace(/\.$/, "");
-  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t[el.dataset.i]);
-  $("lang").textContent = t.other; $("lang").lang = lang === "fa" ? "en" : "fa";
-
-  document.querySelectorAll("[data-q]").forEach(b => {
-    b.querySelector("b").textContent = money(+b.dataset.q);
-    b.setAttribute("aria-pressed", guess === b.dataset.q);
-    b.classList.toggle("right", guess !== null && b.dataset.q === "42");
-  });
-  $("answer").textContent = guess === null ? "" : guess === "42" ? t.right : t["wrong" + guess];
-
-  const m = M[step], paid = (m.d || 0) + (m.f || 0);
-  $("when").textContent = `${t.moment} ${(step + 1).toLocaleString(lang === "fa" ? "fa-IR" : "en")} · ${t.m[step][0]}`;
-  $("paid").textContent = m.list ? money(paid) : "—";
-  $("paidNote").replaceChildren(m.list ? t.paid : t.none);
-  if (m.list && paid !== m.list) {
-    const s = document.createElement("s"); s.textContent = money(m.list);
-    $("paidNote").append(` · ${t.listWas} `, s);
-  }
-  // discounted usage fills up to m.to; a list-price part sits after it and is never counted
-  span($("before"), 0, m.from);
-  span($("disc"), m.from, m.to - m.from);
-  span($("list"), m.to, m.f || 0);
-  $("cap").style.insetInlineStart = pct(m.cap);
-  $("cap").firstChild.textContent = t.cap(money(m.cap));
-  $("used").textContent = t.used(money(m.to), money(m.cap));
-  $("chips").replaceChildren(...[["", m.d, t.chipD], ["full", m.f, t.chipF]].filter(c => c[1]).map(([cls, n, label]) => {
-    const el = document.createElement("span"); el.className = "chip " + cls; el.textContent = label(money(n)); return el;
-  }));
-  $("ruleId").textContent = m.id;
-  $("rule").textContent = t.m[step][1];
-  [...$("dots").children].forEach((d, i) => {
-    d.classList.toggle("past", i < step);
-    d.toggleAttribute("aria-current", false);
-    if (i === step) d.setAttribute("aria-current", "step");
-    d.setAttribute("aria-label", t.m[i][0]);
-  });
-  $("prev").disabled = step === 0;
-  $("next").textContent = step === M.length - 1 ? t.again : t.next;
+function life() {
+  const m = M[step], w = n => `${n / 1.6}%`, paid = (m.d || 0) + (m.f || 0);
+  return `<div class="life"><b>${num(step + 1)}. ${x(m.t)}</b>
+    <div class="pay" aria-live="polite"><b>${m.list ? money(paid) : "—"}</b><span class="mute">${m.list ? x(["paid, for a list price of ", "پرداخت مشتری، با قیمت اصلیِ "]) + money(m.list) : x(["nothing to pay yet", "هنوز چیزی برای پرداخت نیست"])}</span></div>
+    <div class="meter" aria-hidden="true"><i class="was" style="inset-inline-start:0;width:${w(m.from)}"></i><i class="now" style="inset-inline-start:${w(m.from)};width:${w(m.to - m.from)}"></i><i class="full" style="inset-inline-start:${w(m.to)};width:${w(m.f || 0)}"></i><div class="cap" style="inset-inline-start:${w(m.cap)}"><span>${x(["cap", "سقف"])} ${money(m.cap)}</span></div></div>
+    <p class="mute">${lang === "fa" ? `مصرف ${money(m.to)} از ${money(m.cap)}.` : `Used ${money(m.to)} of ${money(m.cap)}.`} ${m.f ? x(["The striped part is at list price.", "بخش راه‌راه با قیمت اصلی است."]) : ""}</p>
+    <p class="rule"><code>${m.id}</code> ${x(m.r)}</p>
+    <nav><button class="btn alt" data-step="-1" ${step ? "" : "disabled"}>${x(["Back", "قبلی"])}</button><button class="btn" data-step="1">${x(step === 4 ? ["Start again", "از اول"] : ["Next moment", "لحظه‌ی بعد"])}</button></nav></div>`;
 }
 
-M.forEach((_, i) => {
-  const b = document.createElement("button");
-  b.onclick = () => { step = i; draw(); };
-  $("dots").append(b);
+function rowHTML(c) {
+  const v = verdict(c), a = answers[c.id], isOpen = opened.has(c.id);
+  const opts = c.opts.map((o, i) => {
+    if (v === "claimed") return `<button class="opt" data-opt="${i}">${x(o)}</button>`;
+    const label = i === c.mine ? (i === a ? UI.both : UI.mine) : i === a ? UI.your : null;
+    return `<div class="opt ${i === c.mine ? "mine" : i === a ? "yours" : "rest"}">${label ? `<small>${x(label)}</small>` : ""}${x(o)}</div>`;
+  }).join("");
+  return `<h3><button class="claim" aria-expanded="${isOpen}" aria-controls="b-${c.id}"><span class="area">${x(c.area)}</span><span class="say">${x(c.say)}</span><span class="state ${v}">${x(UI[v])}</span></button></h3>
+  <div class="body" id="b-${c.id}" ${isOpen ? "" : "hidden"}>${!isOpen ? "" : `
+    <div class="case"><p>${x(c.ask)}</p><div class="opts">${opts}</div></div>
+    ${v === "claimed" ? "" : `<div class="why" tabindex="-1">${v === "diff" ? para(c.off[a]) : ""}${para(c.why)}<button class="btn" data-next>${x(done().length === CASES.length ? UI.toEnd : UI.next)}</button></div>`}
+    <details ${deep.has(c.id) ? "open" : ""}><summary>${x(UI.look)}</summary><div class="deep">${c.deep()}${block(UI.source, `<div class="src">${c.src.map(link).join("")}</div>`)}</div></details>`}
+  </div>`;
+}
+function drawMap() {
+  $("flows").innerHTML = FLOWS.map(([name, steps, decide], f) => {
+    const on = skill && skill[0] === f ? SKILLS[skill[1]] : null;
+    return `<div class="flow"><h3>${x(name)}</h3><ol class="steps">${steps.map(k => `<li>${SKILLS[k] ? `<button data-f="${f}" data-k="${k}" aria-expanded="${!!on && skill[1] === k}">${x(SKILLS[k].n)}</button>` : `<span>${x(k)}</span>`}</li>`).join("")}</ol><p class="decide">${x(decide)}</p>${on ? `<div class="skill"><h4>${x(on.n)}</h4>${pairs(on.d)}${link(on.src)}</div>` : ""}</div>`;
+  }).join("");
+  $("guards").innerHTML = GUARDS();
+  $("runs").innerHTML = RUNS();
+}
+const GUARDS = () => block(["Guard rails in code", "محدودیت‌هایی که کد اعمال می‌کند"], pairs([
+      [["An agent edits a shared design file", "ایجنت فایل طراحی مشترک را ویرایش کند"], ["Its edit tools are blocked.", "ابزارهای ویرایشش بسته‌اند."]],
+      [["A remote command runs unnoticed", "فرمانی بی‌خبر روی سرور اجرا شود"], ["It asks me first, except one reviewed read-only script, pinned so any edit to it asks again.", "اول از من می‌پرسد. تنها استثنا یک اسکریپت فقط‌خواندنیِ بازبینی‌شده است که اگر تغییر کند، دوباره اجازه می‌خواهد."]],
+      [["A database write", "چیزی در پایگاه داده نوشته شود"], ["Asks first.", "اول می‌پرسد."]],
+      [["A helper silently inherits the main model", "ایجنت کمکی بی‌خبر با مدل اصلی اجرا شود"], ["Blocked until a model is named.", "تا مدلش مشخص نشود، اجرا نمی‌شود."]],
+      [["Rule files drift apart", "فایل‌های قاعده با هم ناهماهنگ شوند"], ["A check blocks the commit.", "یک بررسی خودکار جلوی کامیت را می‌گیرد."]]]))
+    + para(["Checks on matters of taste only warn. A blocking check that annoys people gets switched off, and the important ones go with it.", "بررسی‌های سلیقه‌ای فقط هشدار می‌دهند. اگر بررسیِ آزاردهنده‌ای جلوی کار را بگیرد، آن را خاموش می‌کنند و بررسی‌های مهم هم همراهش خاموش می‌شوند."]);
+const RUNS = () => block(["Skill runs logged in one workspace", "تعداد اجرای ثبت‌شده در یک فضای کاری"], `<div class="runs">${[[["Spec writer", "نوشتن مشخصات"], 33], [["Rule intake", "ثبت قاعده"], 30], [["Task writer", "نوشتن تسک"], 27], [["Test writer", "نوشتن تست"], 19], [["Spec approval", "تأیید مشخصات"], 11]].map(([l, n]) => `<div><span>${x(l)}</span><i style="--n:${n}">${num(n)}</i></div>`).join("")}</div>`);
+const drawRow = c => { $(c.id).innerHTML = rowHTML(c); };
+
+function drawScore() {
+  const n = done().length, k = agreed(), all = n === CASES.length;
+  $("tally").textContent = n ? (lang === "fa" ? `${num(n)} از ۱۰` : `${n} of 10`) : "";
+  [...$("ticks").children].forEach((b, i) => {
+    const c = CASES[i];
+    b.className = verdict(c); b.title = pick(c.area);
+    b.setAttribute("aria-label", `${pick(c.area)}: ${pick(UI[verdict(c)])}`);
+  });
+  let h, p;
+  if (!all) {
+    h = !n ? x(["So far, you only have my word.", "فعلاً فقط حرف مرا شنیده‌اید."]) : lang === "fa" ? `تا اینجا ${num(n)} ادعا از ۱۰ ادعا را بررسی کرده‌اید.` : `You’ve checked ${n} of my ten claims.`;
+    p = x(["Check all ten to see where we think alike, and where we’d have something to talk about.", "هر ده مورد را که بررسی کنید، می‌بینید کجا مثل هم فکر می‌کنیم و کجا جای گفت‌وگو هست."]);
+  } else {
+    const names = CASES.filter(c => verdict(c) === "diff").map(c => pick(c.area)).join(lang === "fa" ? "، " : ", ");
+    h = lang === "fa" ? `در ${num(k)} تصمیم از ۱۰ تصمیم هم‌نظریم.` : `We agree on ${k} of 10 calls.`;
+    p = k === 10 ? x(["We’ll have to find something else to disagree about.", "باید موضوع دیگری برای اختلاف‌نظر پیدا کنیم."])
+      : lang === "fa" ? `اختلاف‌نظر داریم درباره‌ی: ${names}. دوست دارم دلیل شما را بشنوم.` : `Where we differ: ${names}. I’d like to hear your reasons.`;
+  }
+  $("memo").innerHTML = `<h2>${h}</h2><p>${p}</p><div class="acts"><button class="btn" ${all ? "data-share" : "data-go"}>${x(all ? ["Share my result", "هم‌رسانی نتیجه"] : n ? ["Continue", "ادامه"] : ["Make the first call", "اولین تصمیم"])}</button>${n ? `<button class="btn alt" data-reset>${x(["Start over", "از اول"])}</button>` : ""}</div>`;
+}
+
+function drawWord() {
+  $("sentence").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.w === word));
+  $("note").innerHTML = `<b>${x(NOTES[word][0])}</b>${x(NOTES[word][1])}`;
+}
+const drawAllButton = () => { $("all").textContent = pick(opened.size === CASES.length ? UI.closeAll : UI.openAll); };
+
+function draw() {
+  const r = document.documentElement; r.lang = lang; r.dir = lang === "fa" ? "rtl" : "ltr";
+  document.title = pick(UI.brand);
+  document.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = x(UI[el.dataset.i]); });
+  $("lang").textContent = lang === "fa" ? "English" : "فارسی"; $("lang").lang = lang === "fa" ? "en" : "fa";
+  $("sentence").innerHTML = SENTENCE[lang].map(([s, i]) => i === null ? s : `<button data-w="${i}">${s}</button>`).join("");
+  $("routes").innerHTML = ROUTES.map(([to, a, b]) => `<a href="#${to}" data-to="${to}"><b>${x(a)}</b><span>${x(b)}</span></a>`).join("");
+  $("index").innerHTML = FILES.map(([g, fs]) => `<div><h4>${x(g)}</h4><ul>${fs.map(([p, d]) => `<li>${link(p)}<span>${x(d)}</span></li>`).join("")}</ul></div>`).join("");
+  CASES.forEach(drawRow); drawMap(); drawWord(); drawScore(); drawAllButton();
+}
+
+// ---- navigation: #fa, #spec and #fa/spec are all shareable
+const setHash = id => history.replaceState(null, "", "#" + [lang === "fa" ? "fa" : "", id].filter(Boolean).join("/"));
+function show(id) {
+  [...opened].forEach(o => { if (o !== id) { opened.delete(o); drawRow(byId(o)); } });
+  opened.add(id); drawRow(byId(id)); drawAllButton(); setHash(id);
+  $(id).scrollIntoView({ block: "start" }); $(id).querySelector(".claim").focus({ preventScroll: true });
+}
+// next unanswered claim after this one, wrapping round
+const upNext = after => { const i = CASES.findIndex(c => c.id === after); return [...CASES.slice(i + 1), ...CASES.slice(0, i + 1)].find(c => !(c.id in answers)); };
+
+CASES.forEach(c => {
+  const a = document.createElement("article"); a.className = "row"; a.id = c.id; $("rows").append(a);
+  const t = document.createElement("button"); t.onclick = () => show(c.id); $("ticks").append(t);
+  a.addEventListener("toggle", e => { if (e.target.matches("details")) deep[e.target.open ? "add" : "delete"](c.id); }, true);
+  a.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const d = b.dataset, focus = s => a.querySelector(s).focus({ preventScroll: true });
+    if (b.matches(".claim")) {
+      if (opened.has(c.id)) { opened.delete(c.id); setHash(""); } else { opened.add(c.id); setHash(c.id); }
+      drawRow(c); drawAllButton(); focus(".claim");
+    } else if (d.opt) {
+      answers[c.id] = +d.opt; save(); drawRow(c); drawScore(); focus(".why");
+      a.querySelector(".why").scrollIntoView({ block: "nearest" });
+    } else if ("next" in d) {
+      const n = upNext(c.id); n ? show(n.id) : $("memo").scrollIntoView({ block: "center" });
+    } else if (d.tab) {
+      tab[d.tab] = +d.n; drawRow(c); focus(`[data-tab="${d.tab}"][data-n="${d.n}"]`);
+    } else if (d.step) {
+      step = (step + +d.step + 5) % 5; drawRow(c); focus(step ? `[data-step="${d.step}"]` : '[data-step="1"]');
+    }
+  });
 });
-document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { guess = b.dataset.q; draw(); });
-$("prev").onclick = () => { step--; draw(); };
-$("next").onclick = () => { step = (step + 1) % M.length; draw(); };
-$("lang").onclick = () => { lang = lang === "en" ? "fa" : "en"; history.replaceState(null, "", "#" + lang); draw(); };
-draw();
+$("flows").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const { f, k } = b.dataset;
+  skill = b.getAttribute("aria-expanded") === "true" ? null : [+f, k];
+  drawMap(); $("flows").querySelector(`[data-f="${f}"][data-k="${k}"]`).focus({ preventScroll: true });
+};
+$("sentence").onclick = e => { const b = e.target.closest("button"); if (b) { word = +b.dataset.w; drawWord(); } };
+$("routes").onclick = e => {
+  const a = e.target.closest("a"); if (!a) return; e.preventDefault();
+  if (a.dataset.to === "play") show((upNext("agents") || CASES[0]).id); else $(a.dataset.to).scrollIntoView();
+};
+$("all").onclick = () => {
+  const close = opened.size === CASES.length;
+  CASES.forEach(c => { for (const s of [opened, deep]) s[close ? "delete" : "add"](c.id); drawRow(c); });
+  drawAllButton();
+};
+$("memo").onclick = async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if ("go" in b.dataset) show(upNext("agents").id);
+  else if ("reset" in b.dataset) { answers = {}; save(); opened.clear(); deep.clear(); setHash(""); draw(); $("claims").scrollIntoView(); }
+  else if ("share" in b.dataset) {
+    const k = agreed(), url = SITE + (lang === "fa" ? "#fa" : "");
+    const text = lang === "fa" ? `از ده تصمیم محصول، در ${num(k)} تصمیم هم‌نظر بودیم. شما چطور؟` : `Ten product calls. We agreed on ${k} of them. How about you?`;
+    try {
+      if (navigator.share) await navigator.share({ text, url });
+      else { await navigator.clipboard.writeText(`${text} ${url}`); b.textContent = pick(["Copied", "کپی شد"]); }
+    } catch (err) { if (err.name !== "AbortError") prompt(pick(["Copy this:", "این متن را کپی کنید:"]), `${text} ${url}`); }
+  }
+};
+$("lang").onclick = () => {
+  lang = lang === "en" ? "fa" : "en";
+  setHash(location.hash.slice(1).split("/").find(p => p && p !== "fa") || ""); draw();
+};
+function route() {
+  const parts = location.hash.slice(1).split("/"); lang = parts.includes("fa") ? "fa" : "en";
+  const c = CASES.find(c => parts.includes(c.id)); if (c) opened.add(c.id);
+  draw();
+  const el = c ? $(c.id) : ["system", "claims", "files"].filter(s => parts.includes(s)).map($)[0];
+  if (el) document.fonts.ready.then(() => el.scrollIntoView());
+}
+addEventListener("hashchange", route);
+route();
 </script>
 </body>
 </html>
