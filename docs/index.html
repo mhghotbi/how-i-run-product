@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a sentence to a proof</title>
+<meta name="description" content="One discount, five moments: how I turn a sentence into a rule anyone can check.">
+<style>
+:root{--bg:#f4f0e8;--ink:#141b24;--mute:#5b6572;--card:#fffdf9;--line:#e0d9cb;--accent:#0f766e;--soft:#dcece8;--full:#c2410c;--gold:#a16207}
+@media (prefers-color-scheme:dark){:root{--bg:#0e131a;--ink:#eef1f4;--mute:#97a3b1;--card:#171f29;--line:#2a3542;--accent:#4fd1c5;--soft:#15343a;--full:#fb8a5c;--gold:#eab354}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+html[lang=fa] body{font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif;line-height:1.9}
+main{max-width:640px;margin:0 auto;padding:20px 20px 56px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+html[lang=fa] h1,html[lang=fa] h2{font-family:inherit;line-height:1.5}
+h1{font-size:clamp(36px,10vw,58px);letter-spacing:-.02em}
+html[lang=fa] h1{letter-spacing:0}
+h2{font-size:25px;margin-bottom:8px}
+section{margin-top:56px}
+p{margin:0 0 12px}
+code{font:600 .8em ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate;background:var(--soft);color:var(--accent);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.mute{color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.top button{border-radius:999px;padding:5px 16px}
+.hero{margin-top:44px}
+.said{display:inline-block;font-style:italic;background:var(--card);border:1px solid var(--line);border-radius:18px;border-end-start-radius:4px;padding:10px 18px;margin-bottom:22px}
+.arrow{color:var(--gold)}
+h1 em{font-style:normal;color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.choices button{display:flex;flex-direction:column;align-items:center;line-height:1.4;padding:12px 6px}
+.choices b{font-size:24px}
+.choices span{font-size:13px;color:var(--mute)}
+.choices button[aria-pressed=true]{border:2px solid var(--ink)}
+.choices button.right{background:var(--soft);border:2px solid var(--accent)}
+#answer{margin:14px 0 0}
+#answer:empty{margin:0}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:18px}
+.dots button{border:0;border-radius:99px;height:22px;padding:0;background:linear-gradient(var(--line),var(--line)) center/100% 5px no-repeat}
+.dots button.past{background-image:linear-gradient(var(--accent),var(--accent))}
+.dots button[aria-current=step]{background-image:linear-gradient(var(--ink),var(--ink));background-size:100% 9px}
+.when{font-weight:700;margin:0}
+.pay{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:86px}
+.pay b{font:700 62px/1.35 Georgia,serif;font-variant-numeric:tabular-nums}
+html[lang=fa] .pay b{font-family:inherit;font-size:52px}
+.pay s{color:var(--mute)}
+.meter{position:relative;height:30px;margin:30px 0 8px;background:var(--bg);border-radius:8px}
+.meter i{position:absolute;top:0;bottom:0;transition:inset-inline-start .6s,width .6s}
+#before{inset-inline-start:0;background:var(--accent);opacity:.35;border-start-start-radius:8px;border-end-start-radius:8px}
+#disc{background:var(--accent)}
+#list{background:repeating-linear-gradient(45deg,var(--full) 0 5px,transparent 5px 8px)}
+#cap{position:absolute;top:-8px;bottom:-8px;width:3px;margin-inline-start:-2px;background:var(--ink);transition:inset-inline-start .6s}
+#cap span{position:absolute;bottom:100%;inset-inline-end:0;white-space:nowrap;font-size:13px;font-weight:700}
+.legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;min-height:34px;margin:14px 0 0}
+.chip{font-size:14px;font-weight:600;border-radius:8px;padding:2px 10px;border:1.5px solid var(--accent);color:var(--accent)}
+.chip.full{border-color:var(--full);color:var(--full)}
+.rule{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px;min-height:6.5em}
+.nav{display:flex;justify-content:space-between;margin-top:6px}
+.nav .go{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600;padding-inline:26px}
+.trace{list-style:none;padding:0;margin:18px 0 0}
+.trace li{position:relative;border-inline-start:2px solid var(--accent);padding:0 18px 18px;margin-inline-start:6px}
+.trace li::before{content:"";position:absolute;inset-inline-start:-7px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.trace li:last-child{border-color:transparent;padding-bottom:0}
+.trace b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.steps{list-style:none;padding:0;margin:18px 0 0;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--line);padding:14px 0}
+.steps li::before{content:counter(s);grid-row:span 2;font:700 28px/1.2 Georgia,serif;color:var(--gold)}
+html[lang=fa] .steps li::before{content:counter(s,persian);font-family:inherit}
+.steps span{color:var(--mute)}
+footer{margin-top:48px}
+footer a{display:block;text-align:center;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none;border-radius:14px;padding:15px;margin-top:20px}
+footer .sig{font-size:14px;color:var(--mute);text-align:center;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><span data-i="brand"></span><button id="lang"></button></div>
+
+  <div class="hero">
+    <div class="said" data-i="said"></div>
+    <h1><span data-i="h1a"></span> <em data-i="h1b"></em></h1>
+    <p class="mute" data-i="lead" style="margin-top:16px"></p>
+  </div>
+
+  <section>
+    <h2 data-i="qTitle"></h2>
+    <p data-i="qStory"></p>
+    <div class="choices">
+      <button data-q="40" aria-pressed="false"><b></b><span data-i="qa"></span></button>
+      <button data-q="42" aria-pressed="false"><b></b><span data-i="qb"></span></button>
+      <button data-q="50" aria-pressed="false"><b></b><span data-i="qc"></span></button>
+    </div>
+    <p id="answer" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2 data-i="lifeTitle"></h2>
+    <p class="mute" data-i="lifeSub"></p>
+    <div class="card">
+      <div class="dots" id="dots"></div>
+      <div aria-live="polite">
+        <p class="when" id="when"></p>
+        <div class="pay"><b id="paid"></b><span class="mute" id="paidNote"></span></div>
+        <div class="meter" aria-hidden="true"><i id="before"></i><i id="disc"></i><i id="list"></i><div id="cap"><span></span></div></div>
+        <div class="legend"><span id="used"></span><span data-i="legend"></span></div>
+        <div class="chips" id="chips"></div>
+        <div class="rule"><code id="ruleId"></code> <span id="rule"></span></div>
+      </div>
+      <div class="nav"><button id="prev" data-i="prev"></button><button class="go" id="next"></button></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i="traceTitle"></h2>
+    <p class="mute" data-i="traceSub"></p>
+    <ol class="trace">
+      <li><b data-i="t1k"></b><span data-i="t1"></span></li>
+      <li><b data-i="t2k"></b><code>GUARD-1</code> <span data-i="t2"></span></li>
+      <li><b data-i="t3k"></b><code>AC-3</code> <span data-i="t3"></span></li>
+      <li><b data-i="t4k"></b><span data-i="t4"></span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 data-i="pathTitle"></h2>
+    <ol class="steps">
+      <li><b data-i="s1"></b><span data-i="d1"></span></li>
+      <li><b data-i="s2"></b><span data-i="d2"></span></li>
+      <li><b data-i="s3"></b><span data-i="d3"></span></li>
+      <li><b data-i="s4"></b><span data-i="d4"></span></li>
+      <li><b data-i="s5"></b><span data-i="d5"></span></li>
+    </ol>
+  </section>
+
+  <footer>
+    <p data-i="ai"></p>
+    <a href="https://github.com/mhghotbi/how-i-run-product" data-i="more"></a>
+    <p class="sig" data-i="sig"></p>
+  </footer>
+</main>
+<script>
+const T = {
+  en: {
+    brand: "How I run product work", other: "فارسی",
+    said: "“Give this customer a better price.”",
+    h1a: "From a sentence", h1b: "to a proof.",
+    lead: "It sounds like one line of work. It is a set of decisions. Here is one discount, from the meeting to the check.",
+    qTitle: "First, your call",
+    qStory: "20% off, up to $100 of usage. $60 is already used. The next call has a list price of $50. What should the customer pay?",
+    qa: "discount it all", qb: "split it", qc: "no discount",
+    right: "Yes. $40 still fits under the cap, so it gets the discount ($32). The last $10 is at list price.",
+    wrong40: "That gives away more than was agreed: only $40 fits under the cap. The answer is $42.",
+    wrong50: "That takes back a discount the customer still had: $40 fits under the cap. The answer is $42.",
+    lifeTitle: "A discount’s life, in five moments",
+    lifeSub: "One account, one model. Invented numbers.",
+    prev: "Back", next: "Next moment", again: "Start again",
+    paid: "customer pays", none: "nothing to pay yet", listWas: "list price",
+    cap: n => `cap ${n}`, used: (u, c) => `used ${u} of ${c}`, legend: "solid: discounted · striped: list price",
+    chipD: n => `${n} with 20% off`, chipF: n => `${n} at list price`,
+    moment: "Moment",
+    m: [
+      ["The discount is created", "Past usage does not count. A new discount starts at zero."],
+      ["A day of calls", "Under the cap, every call is 20% off. The customer changes nothing in their code."],
+      ["One call crosses the cap", "Split it: discounted up to the cap, list price for the rest of the same call."],
+      ["The next call", "List price. No error, no admin action, nothing to switch off."],
+      ["The cap is raised to $150", "The discount comes back by itself for the new room."]
+    ],
+    traceTitle: "Follow one decision",
+    traceSub: "The third moment is not luck. It has a trail.",
+    t1k: "Decision · 16 Aug", t1: "Split a call that crosses the cap.",
+    t2k: "Rule", t2: "Discount up to the cap, list price for the rest of that call.",
+    t3k: "Acceptance criterion", t3: "The used amount lands exactly on the cap.",
+    t4k: "What the customer gets", t4: "$42, with no surprise.",
+    pathTitle: "How a rule gets there",
+    s1: "Intake", d1: "Search the code first: what does the product already do?",
+    s2: "Spec", d2: "Rules in plain sentences, with reasons.",
+    s3: "Approval", d3: "My call. Open questions are answered and dated.",
+    s4: "Tests", d4: "Written from the spec, before the code.",
+    s5: "Acceptance", d5: "Evidence, not trust.",
+    ai: "AI agents do much of the reading and drafting. The product decisions stay mine.",
+    more: "Read the full spec and samples on GitHub →",
+    sig: "Technical Product Manager"
+  },
+  fa: {
+    brand: "کار محصول به روش من", other: "English",
+    said: "«به این مشتری قیمت بهتری بدهیم.»",
+    h1a: "از یک جمله", h1b: "تا اثبات.",
+    lead: "به نظر یک کار ساده است، اما پشتش چند تصمیم هست. این مسیر یک تخفیف است، از جلسه تا بررسی نتیجه.",
+    qTitle: "اول نظر شما",
+    qStory: "۲۰٪ تخفیف تا سقف ۱۰۰ دلار مصرف. ۶۰ دلارش استفاده شده. قیمت اصلی درخواست بعدی ۵۰ دلار است. مشتری باید چقدر بپردازد؟",
+    qa: "همه با تخفیف", qb: "تقسیم شود", qc: "بدون تخفیف",
+    right: "درست است. ۴۰ دلارش هنوز زیر سقف است و تخفیف می‌گیرد (۳۲ دلار). ۱۰ دلار باقی‌مانده با قیمت اصلی حساب می‌شود.",
+    wrong40: "این بیشتر از توافق تخفیف می‌دهد، چون فقط ۴۰ دلار زیر سقف جا می‌شود. جواب ۴۲ دلار است.",
+    wrong50: "این تخفیفی را که هنوز مال مشتری است از او می‌گیرد، چون ۴۰ دلار زیر سقف جا می‌شود. جواب ۴۲ دلار است.",
+    lifeTitle: "عمر یک تخفیف در پنج لحظه",
+    lifeSub: "یک حساب، یک مدل. عددها فرضی‌اند.",
+    prev: "قبلی", next: "لحظه‌ی بعد", again: "از اول",
+    paid: "مشتری می‌پردازد", none: "هنوز چیزی برای پرداخت نیست", listWas: "قیمت اصلی",
+    cap: n => `سقف ${n}`, used: (u, c) => `مصرف ${u} از ${c}`, legend: "پُر: با تخفیف · راه‌راه: قیمت اصلی",
+    chipD: n => `${n} با ۲۰٪ تخفیف`, chipF: n => `${n} با قیمت اصلی`,
+    moment: "لحظه‌ی",
+    m: [
+      ["تخفیف ساخته می‌شود", "مصرف قبلی حساب نمی‌شود. تخفیف تازه از صفر شروع می‌کند."],
+      ["یک روز استفاده", "تا زیر سقف، همه‌ی درخواست‌ها ۲۰٪ تخفیف دارند. مشتری چیزی را در کدش عوض نمی‌کند."],
+      ["یک درخواست از سقف رد می‌شود", "تقسیم می‌شود: تا سقف با تخفیف و بقیه‌ی همان درخواست با قیمت اصلی."],
+      ["درخواست بعدی", "قیمت اصلی. نه خطایی، نه کاری برای ادمین، نه چیزی که باید خاموش شود."],
+      ["سقف به ۱۵۰ دلار می‌رسد", "تخفیف برای ظرفیت تازه خودش برمی‌گردد."]
+    ],
+    traceTitle: "رد یک تصمیم را بگیرید",
+    traceSub: "لحظه‌ی سوم شانسی نیست و سابقه‌اش معلوم است.",
+    t1k: "تصمیم · ۱۶ اوت", t1: "درخواستی که از سقف رد می‌شود تقسیم شود.",
+    t2k: "قاعده", t2: "تا سقف با تخفیف و بقیه‌ی همان درخواست با قیمت اصلی.",
+    t3k: "معیار پذیرش", t3: "مصرف ثبت‌شده دقیقاً روی سقف می‌ایستد.",
+    t4k: "نتیجه برای مشتری", t4: "۴۲ دلار، بدون غافلگیری.",
+    pathTitle: "یک قاعده چطور ساخته می‌شود",
+    s1: "دریافت درخواست", d1: "اول کد را می‌گردم: محصول همین حالا چه می‌کند؟",
+    s2: "مشخصات (spec)", d2: "قاعده‌ها در جمله‌های ساده، همراه دلیلشان.",
+    s3: "تأیید", d3: "تصمیم با من است. هر سؤال باز جواب و تاریخ می‌گیرد.",
+    s4: "تست", d4: "از روی spec و پیش از کد نوشته می‌شود.",
+    s5: "پذیرش", d5: "با مدرک، نه با اعتماد.",
+    ai: "بخش زیادی از خواندن و نوشتن پیش‌نویس با agentهای هوش مصنوعی است. تصمیم‌های محصول با خودم است.",
+    more: "متن کامل و نمونه‌ها در گیت‌هاب (انگلیسی) ←",
+    sig: "مدیر محصول فنی (Technical Product Manager)"
+  }
+};
+// list = list price of the call, d/f = amounts paid with and without discount, from..to = used
+const M = [
+  {from:0,  to:0,   cap:100, id:"INV-1"},
+  {from:0,  to:60,  cap:100, id:"AC-2",    list:60, d:48},
+  {from:60, to:100, cap:100, id:"GUARD-1", list:50, d:32, f:10},
+  {from:100,to:100, cap:100, id:"GUARD-2", list:10, f:10},
+  {from:100,to:110, cap:150, id:"INV-14",  list:10, d:8}
+];
+const MAX = 160;
+const $ = id => document.getElementById(id);
+let lang = location.hash === "#fa" ? "fa" : "en", step = 0, guess = null;
+
+const money = n => lang === "fa" ? `${n.toLocaleString("fa-IR")} دلار` : `$${n}`;
+const pct = n => `${n / MAX * 100}%`;
+const span = (el, from, len) => { el.style.insetInlineStart = pct(from); el.style.width = pct(len); };
+
+function draw() {
+  const t = T[lang], root = document.documentElement;
+  root.lang = lang; root.dir = lang === "fa" ? "rtl" : "ltr";
+  document.title = `${t.h1a} ${t.h1b}`.replace(/\.$/, "");
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t[el.dataset.i]);
+  $("lang").textContent = t.other; $("lang").lang = lang === "fa" ? "en" : "fa";
+
+  document.querySelectorAll("[data-q]").forEach(b => {
+    b.querySelector("b").textContent = money(+b.dataset.q);
+    b.setAttribute("aria-pressed", guess === b.dataset.q);
+    b.classList.toggle("right", guess !== null && b.dataset.q === "42");
+  });
+  $("answer").textContent = guess === null ? "" : guess === "42" ? t.right : t["wrong" + guess];
+
+  const m = M[step], paid = (m.d || 0) + (m.f || 0);
+  $("when").textContent = `${t.moment} ${(step + 1).toLocaleString(lang === "fa" ? "fa-IR" : "en")} · ${t.m[step][0]}`;
+  $("paid").textContent = m.list ? money(paid) : "—";
+  $("paidNote").replaceChildren(m.list ? t.paid : t.none);
+  if (m.list && paid !== m.list) {
+    const s = document.createElement("s"); s.textContent = money(m.list);
+    $("paidNote").append(` · ${t.listWas} `, s);
+  }
+  // discounted usage fills up to m.to; a list-price part sits after it and is never counted
+  span($("before"), 0, m.from);
+  span($("disc"), m.from, m.to - m.from);
+  span($("list"), m.to, m.f || 0);
+  $("cap").style.insetInlineStart = pct(m.cap);
+  $("cap").firstChild.textContent = t.cap(money(m.cap));
+  $("used").textContent = t.used(money(m.to), money(m.cap));
+  $("chips").replaceChildren(...[["", m.d, t.chipD], ["full", m.f, t.chipF]].filter(c => c[1]).map(([cls, n, label]) => {
+    const el = document.createElement("span"); el.className = "chip " + cls; el.textContent = label(money(n)); return el;
+  }));
+  $("ruleId").textContent = m.id;
+  $("rule").textContent = t.m[step][1];
+  [...$("dots").children].forEach((d, i) => {
+    d.classList.toggle("past", i < step);
+    d.toggleAttribute("aria-current", false);
+    if (i === step) d.setAttribute("aria-current", "step");
+    d.setAttribute("aria-label", t.m[i][0]);
+  });
+  $("prev").disabled = step === 0;
+  $("next").textContent = step === M.length - 1 ? t.again : t.next;
+}
+
+M.forEach((_, i) => {
+  const b = document.createElement("button");
+  b.onclick = () => { step = i; draw(); };
+  $("dots").append(b);
+});
+document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { guess = b.dataset.q; draw(); });
+$("prev").onclick = () => { step--; draw(); };
+$("next").onclick = () => { step = (step + 1) % M.length; draw(); };
+$("lang").onclick = () => { lang = lang === "en" ? "fa" : "en"; history.replaceState(null, "", "#" + lang); draw(); };
+draw();
+</script>
+</body>
+</html>
