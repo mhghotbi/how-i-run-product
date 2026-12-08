@@ -89,6 +89,13 @@ stateDiagram-v2
 | `INV-14` | Raising a cap above the used amount **shall** make the discount apply again to the new headroom. |
 | `INV-15` | Every create, edit, replacement and delete **shall** record which administrator made it and when. |
 
+> [!IMPORTANT]
+> **Judgment call: no new locking for the cap.** When several calls settle at the same instant, each may still see headroom, so a grant can pass its cap by a little. That is accepted: the overshoot is small, it only ever favours the customer, and preventing it would mean new locking in the charge path. What is never accepted is a lost count: `INV-16` below.
+
+| ID | Rule |
+|---|---|
+| `INV-16` | Every settled call **shall** add its list-price cost to the used amount exactly once, however many settle together. The only overshoot allowed is from calls settling at the same moment, *never from a count being lost*. |
+
 ### Who sees what
 
 | ID | Rule |
@@ -117,6 +124,7 @@ stateDiagram-v2
 | `AC-24` | A call admitted under a grant | The grant is deleted before the call settles | The call is charged at the normal price | `INV-13` |
 | `AC-25` | A used-up grant | Its cap is raised | The next call is discounted again, up to the new headroom | `INV-14` |
 | `AC-28` | An administrator creates, edits, replaces and deletes a grant | The records are read afterwards | Each of the four shows who did it and when | `INV-15` |
+| `AC-29` | A grant with plenty of headroom | Several calls settle at the same time | Used amount rises by exactly the sum of their list-price costs | `INV-16` |
 
 ### S2 and S3: the two screens
 
@@ -147,11 +155,13 @@ The spec went through two review rounds. Every open question was answered on the
 | 16 Aug | What if one call crosses the cap? | Split it: discount up to the cap, normal price for the rest. |
 | 16 Aug | Does a grant expire? | No. It is bounded by usage only. |
 | 16 Aug | Does past usage count? | No. A grant counts from its creation forward. |
+| 16 Aug | Build new locking for the cap? | No. A small overshoot when calls settle together is accepted. |
 | 30 Sep | Can two grants exist on one pair? | No. A new one replaces the old only after a confirmation saying so, and starts from zero. |
 | 30 Sep | Can terms be edited? | Yes, percentage and cap. An edit keeps the used amount. No pause switch: ending means deleting. |
 | 30 Sep | What if a grant changes while a call is running? | The call is priced against the grant as it stands when it settles. |
 | 30 Sep | Does the customer see their grants? | Yes, every grant on their own account, with used and remaining amounts. |
 | 30 Sep | Who changed what? | Every change records the administrator and the time. |
+| 30 Sep | How much overshoot is "small"? | Only what calls settling at the same moment can cause. A lost count, never (`INV-16`). |
 
 ---
 
