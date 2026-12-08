@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | ID | Rule |
 |---|---|
-| `INV-16` | Every settled call **shall** add its list-price cost to the used amount exactly once, however many settle together. The only overshoot allowed is from calls settling at the same moment, *never from a count being lost*. |
+| `INV-16` | Every settled call **shall** add the list-price cost of its discounted part to the used amount exactly once, however many settle together. The only overshoot allowed is from calls settling at the same moment, *never from a count being lost*. |
 
 ### Who sees what
 
