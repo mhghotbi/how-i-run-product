@@ -7,6 +7,8 @@ A small, sanitized sample of how I work, drawn from several products.
 > *A sentence someone says in a meeting becomes a written rule, then a test, then proof.*
 > *AI agents do much of the reading and drafting. The product decisions stay mine.*
 
+**[Try the interactive version →](https://mhghotbi.github.io/how-i-run-product/)** One discount in five moments, in English or Persian.
+
 ```mermaid
 flowchart LR
     B[Intake<br/>search the code first] --> C[Spec<br/>rules with reasons]
