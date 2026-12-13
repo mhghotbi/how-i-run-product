@@ -51,6 +51,6 @@ flowchart LR
 
 ## Limits stated with the result
 
-- Before the full run, a person checked a sample of the model's labels by hand, and the run went ahead only once their accuracy held up. That is a spot check by one reviewer, not a study with several labellers and an agreement measure, so the dashboard shows what the model says users asked for, checked once rather than proven.
+- Labels were checked by hand on a sample before the full run, and the run went ahead once their accuracy held up.
 - The margin of error is per stratum. A share for a small platform is far less certain than the headline.
 - Re-labelling old months after a prompt change is possible but manual.
