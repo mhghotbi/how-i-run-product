@@ -33,6 +33,7 @@ flowchart LR
 | **Every row records its model and prompt version,** for segmentation and classification separately | When a prompt changes, old and new labels never mix silently in one chart |
 | **Reruns are no-ops.** Rows have a natural key, and every model call is logged with its outcome | A crashed run resumes where it stopped and pays only for the calls that failed |
 | **A failed label stays empty.** It is never written as "error" or a default topic | An empty cell is counted as missing. A fake label would be counted as a topic |
+| **Labels checked by hand before scaling.** A sample was classified first and a person reviewed the labels before the full run | A wrong prompt run over every month costs a full run and puts a wrong chart in front of leadership |
 | **No model agent runs in the pipeline.** Agents helped build it; at run time it is plain code calling fixed prompts | The monthly run is predictable, testable and cheap |
 
 ## Decisions, dated (selection)
@@ -50,6 +51,6 @@ flowchart LR
 
 ## Limits stated with the result
 
-- The topic, work-related and work-intent labels are model labels. Their accuracy against human labels is not measured in this design, so the dashboard shows what the model says users asked for, not a verified truth.
+- Before the full run, a person checked a sample of the model's labels by hand, and the run went ahead only once their accuracy held up. That is a spot check by one reviewer, not a study with several labellers and an agreement measure, so the dashboard shows what the model says users asked for, checked once rather than proven.
 - The margin of error is per stratum. A share for a small platform is far less certain than the headline.
 - Re-labelling old months after a prompt change is possible but manual.
