@@ -1,8 +1,8 @@
 # How I run product work
 
-**Technical Product Manager** · API platforms, usage billing and pricing, booking products · AI-assisted product operations
+**Technical Product Manager** · LLM API and AI assistant · agents, evaluation and production health · usage billing, pricing and booking products
 
-A small, sanitized sample of how I work, drawn from several products.
+I work on a self-hosted, OpenAI-compatible LLM API and the AI assistant built on it, and on B2B products for booking and payments. This repository is a small, sanitized sample of how I work, drawn from several products.
 
 > *A sentence someone says in a meeting becomes a written rule, then a test, then proof.*
 > *AI agents do much of the reading and drafting. The product decisions stay mine.*
@@ -62,6 +62,7 @@ An internal reporting site I designed and run, built with AI coding agents. Lead
 | Initiative | The idea |
 |---|---|
 | [Capacity and pricing](initiatives/capacity-and-pricing.md) | From load tests to a price |
+| [What people ask the assistant for](initiatives/conversation-analytics.md) | A data product: sampled, weighted, versioned LLM labels |
 | [First message in partner apps](initiatives/first-message-experiment.md) | Goal → bet → story → experiment |
 | [Adoption gate for a new model](initiatives/decision-model-gate.md) | Replace nothing until it proves itself |
 | [Half-year technical roadmap](initiatives/technical-roadmap.md) | Outcomes, evidence, and when to stop |

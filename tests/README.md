@@ -16,7 +16,7 @@ flowchart LR
 1. **At spec approval:** one file per requirement is created. It holds the requirement's text, taken from the spec and not from the code, and is marked *not yet written* (`test.fixme`).
 2. **After delivery:** the file is filled in. The code may decide *how* to check, never *what*.
 
-I run this mainly on a booking product: 28 specs have test files, about 1,900 in all. They are written at approval and filled in as each feature ships.
+I run this mainly on a booking product: 28 specs have about 2,100 acceptance tests, in about 2,000 files. They are written at approval and filled in as each feature ships.
 
 ## One spec, from rule to test
 

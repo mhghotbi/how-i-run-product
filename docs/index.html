@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I run product work</title>
-<meta name="description" content="Ten claims about how I work as a technical product manager. Make the call yourself, compare it with mine, and read the document behind it.">
+<meta name="description" content="How I work as a technical product manager for an LLM API and AI platforms. Ten claims about my work. Make the call yourself, compare it with mine, and read the document behind it.">
 <link rel="canonical" href="https://mhghotbi.github.io/how-i-run-product/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mhghotbi.github.io/how-i-run-product/">
@@ -250,11 +250,11 @@ const SITE = "https://mhghotbi.github.io/how-i-run-product/";
 
 const UI = {
   brand: ["How I run product work", "روش کار من در محصول"],
-  role: ["Technical Product Manager", "مدیر محصول فنی"],
-  lead: ["I’m a technical product manager. Someone says a sentence like this in a meeting, and my job is to turn it into rules, tests and proof. The spec behind this one records eleven dated decisions. Tap a highlighted word to see the question behind it, and the answer.",
-         "من مدیر محصول فنی‌ام. کسی در جلسه چنین جمله‌ای می‌گوید و کار من این است که آن را به قاعده و تست تبدیل کنم و نشان بدهم که نتیجه درست است. در سند مشخصات (spec) همین یک جمله، یازده تصمیم با تاریخ ثبت شده است. روی کلمه‌های رنگی بزنید تا سؤال پشت هر کدام و جوابش را ببینید."],
-  facts: ["I work on API platforms, usage billing, pricing and booking products. I maintain **more than 30 workflow skills**: written procedures that AI agents follow step by step. On a booking product, **28 specs have test files, about 1,900 in all**, created when a spec is approved and filled in as each feature ships.",
-          "روی پلتفرم‌های API، صورت‌حساب مصرفی، قیمت‌گذاری و محصولات رزرو کار می‌کنم. **بیش از ۳۰ دستورالعمل کاری (skill)** دارم که ایجنت‌های هوش مصنوعی قدم‌به‌قدم اجرا می‌کنند. در یک محصول رزرو، **برای ۲۸ سند مشخصات حدود ۱٬۹۰۰ فایل تست** ساخته شده است. این فایل‌ها هنگام تأیید سند ساخته می‌شوند و پس از تحویل هر قابلیت تکمیل می‌شوند."],
+  role: ["Technical Product Manager · LLM API and AI platforms", "مدیر محصول فنی · API مدل زبانی و پلتفرم‌های هوش مصنوعی"],
+  lead: ["I’m a technical product manager for an LLM API and AI platforms. Someone says a sentence like this in a meeting, and my job is to turn it into rules, tests and proof. The spec behind this one records eleven dated decisions. Tap a highlighted word to see the question behind it, and the answer.",
+         "من مدیر محصول فنیِ یک API مدل زبانی و پلتفرم‌های هوش مصنوعی‌ام. کسی در جلسه چنین جمله‌ای می‌گوید و کار من این است که آن را به قاعده و تست تبدیل کنم و نشان بدهم که نتیجه درست است. در سند مشخصات (spec) همین یک جمله، یازده تصمیم با تاریخ ثبت شده است. روی کلمه‌های رنگی بزنید تا سؤال پشت هر کدام و جوابش را ببینید."],
+  facts: ["I work on a self-hosted LLM API and the AI assistant built on it, and on usage billing, pricing and booking products. I maintain **more than 30 workflow skills**: written procedures that AI agents follow step by step. On a booking product, **28 specs have about 2,100 acceptance tests**, created when a spec is approved and filled in as each feature ships.",
+          "روی یک API مدل زبانیِ self-hosted و دستیار هوش مصنوعی‌ای که روی آن ساخته شده کار می‌کنم، و همین‌طور روی صورت‌حساب مصرفی، قیمت‌گذاری و محصولات رزرو. **بیش از ۳۰ دستورالعمل کاری (skill)** دارم که ایجنت‌های هوش مصنوعی قدم‌به‌قدم اجرا می‌کنند. در یک محصول رزرو، **برای ۲۸ سند مشخصات حدود ۲٬۱۰۰ تست پذیرش** ساخته شده است. این تست‌ها هنگام تأیید سند ساخته می‌شوند و پس از تحویل هر قابلیت تکمیل می‌شوند."],
   sTitle: ["The system behind my work", "سیستم کاری من"],
   k1: ["What a person decides", "تصمیم‌هایی که انسان می‌گیرد"],
   k2: ["Tap to see how it works", "برای دیدن جزئیات بزنید"],
@@ -503,7 +503,7 @@ expect(day?.bookableStartTimes ?? []).toEqual([]);`) + para(["The core of the fi
     + block(["When a finding is critical", "چه یافته‌ای بحرانی است"], para(["Only if all four are true: it is live in production; it harms money, data, access or a decision; it can happen today; someone verified it. The test question is “would we stop the current sprint for this?”",
         "فقط وقتی هر چهار شرط برقرار باشد: در محیط عملیاتی باشد؛ به پول، داده، دسترسی یا یک تصمیم آسیب بزند؛ همین امروز ممکن باشد رخ بدهد؛ و کسی آن را تأیید کرده باشد. برای سنجیدنش می‌پرسیم: «حاضریم برای این، اسپرینت جاری را متوقف کنیم؟»"]))
     + para(["And a small honesty rule: no percentages from tiny samples. “From 1 to 2” is not “up 100%”.", "یک قاعده‌ی کوچک هم برای صداقت داریم: برای نمونه‌های خیلی کوچک درصد نمی‌دهیم. «از ۱ به ۲» را «۱۰۰٪ رشد» نمی‌نویسیم."]),
-  src: ["reporting/README.md", "reporting/system-health.md", "reporting/changelogs.md", "reporting/monitoring-watch.md", "reporting/opportunity-briefs.md"] },
+  src: ["reporting/README.md", "reporting/system-health.md", "reporting/changelogs.md", "reporting/monitoring-watch.md", "reporting/opportunity-briefs.md", "initiatives/conversation-analytics.md"] },
 
 { id: "pricing", area: ["Pricing", "قیمت‌گذاری"],
   say: ["A price is only as good as the capacity number under it.", "اعتبار قیمت به عدد ظرفیتی بستگی دارد که مبنای آن است."],
@@ -594,6 +594,7 @@ const FILES = [
     ["reporting/opportunity-briefs.md", ["Work nobody has asked for", "کارهایی که کسی نخواسته است"]]]],
   [["Initiatives", "طرح‌ها"], [
     ["initiatives/capacity-and-pricing.md", ["From load tests to a price", "از تست بار تا قیمت"]],
+    ["initiatives/conversation-analytics.md", ["A data product: what people ask the assistant for", "یک محصول داده: کاربران از دستیار چه می‌خواهند"]],
     ["initiatives/first-message-experiment.md", ["From a goal to a measured experiment", "از هدف تا آزمایش سنجیدنی"]],
     ["initiatives/decision-model-gate.md", ["An adoption gate for a new model", "شرط استفاده از یک مدل تازه"]],
     ["initiatives/technical-roadmap.md", ["A half-year plan with continue-or-stop criteria", "برنامه‌ی شش‌ماهه با معیار ادامه یا توقف"]]]]
