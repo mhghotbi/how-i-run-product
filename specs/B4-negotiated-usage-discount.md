@@ -1,6 +1,6 @@
-# B27: Negotiated usage discount
+# B4: Negotiated usage discount
 
-Status: Approved · Owner: Product · Roadmap goal: [M2](../roadmap.md) · Standing rule from: [ADR-026](../decisions/ADR-026-settlement-never-refuses.md)
+Status: Approved · Owner: Product · Roadmap goal: [M2](../roadmap.md) · Standing rule from: [ADR-6](../decisions/ADR-6-settlement-never-refuses.md)
 
 > **In one line:** a negotiated price that ends by itself, and never surprises anyone.
 
@@ -39,7 +39,7 @@ stateDiagram-v2
     AtCap --> [*]: deleted or replaced
 ```
 
-**Trace one row:** decision of 16 Aug, *split a call that crosses the cap* → rule `GUARD-1` → test `AC-3` → the third moment above.
+**Trace one row:** decision from round 1, *split a call that crosses the cap* → rule `GUARD-1` → test `AC-3` → the third moment above.
 
 ## Goals
 
@@ -60,10 +60,10 @@ stateDiagram-v2
 
 | Standing rule | In short | This spec |
 |---|---|---|
-| `R-BILL-01` | No charge for work the caller did not receive | Complies: a grant changes only the price of a charge that was going to happen anyway |
-| `R-BILL-11` | A delivered charge is never refused | Complies: reaching the cap returns the normal price; it never blocks the call (`AC-4`) |
-| `R-API-01` | Existing client code keeps working | Complies: nothing in the API changes (`AC-13`) |
-| `R-API-03` | No internal detail reaches the caller | Complies: a grant is shown only on the account holder's own Usage screen |
+| `R-BILL-1` | No charge for work the caller did not receive | Complies: a grant changes only the price of a charge that was going to happen anyway |
+| `R-BILL-2` | A delivered charge is never refused | Complies: reaching the cap returns the normal price; it never blocks the call (`AC-4`) |
+| `R-API-1` | Existing client code keeps working | Complies: nothing in the API changes (`AC-13`) |
+| `R-API-2` | No internal detail reaches the caller | Complies: a grant is shown only on the account holder's own Usage screen |
 
 ## This spec's rules
 
@@ -109,7 +109,7 @@ stateDiagram-v2
 
 ### S1: discounts are charged
 
-| ID | Given | When | Then | Proves |
+| ID | Given | Round | Then | Proves |
 |---|---|---|---|---|
 | `AC-2` | A grant below its cap | A call keeps the total under the cap | The whole call is discounted; used amount rises by its full-price cost | `INV-1` |
 | `AC-3` | A grant with less headroom than the next call | That call is billed | Discount up to the cap, normal price on the rest; used amount lands exactly on the cap | `GUARD-1` |
@@ -117,7 +117,7 @@ stateDiagram-v2
 | `AC-5` | Usage on a model before any grant | A grant is created, then a call is made | The used amount counts from zero | `INV-1` |
 | `AC-6` | A grant for account A on model X | B calls X, or A calls another model | Neither call is affected | `INV-3` |
 | `AC-8` | A balance that covers a call at the discount but not at full price | The request arrives | It is admitted | `INV-2` |
-| `AC-13` | An account with a grant | Any API request or reply is compared with an account without one | Nothing differs | `R-API-01` |
+| `AC-13` | An account with a grant | Any API request or reply is compared with an account without one | Nothing differs | `R-API-1` |
 | `AC-14` | A pair with a grant already in use | A new grant is created without confirming | Refused; the old grant is unchanged | `GUARD-4` |
 | `AC-16` | The same pair | A new grant is created and the replacement confirmed | One grant, new terms, used amount zero | `INV-8` |
 | `AC-18` | A grant in use | Its cap is lowered to or below the used amount | Next call at normal price; used amount unchanged | `GUARD-5` `INV-9` |
@@ -128,7 +128,7 @@ stateDiagram-v2
 
 ### S2 and S3: the two screens
 
-| ID | Given | When | Then | Proves |
+| ID | Given | Round | Then | Proves |
 |---|---|---|---|---|
 | `AC-21` | Grants on several accounts | An administrator opens the admin screen | Each shows account, model, percentage, cap and used amount; a replacement asks for confirmation first | `GUARD-4` |
 | `AC-22` | An account with grants on two models | The holder opens the Usage screen | Both are listed with all five fields | `INV-12` |
@@ -147,21 +147,21 @@ The first slice is worth something alone: a discounted charge is money to the cu
 
 ## Decisions
 
-The spec went through two review rounds. Every open question was answered on the record, and the answers are kept here with their dates.
+The spec went through two review rounds. Every open question was answered on the record, and the answers are kept here by round.
 
-| When | Question | Decision |
+| Round | Question | Decision |
 |---|---|---|
-| 16 Aug | Who manages grants? | Administrators only. A grant covers all of the account's keys, not one key. |
-| 16 Aug | What if one call crosses the cap? | Split it: discount up to the cap, normal price for the rest. |
-| 16 Aug | Does a grant expire? | No. It is bounded by usage only. |
-| 16 Aug | Does past usage count? | No. A grant counts from its creation forward. |
-| 16 Aug | Build new locking for the cap? | No. A small overshoot when calls settle together is accepted. |
-| 30 Sep | Can two grants exist on one pair? | No. A new one replaces the old only after a confirmation saying so, and starts from zero. |
-| 30 Sep | Can terms be edited? | Yes, percentage and cap. An edit keeps the used amount. No pause switch: ending means deleting. |
-| 30 Sep | What if a grant changes while a call is running? | The call is priced against the grant as it stands when it settles. |
-| 30 Sep | Does the customer see their grants? | Yes, every grant on their own account, with used and remaining amounts. |
-| 30 Sep | Who changed what? | Every change records the administrator and the time. |
-| 30 Sep | How much overshoot is "small"? | Only what calls settling at the same moment can cause. A lost count, never (`INV-16`). |
+| Round 1 | Who manages grants? | Administrators only. A grant covers all of the account's keys, not one key. |
+| Round 1 | What if one call crosses the cap? | Split it: discount up to the cap, normal price for the rest. |
+| Round 1 | Does a grant expire? | No. It is bounded by usage only. |
+| Round 1 | Does past usage count? | No. A grant counts from its creation forward. |
+| Round 1 | Build new locking for the cap? | No. A small overshoot when calls settle together is accepted. |
+| Round 2 | Can two grants exist on one pair? | No. A new one replaces the old only after a confirmation saying so, and starts from zero. |
+| Round 2 | Can terms be edited? | Yes, percentage and cap. An edit keeps the used amount. No pause switch: ending means deleting. |
+| Round 2 | What if a grant changes while a call is running? | The call is priced against the grant as it stands when it settles. |
+| Round 2 | Does the customer see their grants? | Yes, every grant on their own account, with used and remaining amounts. |
+| Round 2 | Who changed what? | Every change records the administrator and the time. |
+| Round 2 | How much overshoot is "small"? | Only what calls settling at the same moment can cause. A lost count, never (`INV-16`). |
 
 ---
 

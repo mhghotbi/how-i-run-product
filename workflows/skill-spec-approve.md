@@ -22,4 +22,4 @@ Deferred criteria are held, not deleted, and their IDs are never reused. The con
 
 ## Then
 
-One test skeleton per ledger row, marked *not yet written*. → [what that looks like](../tests/availability/EDGE-3.spec.ts)
+One test skeleton per ledger row, marked *not yet written*. → [what that looks like](../tests/hall-booking/RM-3.spec.ts)

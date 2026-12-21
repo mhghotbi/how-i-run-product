@@ -20,7 +20,7 @@ Each case: what I decided, what I turned down, and what the evidence does and do
 
 A candidate model scored lower when answering image questions directly. In our workflow it only reads the image; a separate model writes the answer. I held the answer model constant and varied only the reader. The two tied at 24 of 25 on a small, mostly synthetic set. The evaluation justified a limited rollout: 20% of image traffic, then 60%, then 100%, with the paid model kept as a fallback. Paid API spend on that traffic fell to zero over the observed period.
 
-Turned down: choosing by direct-answer score. Not covered: handwriting, several images, misread amounts. See also the [decision model proposal](initiatives/decision-model-gate.md).
+Turned down: choosing by direct-answer score. Not covered by the test set: handwriting, several images, misread amounts. Those are the next checks on live traffic; the fallback stays until they pass. See also the [decision model proposal](initiatives/decision-model-gate.md).
 
 ### When a disconnected user shouldn't lose their work
 
@@ -30,15 +30,17 @@ About one in ten planned agent runs ended with no saved answer, mixing real erro
 
 ### Recovering unfinished presentations
 
+*A separate problem from disconnected runs: here the agent itself runs out of budget.*
+
 **Implemented and tested** · [Evidence](evidence/slide-recovery.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#recovery)
 
 A complex slide could exhaust the generation budget, and restarting the deck put finished work at risk. A difficult slide is retried alone, then simplified from its outline, and the fallback is recorded. The cost is less detail. Tests show earlier slides survive; they cannot show whether the simpler slides were useful.
 
 ### Pricing an external API
 
-**Load tested** · [Evidence](initiatives/capacity-and-pricing.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#capacity)
+**Load tested** · [Method](initiatives/capacity-and-pricing.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#capacity)
 
-The highest sustained rate included rejected requests. I recommended pricing below that ceiling with headroom, and checking recovery after bursts. A different partner traffic mix could change the answer. The calculator example uses a separate single-server exercise.
+The highest sustained rate included rejected requests. I recommended pricing below that ceiling with headroom, and checking recovery after bursts. A different partner traffic mix could change the answer. The [linked page](initiatives/capacity-and-pricing.md) is a separate single-server pricing exercise with invented numbers: it shows the method, not this pool test.
 
 ## Billing and delivery
 
@@ -57,7 +59,7 @@ flowchart LR
 | If you have | Read | You will see |
 |---|---|---|
 | 30 seconds | [Five habits](#five-habits), below | How I work, in five sentences |
-| 2 minutes | [Spec B27: a negotiated discount](specs/B27-negotiated-usage-discount.md#a-grants-life-in-five-moments) | One feature in five moments, then its rules, acceptance criteria and key decisions with their dates |
+| 2 minutes | [Spec B4: a negotiated discount](specs/B4-negotiated-usage-discount.md#a-grants-life-in-five-moments) | One feature in five moments, then its rules, acceptance criteria and key decisions by review round |
 | 5 minutes | [Workflows and agent skills](workflows/README.md) | The written procedures my AI agents follow, and the guard rails that stop them |
 | 10 minutes | [The reporting system](reporting/README.md) | A portal I designed so people look instead of asking |
 
@@ -65,11 +67,11 @@ flowchart LR
 
 | | Step | What it shows |
 |---|---|---|
-| 1 | [Feature spec B27](specs/B27-negotiated-usage-discount.md) | The shape, a worked example, rules with their reasons, acceptance criteria (AC), and each decision with its date |
-| 2 | [Decision ADR-026](decisions/ADR-026-settlement-never-refuses.md) | A standing rule the feature had to respect |
+| 1 | [Feature spec B4](specs/B4-negotiated-usage-discount.md) | The shape, a worked example, rules with their reasons, acceptance criteria (AC), and each decision by review round |
+| 2 | [Decision ADR-6](decisions/ADR-6-settlement-never-refuses.md) | A standing rule the feature had to respect |
 | 3 | [Roadmap](roadmap.md) | The outcome the work serves (goal M2) |
 
-**And see rules become tests** in another product: [acceptance tests](tests/README.md), real files from a booking product.
+**And see rules become tests** in another product: [acceptance tests](tests/README.md), reconstructed with an invented booking product.
 
 ## Five habits
 
@@ -105,4 +107,4 @@ An internal reporting site I designed and run, built with AI coding agents. Lead
 ---
 
 > [!NOTE]
-> **About this sample.** Built from my working method, with employer-specific details removed or replaced. Company, customer, product and people names are removed. Test examples are reconstructed from scratch with an invented product and invented IDs. Evidence pages are reconstructed and labelled as such. Money, traffic and metric values are invented unless a page says otherwise. Counts of my own work are real. The supporting documents omit release status and open defects.
+> **About this sample.** Figures in the four decision cases are from the work. Built from my working method, with employer-specific details removed or replaced. Company, customer, product and people names are removed. Test examples are reconstructed from scratch with an invented product and invented IDs. Evidence pages are reconstructed and labelled as such. Money, traffic and metric values elsewhere are invented. Counts of my own work are real. The supporting documents omit release status and open defects.
