@@ -2,7 +2,7 @@
 
 **AI agents & API platforms** · [Portfolio](https://mhghotbi.github.io/how-i-run-product/) · [فارسی](https://mhghotbi.github.io/how-i-run-product/#fa)
 
-I work on model selection, failure recovery and the cost of serving AI models. My background is in data analytics. Today I design workflows with Claude and Codex to investigate production issues, review specifications and test what ships.
+I work on model selection, failure recovery and the cost of serving AI models. My background is in data analytics. Today I design workflows with Claude Code and Codex to investigate production issues, review specifications and test what ships.
 
 - **Model selection.** I led a [staged migration](evidence/vision-evaluation.md) to a self-hosted vision model. Third-party API spend on image interpretation fell to zero during the period reviewed.
 - **API economics.** I used load tests to recommend pricing and capacity for an LLM API that handled **over 3 million requests in one month**. I recommended leaving room for bursts because the peak test rate included rejections. [Pricing method](initiatives/capacity-and-pricing.md) · separate example
