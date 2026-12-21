@@ -31,6 +31,12 @@ The decision turns on one distinction: a dropped connection is not an intent to 
 | A run in progress | The user presses Stop | The run is cancelled and is not recorded as a failure |
 | A run that failed for a real reason | The user returns | The failure is shown as a failure |
 
+## Acceptance target
+
+Runs with no saved answer fall from about one in ten to under 2% of planned runs within a week of release, measured with the same query as the baseline.
+
+Engineering shipped the behaviour with a different mechanism from the one my spec proposed. The product rule (a drop continues, Stop cancels) held.
+
 ## Unknown
 
-How many of the lost runs this recovers. There is no defensible after-number yet; I would not publish one. What I would watch: runs with no saved answer, split by cause, before and after.
+How many of the lost runs this recovers. The after-number has not been measured against the target, so I do not publish one. What I would watch: runs with no saved answer, split by cause, before and after.

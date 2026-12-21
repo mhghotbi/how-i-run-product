@@ -2,6 +2,8 @@
 
 Status: Approved · Owner: Product · Roadmap goal: [M2](../roadmap.md) · Standing rule from: [ADR-6](../decisions/ADR-6-settlement-never-refuses.md)
 
+> **Adapted example.** Rewritten in my words from a real feature: IDs renumbered, dates removed, numbers invented, and facts about the employer's code removed.
+
 > **In one line:** a negotiated price that ends by itself, and never surprises anyone.
 
 ## Summary
@@ -14,7 +16,7 @@ Status: Approved · Owner: Product · Roadmap goal: [M2](../roadmap.md) · Stand
 
 ## Problem
 
-Business customers negotiate. The product needs a way to give one customer a better price on one model, as a general capability, not a one-off. Today every call is priced from the model's single list price, so there is no way to do it. The existing discount codes only lower the price of a wallet top-up; they have nothing to do with what a call costs.
+Business customers negotiate. The product needs a way to give one customer a better price on one model, as a general capability, not a one-off. Assume every call is priced from the model's single list price, so there is no way to do it today.
 
 ## A grant's life, in five moments
 
@@ -166,13 +168,6 @@ The spec went through two review rounds. Every open question was answered on the
 ---
 
 **END OF CONTRACT.** Rules live only above this line. Below is context for the developer; it creates no obligation.
-
-## Evidence
-
-*Checked read-only against the product code at a stated commit (ID removed).*
-
-- Every billable call is priced from the model's list rate. The pricing step takes no account or discount input.
-- The nearest existing feature is discount codes: admin-managed, percentage-based and capped, but applied to a top-up order, never to a call.
 
 ## Questions left to the developer
 
