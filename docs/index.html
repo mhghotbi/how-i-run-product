@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I run product work</title>
-<meta name="description" content="How I work as a technical product manager for an LLM API and AI platforms. Ten claims about my work. Make the call yourself, compare it with mine, and read the document behind it.">
+<meta name="description" content="Mohammad Hossein Ghotbi • Technical Product Manager. Try three product decisions about agent recovery, vision evaluation and API pricing.">
 <link rel="canonical" href="https://mhghotbi.github.io/how-i-run-product/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mhghotbi.github.io/how-i-run-product/">
 <meta property="og:title" content="How I run product work">
-<meta property="og:description" content="Ten product calls. Make yours, then compare it with mine.">
+<meta property="og:description" content="What should survive a failed slide? Three decisions from AI product work.">
 <meta property="og:image" content="https://mhghotbi.github.io/how-i-run-product/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="“Give this customer a better price.” One sentence, eleven decisions.">
+<meta property="og:image:alt" content="How I run product work • Three decisions in AI products">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1d33'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23ffe070' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -58,9 +58,9 @@ code{font-size:.84em;color:var(--pen);white-space:nowrap}
 .hero{padding-top:clamp(28px,5vw,60px)}
 h1{font-weight:600;font-size:clamp(45px,9.4vw,108px);line-height:1.12;letter-spacing:-.045em;word-spacing:.07em;max-width:10.5em;text-wrap:balance}
 html[lang=fa] h1{letter-spacing:0;line-height:1.55;font-weight:700;font-size:clamp(40px,8vw,88px)}
-h1 button{display:inline;word-spacing:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;padding:0 .07em;margin:0 -.04em;background:linear-gradient(var(--mark),var(--mark)) 0 88%/100% .12em no-repeat;transition:background-size .25s,color .25s}
-h1 button:hover{background-size:100% .3em}
-h1 button[aria-pressed=true]{background-size:100% 86%;color:var(--onmark)}
+#sentence button{display:inline;word-spacing:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;padding:0 .07em;margin:0 -.04em;background:linear-gradient(var(--mark),var(--mark)) 0 88%/100% .12em no-repeat;transition:background-size .25s,color .25s}
+#sentence button:hover{background-size:100% .3em}
+#sentence button[aria-pressed=true]{background-size:100% 86%;color:var(--onmark)}
 .hidden{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;margin-top:clamp(28px,4vw,44px)}
 .note{border-inline-start:4px solid var(--mark);padding-inline-start:18px;min-height:7.6em}
 .note b{display:block;font-size:21px;line-height:1.4;margin-bottom:4px}
@@ -208,6 +208,26 @@ footer a{font-weight:600}
   @keyframes in{from{opacity:0;transform:translateY(6px)}}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#spot{padding-top:clamp(25px,5vw,54px)}
+#spot .by{font-size:15px;color:var(--mute);font-weight:600}
+.pills,.choices{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}
+.pills a,.choices button{border:1px solid var(--line);border-radius:9px;padding:10px 15px;line-height:1.4;font-weight:600;text-decoration:none;background:var(--card);color:var(--ink)}
+.pills [aria-current],.choices [aria-pressed=true]{color:var(--onmark);background:var(--mark);border-color:var(--mark)}
+.choices button:hover,.pills a:hover{border-color:var(--pen)}
+#spot h1{font-size:clamp(40px,6.4vw,76px);max-width:16em}
+#spot:lang(fa) h1{font-size:clamp(32px,5vw,58px)}
+#spot p{max-width:76ch;margin-top:15px}
+#spot .ask{font-size:clamp(18px,2vw,22px);line-height:1.55}
+#spot .ans{border-inline-start:5px solid var(--mark);padding:18px 24px;margin:20px 0;background:var(--card);border-radius:6px}
+#spot .ans strong{color:var(--pen)}
+#spot .ans p{margin:6px 0 14px}
+#spot .tail{font-size:15px;color:var(--mute);line-height:1.65}
+#spot .more{margin-top:16px;display:flex;gap:22px;flex-wrap:wrap}
+#billing{border-top:1px solid var(--line);margin-top:44px}
+#sentence{font-size:clamp(32px,5vw,62px);letter-spacing:-.025em}
+#sentence:lang(fa){letter-spacing:0}
+@media(max-width:600px){.pills a{font-size:14px;padding:8px}.choices button{width:100%}.choices{gap:6px}#spot .ans{padding:15px}}
 </style>
 </head>
 <body>
@@ -217,8 +237,9 @@ footer a{font-weight:600}
   <div id="ticks"></div>
 </header>
 <main class="wrap">
-  <div class="hero">
-    <h1 id="sentence"></h1>
+  <section id="spot"></section>
+  <div class="hero" id="billing">
+    <h2 id="sentence"></h2>
     <div class="hidden">
       <p data-i="lead"></p>
       <div class="note" id="note" aria-live="polite"></div>
@@ -253,8 +274,7 @@ const UI = {
   role: ["Technical Product Manager · LLM API and AI platforms", "مدیر محصول فنی · API مدل زبانی و پلتفرم‌های هوش مصنوعی"],
   lead: ["I’m a technical product manager for an LLM API and AI platforms. Someone says a sentence like this in a meeting, and my job is to turn it into rules, tests and proof. The spec behind this one records eleven dated decisions. Tap a highlighted word to see the question behind it, and the answer.",
          "من مدیر محصول فنیِ یک API مدل زبانی و پلتفرم‌های هوش مصنوعی‌ام. کسی در جلسه چنین جمله‌ای می‌گوید و کار من این است که آن را به قاعده و تست تبدیل کنم و نشان بدهم که نتیجه درست است. در سند مشخصات (spec) همین یک جمله، یازده تصمیم با تاریخ ثبت شده است. روی کلمه‌های رنگی بزنید تا سؤال پشت هر کدام و جوابش را ببینید."],
-  facts: ["I work on a self-hosted LLM API and the AI assistant built on it, and on usage billing, pricing and booking products. I maintain **more than 30 workflow skills**: written procedures that AI agents follow step by step. On a booking product, **28 specs have about 2,100 acceptance tests**, created when a spec is approved and filled in as each feature ships.",
-          "روی یک API مدل زبانیِ self-hosted و دستیار هوش مصنوعی‌ای که روی آن ساخته شده کار می‌کنم، و همین‌طور روی صورت‌حساب مصرفی، قیمت‌گذاری و محصولات رزرو. **بیش از ۳۰ دستورالعمل کاری (skill)** دارم که ایجنت‌های هوش مصنوعی قدم‌به‌قدم اجرا می‌کنند. در یک محصول رزرو، **برای ۲۸ سند مشخصات حدود ۲٬۱۰۰ تست پذیرش** ساخته شده است. این تست‌ها هنگام تأیید سند ساخته می‌شوند و پس از تحویل هر قابلیت تکمیل می‌شوند."],
+  facts: ["I use Claude and Codex for investigation, prototypes and tests. The workflows below show what I delegate, where I check the evidence and which decisions stay with people.","برای بررسی مسئله، ساخت نمونه و آزمون از کلود و کدکس استفاده می‌کنم. در گردش کارهای زیر می‌بینید کدام کارها را واگذار می‌کنم، کجا شواهد را بررسی می‌کنم و کدام تصمیم‌ها با آدم‌هاست."],
   sTitle: ["The system behind my work", "سیستم کاری من"],
   k1: ["What a person decides", "تصمیم‌هایی که انسان می‌گیرد"],
   k2: ["Tap to see how it works", "برای دیدن جزئیات بزنید"],
@@ -700,7 +720,187 @@ function drawWord() {
 }
 const drawAllButton = () => { $("all").textContent = pick(opened.size === CASES.length ? UI.closeAll : UI.openAll); };
 
+const samples=[
+ [
+  "recovery",
+  [
+   "Agent recovery",
+   "بازیابی کار ایجنت"
+  ],
+  [
+   "What should survive a failed slide?",
+   "اگر ساخت یک اسلاید شکست خورد، چه چیزی باید حفظ شود؟"
+  ],
+  [
+   "An assistant has finished most of a presentation. One complex slide keeps hitting the output limit. Each new attempt eats into the remaining budget. What would you ship?",
+   "دستیار بیشتر اسلایدها را ساخته، اما متن یک اسلاید پیچیده هر بار از سقف خروجی می‌گذرد. هر تلاش دوباره بخشی از بودجهٔ باقی‌مانده را مصرف می‌کند. چه تصمیمی می‌گیرید؟"
+  ],
+  [
+   [
+    "Restart the deck",
+    "ساخت از ابتدا"
+   ],
+   [
+    "Keep the finished slides",
+    "حفظ اسلایدهای آماده"
+   ],
+   [
+    "Stop with an error",
+    "توقف با پیام خطا"
+   ]
+  ],
+  1,
+  [
+   "A full restart spends more on work the user already had.",
+   "شروع دوباره هزینهٔ کار انجام‌شده را تکرار می‌کند."
+  ],
+  [
+   "Keeping the deck helps only if the weaker slide is still useful.",
+   "حفظ فایل وقتی ارزش دارد که اسلاید ساده‌تر هنوز به کار بیاید."
+  ],
+  [
+   "Stopping protects against a misleading result but discards usable work.",
+   "توقف جلوی خروجی گمراه‌کننده را می‌گیرد، اما کار مفید را هم از بین می‌برد."
+  ],
+  [
+   "I worked on a recovery rule with AI coding tools. Retry the difficult slide on its own. If that fails, use its outline for a simpler slide and record the fallback. A temporary service issue can justify another try. An exhausted budget cannot.",
+   "با کمک ابزارهای کدنویسی هوش مصنوعی روی قاعدهٔ بازیابی کار کردم. فقط همان اسلاید را دوباره می‌سازیم. اگر نشد، نسخه‌ای ساده‌تر از روی طرح اولیه می‌سازیم و این اتفاق را ثبت می‌کنیم. اختلال موقت سرویس می‌تواند دلیل تلاش دوباره باشد، اما وقتی بودجه تمام شده، تکرار بی‌فایده است."
+  ],
+  [
+   "Implemented and tested",
+   "پیاده‌سازی و آزمون"
+  ],
+  [
+   "Regression tests cover keeping completed slides when the budget runs out. They cannot tell me whether people found the simpler slides useful. I’d review those slides before treating more completed files as a win.",
+   "آزمون‌ها حفظ اسلایدهای آماده را هنگام اتمام بودجه بررسی می‌کنند. از روی این آزمون‌ها نمی‌توان فهمید نسخهٔ ساده‌تر به درد کاربر خورده یا نه. قبل از قضاوت دربارهٔ موفقیت، خود اسلایدها را بازبینی می‌کنم."
+  ]
+ ],
+ [
+  "vision",
+  [
+   "Model evaluation",
+   "ارزیابی مدل"
+  ],
+  [
+   "What if the weaker model is good enough?",
+   "اگر مدل ضعیف‌تر برای این کار کافی باشد چه؟"
+  ],
+  [
+   "A candidate model answers image questions less accurately than the incumbent. In the product it only reads the image. A second model writes the answer. Which test should guide the decision?",
+   "مدل جدید در پاسخ مستقیم به سؤال‌های تصویری ضعیف‌تر است. در محصول فقط تصویر را می‌خواند و مدل دیگری پاسخ را می‌نویسد. کدام آزمون مبنای تصمیم باشد؟"
+  ],
+  [
+   [
+    "Trust direct answers",
+    "پاسخ مستقیم"
+   ],
+   [
+    "Choose by speed",
+    "سرعت مدل"
+   ],
+   [
+    "Test both stages together",
+    "آزمون کل مسیر"
+   ]
+  ],
+  2,
+  [
+   "That tests a skill the reader does not need in this workflow.",
+   "این آزمون توانایی‌ای را می‌سنجد که در این مسیر از مدل تصویرخوان نمی‌خواهیم."
+  ],
+  [
+   "A quick description that misses a key number can corrupt the final answer.",
+   "توصیف سریع تصویر اگر عدد مهمی را جا بیندازد، پاسخ نهایی را خراب می‌کند."
+  ],
+  [
+   "The downstream model must stay fixed for a useful comparison.",
+   "برای مقایسهٔ معتبر باید مدل پاسخ‌دهنده را ثابت نگه داشت."
+  ],
+  [
+   "I compared the same images and questions with the same answer model, changing only the reader. The two configurations tied on our small set. That was enough to explore a limited rollout with a fallback.",
+   "تصویرها، سؤال‌ها و مدل پاسخ‌دهنده را ثابت نگه داشتم و فقط مدل تصویرخوان را تغییر دادم. در مجموعهٔ کوچک ما تعداد پاسخ‌های درست برابر شد. این نتیجه برای بررسی عرضهٔ محدود با مسیر جایگزین کافی بود."
+  ],
+  [
+   "Evaluation completed",
+   "ارزیابی انجام شد"
+  ],
+  [
+   "Most images were synthetic. I would check handwriting, multiple images and errors involving names or amounts before expanding coverage. A tie on this set cannot establish general equivalence.",
+   "بیشتر تصاویر ساختگی بودند. پیش از گسترش استفاده، دست‌خط، چند تصویر هم‌زمان و خطا در خواندن نام و مبلغ را بررسی می‌کنم. نتیجهٔ برابر در این آزمون کوچک برابری کلی دو مدل را ثابت نمی‌کند."
+  ]
+ ],
+ [
+  "capacity",
+  [
+   "API pricing",
+   "قیمت‌گذاری API"
+  ],
+  [
+   "How much capacity would you promise?",
+   "چه ظرفیتی را به مشتری قول می‌دهید؟"
+  ],
+  [
+   "A partner needs a quote. The servers sustain the highest tested rate, but some requests are rejected there. Traffic comes in bursts. What belongs in the pricing model?",
+   "یک شریک تجاری قیمت می‌خواهد. سرورها بالاترین نرخ آزموده‌شده را تحمل می‌کنند، اما در آن نرخ بعضی درخواست‌ها رد می‌شوند. ترافیک هم جهشی است. برای قیمت‌گذاری چه فرضی می‌گذارید؟"
+  ],
+  [
+   [
+    "Allow headroom",
+    "ظرفیت ذخیره"
+   ],
+   [
+    "Use the peak",
+    "حداکثر ظرفیت"
+   ],
+   [
+    "Use daily averages",
+    "میانگین روزانه"
+   ]
+  ],
+  0,
+  [
+   "Spare capacity costs money. Make that cost visible in the quote.",
+   "ظرفیت ذخیره هزینه دارد. این هزینه باید در قیمت پیشنهادی دیده شود."
+  ],
+  [
+   "The observed ceiling already includes some rejected work.",
+   "در سقف آزموده‌شده همین حالا هم بخشی از درخواست‌ها رد می‌شوند."
+  ],
+  [
+   "Averages hide the queues that form during a burst.",
+   "میانگین، صف‌هایی را که هنگام جهش بار شکل می‌گیرند پنهان می‌کند."
+  ],
+  [
+   "I used AI tools to plan and analyse load tests. I recommended a lower sustained rate for pricing and checked how the pool recovered after spikes. Planning around the peak would have made the quote look cheaper while increasing the risk of rejected requests.",
+   "با کمک ابزارهای هوش مصنوعی آزمون‌های بار را طراحی و تحلیل کردم. برای قیمت‌گذاری نرخ پایدار پایین‌تری پیشنهاد دادم و بازیابی سرورها بعد از جهش بار را بررسی کردم. مبنا قرار دادن سقف ظرفیت، قیمت ظاهری را کم و احتمال رد شدن درخواست‌ها را زیاد می‌کرد."
+  ],
+  [
+   "Load tested",
+   "آزمون بار انجام شد"
+  ],
+  [
+   "The replay used an existing workload. I would validate the partner’s request lengths and burst patterns before making a service commitment. The linked calculator example covers a separate single-server test.",
+   "در بازپخش از بار کاری موجود استفاده کردیم. پیش از تعهد به مشتری باید طول درخواست‌ها و الگوی جهش بار او را هم سنجید. نمونهٔ محاسبهٔ قیمت در سند پیوست به آزمونی جدا روی یک سرور مربوط است."
+  ]
+ ]
+];
+const calls={};
+function spot(){
+ const entry=samples.find(a=>location.hash.split(/[#/]/).includes(a[0]))||samples[0];
+ const [key,topic,title,prompt,choices,mine,...items]=entry;
+ const [a,b,c,why,status,limit]=items,choice=calls[key],hash=lang==='fa'?'#fa/':'#';
+ const source=key==='capacity'?'initiatives/capacity-and-pricing.md':'README.md#'+key;
+ $('spot').innerHTML=`<div class="by">${pick(['Mohammad Hossein Ghotbi · Technical Product Manager','محمدحسین قطبی · مدیر محصول فنی'])}</div>
+ <nav class="pills">${samples.map((z,i)=>`<a href="${hash+z[0]}" ${key===z[0]?'aria-current="page"':''}>${num(i+1)} · ${pick(z[1])}</a>`).join('')}</nav>
+ <h1>${pick(title)}</h1><p class="ask">${pick(prompt)}</p>
+ <div class="choices">${choices.map((o,i)=>`<button data-choice="${i}" aria-pressed="${choice===i}">${pick(o)}</button>`).join('')}</div>
+ <div aria-live="polite">${choice===undefined?`<p class="mute">${pick(['Choose an option to compare it with my decision.','برای مقایسه با تصمیم من یک گزینه را انتخاب کنید.'])}</p>`:`<div class="ans"><p>${pick(items[choice])}</p><strong>${pick(['My choice','انتخاب من'])} · ${pick(choices[mine])}</strong><p>${pick(why)}</p><strong>${pick(status)}</strong><p>${pick(limit)}</p><a href="${REPO+source}">${pick(['Read the work sample','مطالعهٔ نمونه‌کار'])}</a></div>`}</div>
+ <p class="tail">${pick(['I use Claude and Codex to investigate failures, prototype changes and test ideas with engineers. These cases are adapted from real work. Identifying details are omitted and example figures are illustrative.','برای بررسی خطا، ساخت نمونه و آزمودن ایده‌ها با تیم فنی از کلود و کدکس کمک می‌گیرم. این نمونه‌ها برگرفته از کار واقعی‌اند. جزئیات هویتی حذف شده‌اند و اعداد مثال‌ها فرضی‌اند.'])}</p>
+ <div class="more"><a href="${hash+'billing'}">${pick(['Explore a billing decision','نمونهٔ تصمیم در صورتحساب'])}</a><a href="${hash+'system'}">${pick(['See the workflows','گردش کارها'])}</a><a href="${hash+'claims'}">${pick(['Try ten more decisions','ده تصمیم دیگر'])}</a></div>`;
+ $('spot').onclick=e=>{const t=e.target.closest('[data-choice]');if(!t)return;calls[key]=+t.dataset.choice;spot();$('spot').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+}
 function draw() {
+  spot();
   const r = document.documentElement; r.lang = lang; r.dir = lang === "fa" ? "rtl" : "ltr";
   document.title = pick(UI.brand);
   document.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = x(UI[el.dataset.i]); });
@@ -780,7 +980,7 @@ function route() {
   const parts = location.hash.slice(1).split("/"); lang = parts.includes("fa") ? "fa" : "en";
   const c = CASES.find(c => parts.includes(c.id)); if (c) opened.add(c.id);
   draw();
-  const el = c ? $(c.id) : ["system", "claims", "files"].filter(s => parts.includes(s)).map($)[0];
+  const el = c ? $(c.id) : samples.some(s=>parts.includes(s[0])) ? $("spot") : ["billing", "system", "claims", "files"].filter(s => parts.includes(s)).map($)[0];
   if (el) document.fonts.ready.then(() => el.scrollIntoView());
 }
 addEventListener("hashchange", route);
