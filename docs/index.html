@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#0e141c">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammad Hossein Ghotbi · Technical Product Manager</title>
 <meta name="description" content="AI agents and API platforms. How I design workflows with Claude and Codex to investigate failures, review product decisions and test releases.">
@@ -15,7 +16,7 @@
 @font-face{font-family:Instrument;src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
 
-:root{--paper:#fbfaf6;--ink:#122439;--dim:#465768;--rule:#cbd1ce;--accent:#ffd85a;--link:#155a77}
+:root{color-scheme:dark;--paper:#0e141c;--ink:#edf1f5;--dim:#afbdcc;--rule:#354352;--accent:#f6cb72;--link:#92c9ed}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 Instrument,Arial,sans-serif}
 main,header,footer{width:min(970px,90%);margin:auto}
@@ -25,30 +26,31 @@ header{border-bottom:1px solid var(--rule)}
 nav{flex-shrink:0}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.21em}
 a:hover{color:var(--ink);text-decoration-thickness:2px}
-:focus-visible{outline:3px solid #1883bb;outline-offset:4px}
+:focus-visible{outline:3px solid #f6cb72;outline-offset:4px}
 .logo{display:flex;align-items:center;gap:11px}
 .logo:before{content:"";display:block;background:var(--accent);width:14px;height:14px;border-radius:50%;flex-shrink:0}
 .intro{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;padding:36px 0}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(44px,5.2vw,67px);letter-spacing:-.05em;line-height:1.03}
+h1{font-size:clamp(42px,4.6vw,56px);letter-spacing:-.05em;line-height:1.03}
 .role{font-weight:600;color:var(--dim);margin-top:13px}
 .intro>p{font-size:19px;line-height:1.5}
-.metrics{display:grid;grid-template-columns:1fr 1fr;background:#10263c;color:#fff;border-radius:14px;padding:23px 0}
+.metrics{display:grid;grid-template-columns:1fr 1fr;background:#192837;color:#edf1f5;box-shadow:inset 0 0 0 1px #304456;border-radius:14px;padding:23px 0}
 .metrics article{padding:0 29px}
-.metrics article+article{border-inline-start:1px solid #4a596b}
+.metrics article+article{border-inline-start:1px solid #405467}
 .metrics strong{display:block;font-size:32px;color:var(--accent);letter-spacing:-.025em;line-height:1.17;margin-bottom:8px}
-.metrics p{font-size:16px;color:#f0f4fa}
+.metrics p{font-size:16px;color:#d8e2ec}
 h2{font-size:30px;letter-spacing:-.035em;line-height:1.2;margin:33px 0 12px}
 h3{font-size:17px}
 .flow{display:grid;grid-template-columns:20fr 40fr 40fr;border-top:1px solid var(--rule);padding:13px 0;gap:2%;font-size:16px}
 .flow p{color:var(--dim)}
 .flow p:last-child{color:var(--ink);font-weight:600}
 .labels{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:0;padding:4px 0 9px;font-weight:700}
-aside{margin:6px 0 0;padding:14px 20px;border-inline-start:4px solid var(--accent);background:#f2f1eb;font-size:16px}
+aside{margin:6px 0 0;padding:14px 20px;border-inline-start:4px solid var(--accent);background:#17212d;font-size:16px}
 details,footer{border-top:1px solid var(--rule)}
 summary{cursor:pointer;list-style:none;padding:15px 0;font-weight:600}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';font-size:24px;line-height:1}
+summary:hover,details[open] summary{color:var(--accent)}
+summary::after{color:var(--accent);content:'+';font-size:24px;line-height:1}
 details[open] summary::after{content:'−'}
 details p{max-width:77ch;color:var(--dim);margin-bottom:14px}
 details a{display:inline-block;margin-bottom:19px;font-size:15px;font-weight:600}
@@ -61,13 +63,13 @@ footer p{font-weight:400;color:var(--dim)}
 @media(max-width:720px){
 header{font-size:14px;gap:8px}nav{gap:10px}.logo{gap:7px}.logo:before{width:10px;height:10px}
 .intro,.metrics,.flow{display:block}.intro{padding:24px 0}.intro>p{font-size:17px;margin-top:15px}
-.metrics{padding:0 20px}.metrics article{padding:17px 0}.metrics article+article{border:0;border-top:1px solid #4a596b}
+.metrics{padding:0 20px}.metrics article{padding:17px 0}.metrics article+article{border:0;border-top:1px solid #405467}
 .metrics strong{font-size:27px}.metrics p{font-size:15px}
 h2{font-size:25px;margin-top:26px}.labels{display:none}.flow p{margin-top:6px}
 .flow p:before{content:attr(data-label) " · ";font-weight:700;color:var(--link)}
 aside{padding:12px}footer{gap:10px}summary{font-size:16px}
 }
-@media print{nav,footer{display:none}details{break-inside:avoid}.metrics{background:white}.metrics :is(strong,p){color:black}}
+@media print{:root{color-scheme:light;--ink:#111;--dim:#333;--paper:white;--link:#153f60;--accent:#563500}aside{background:white}nav,footer{display:none}details{break-inside:avoid}.metrics{background:white}.metrics :is(strong,p){color:black}}
 </style>
 </head>
 <body>
