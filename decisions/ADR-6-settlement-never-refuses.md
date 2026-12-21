@@ -4,7 +4,7 @@ Status: Accepted. Its change to the admission rule was later superseded by ADR-8
 
 ## Context
 
-The streaming-billing spec had to say what happens when a delivered call costs more than the customer has left. Reading the code showed that all routes share one settlement step, so a rule written for streaming alone would split that step into two behaviours.
+The streaming-billing spec had to say what happens when a delivered call costs more than the customer has left. If all routes share one settlement step, a rule written for streaming alone splits that step into two behaviours.
 
 ## Options
 

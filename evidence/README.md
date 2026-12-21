@@ -9,4 +9,4 @@ Each status on the site (*Evaluation completed*, *Rolled out*, *Load tested*, *I
 | Replacing a paid vision model | Rolled out | [vision-evaluation.md](vision-evaluation.md) |
 | Recovering disconnected agent runs | Implemented, not yet measured | [disconnect-recovery.md](disconnect-recovery.md) |
 | Recovering unfinished presentations | Implemented and tested | [slide-recovery.md](slide-recovery.md) |
-| Pricing an external API | Load tested | [Pricing method](../initiatives/capacity-and-pricing.md): a separate single-server exercise with invented numbers. The pool load test itself is not published. |
+| Pricing a self-hosted LLM API | Load tested | [Pricing method](../initiatives/capacity-and-pricing.md): a separate single-server exercise with invented numbers. The pool load test itself is not published. |

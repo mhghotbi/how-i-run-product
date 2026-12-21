@@ -1,4 +1,4 @@
-# Evidence: replacing a paid vision model
+# Evidence: migrating image reading to a self-hosted model
 
 Status: **Rolled out.** The 24-of-25 scores, the rollout steps and the zero-spend result are from the work. The page layout is reconstructed.
 
@@ -31,7 +31,7 @@ What I look for before each step, as a general template rather than a record of 
 
 ## Result
 
-Paid API spend on that traffic was zero over the observed period. The paid model stayed configured as a fallback; a configured fallback is not the same as a used one, so the claim rests on recorded spend over a stated window.
+Third-party API spend on image interpretation was zero over the observed period. The paid model stayed configured as a fallback; a configured fallback is not the same as a used one, so the claim rests on recorded spend over a stated window.
 
 ## Next checks
 

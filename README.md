@@ -1,34 +1,38 @@
 # How I run product work
 
-**Mohammad Hossein Ghotbi · Technical Product Manager · AI assistants and API platforms**
+**Mohammad Hossein Ghotbi · Technical Product Manager · AI agents and API platforms**
 
 [Try four decisions in English](https://mhghotbi.github.io/how-i-run-product/) · [نسخهٔ فارسی](https://mhghotbi.github.io/how-i-run-product/#fa)
 
-What should a user get when an AI assistant finishes most of a presentation and gets stuck on one slide?
+I work on AI agents and API platforms, with a focus on **model selection, failure recovery and inference economics**. I shaped capacity planning and pricing for a self-hosted LLM API serving around 3 million requests a month, and led a staged migration to a self-hosted vision model that eliminated third-party API spend on image interpretation.
 
-I work on an AI assistant and a model API. I use Claude and Codex throughout the work, from exploring logs and drafting queries to prototyping changes and preparing tests. My role is to understand the failure, weigh the alternatives and decide what evidence would support a change. Implementation is shared with engineering.
+A former data analyst, I design AI-assisted workflows for production investigations, specification reviews and acceptance testing, using Claude and Codex. Implementation is shared with engineering; the product decisions are mine.
 
-These examples are adapted from real work. Names and internal references are removed. Numerical examples are illustrative. The status of each case describes the evidence available here.
+| Focus | Decision below |
+|---|---|
+| Model selection | Replacing a paid vision model |
+| Failure recovery | Disconnected runs · Unfinished presentations |
+| Inference economics | Pricing a self-hosted LLM API |
 
 ## Four decisions
 
 Each case: what I decided, what I turned down, and what the evidence does and does not show. The status links to the evidence page. [All evidence](evidence/README.md) is reconstructed and labelled.
 
-### Replacing a paid vision model
+### Replacing a paid vision model (model selection)
 
 **Rolled out** · [Evidence](evidence/vision-evaluation.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#vision)
 
-A candidate model scored lower when answering image questions directly. In our workflow it only reads the image; a separate model writes the answer. I held the answer model constant and varied only the reader. The two tied at 24 of 25 on a small, mostly synthetic set. The evaluation justified a limited rollout: 20% of image traffic, then 60%, then 100%, with the paid model kept as a fallback. Paid API spend on that traffic fell to zero over the observed period.
+A self-hosted model could replace a paid third-party API for reading images, but scored lower when answering image questions directly. In our workflow it only reads the image; a separate model writes the answer. I held the answer model constant and varied only the reader. The two tied at 24 of 25 on a small, mostly synthetic set. The evaluation justified a staged migration, which I led: 20% of image traffic, then 60%, then 100%, with the paid API kept as a fallback. Third-party API spend on image interpretation fell to zero over the observed period.
 
 Turned down: choosing by direct-answer score. Not covered by the test set: handwriting, several images, misread amounts. Those are the next checks on live traffic; the fallback stays until they pass. See also the [decision model proposal](initiatives/decision-model-gate.md).
 
-### When a disconnected user shouldn't lose their work
+### When a disconnected user shouldn't lose their work (failure recovery)
 
 **Implemented, not yet measured** · [Evidence](evidence/disconnect-recovery.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#disconnect)
 
-About one in ten planned agent runs ended with no saved answer, mixing real errors and dropped connections. I decided that a dropped connection continues the run and only Stop cancels it. I rejected "show an error and ask to resend". There is no defensible after-number yet, so I do not claim one.
+About one in ten planned agent runs ended with no saved answer, mixing real errors and dropped connections. I decided that a dropped connection continues the run and only Stop cancels it. I rejected "show an error and ask to resend". I set the acceptance target (under 2% within a week of release). Engineering shipped it with a different mechanism from my spec's; the rule held. The after-number has not been measured against the target, so I do not claim one.
 
-### Recovering unfinished presentations
+### Recovering unfinished presentations (failure recovery)
 
 *A separate problem from disconnected runs: here the agent itself runs out of budget.*
 
@@ -36,11 +40,11 @@ About one in ten planned agent runs ended with no saved answer, mixing real erro
 
 A complex slide could exhaust the generation budget, and restarting the deck put finished work at risk. A difficult slide is retried alone, then simplified from its outline, and the fallback is recorded. The cost is less detail. Tests show earlier slides survive; they cannot show whether the simpler slides were useful.
 
-### Pricing an external API
+### Pricing a self-hosted LLM API (inference economics)
 
 **Load tested** · [Method](initiatives/capacity-and-pricing.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#capacity)
 
-The highest sustained rate included rejected requests. I recommended pricing below that ceiling with headroom, and checking recovery after bursts. A different partner traffic mix could change the answer. The [linked page](initiatives/capacity-and-pricing.md) is a separate single-server pricing exercise with invented numbers: it shows the method, not this pool test.
+The API serves around 3 million requests a month. I shaped capacity planning and pricing for it. In load tests, the highest sustained rate included rejected requests. I recommended pricing below that ceiling with headroom, and checking recovery after bursts. A different partner traffic mix could change the answer. The [linked page](initiatives/capacity-and-pricing.md) is a separate single-server pricing exercise with invented numbers: it shows the method, not this pool test.
 
 ## Billing and delivery
 
