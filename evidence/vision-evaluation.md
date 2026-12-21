@@ -31,7 +31,7 @@ What I look for before each step, as a general template rather than a record of 
 
 ## Result
 
-Third-party API spend on image interpretation was zero over the observed period. The paid model stayed configured as a fallback; a configured fallback is not the same as a used one, so the claim rests on recorded spend over a stated window.
+Third-party API spend on image interpretation was zero over the observed period. The paid model stayed configured as a fallback; a configured fallback is not the same as a used one, so the claim rests on recorded spend during the review period. The duration of that period is not published here.
 
 ## Next checks
 

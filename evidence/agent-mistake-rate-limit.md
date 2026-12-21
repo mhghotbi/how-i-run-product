@@ -24,7 +24,7 @@ I did not accept the rating. Under the [evidence rules](../workflows/operating-r
 
 ## What changed in the workflow
 
-A rule went into the scan skill the same day: **for a wave of rejected requests, find who is sending them before rating severity.** It names the query to run, warns that the logged identifier is the front server rather than a visitor, and sets the thresholds. One source taking almost all the rejections is a warning at most, never an outage. Many sources, or a limit too low for normal use, is critical.
+A rule went into the scan skill the same day: **for a wave of rejected requests, find who is sending them before rating severity.** It names the query to run, warns that the logged identifier is the front server rather than a visitor, and sets the thresholds. The original rule capped severity at a warning when one source accounted for almost all rejections. That shortcut can miss a serious incident. A single client may represent thousands of users. A stronger check would consider the affected client, the share of legitimate requests rejected, the duration and the availability of a workaround before assigning severity.
 
 ## What still went wrong
 

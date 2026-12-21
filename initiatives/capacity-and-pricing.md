@@ -1,5 +1,7 @@
 # Initiative: what can one server carry, and what should we charge?
 
+This separate single-server example illustrates my method. The production API used a pool of servers. The pool test results are private.
+
 A pilot customer needs a price for an open-weight model served on our own GPU servers. A price is only as good as the capacity number under it, so I ran load tests on one server and, with AI agents, built a calculator on the results.
 
 > [!NOTE]
@@ -30,7 +32,8 @@ The calculator answers: what price gives the target margin, how many servers the
 | Every input is labelled | Meaning |
 |---|---|
 | measured | Taken from a named test |
-| upper bound | The true value is at least this good |
+| lower bound | The value is at least this high, e.g. a sustained rate that passed |
+| upper bound | The value is at most this high |
 | provisional | An estimate, with the test that will replace it |
 | not known yet | Left visible and empty, not guessed |
 

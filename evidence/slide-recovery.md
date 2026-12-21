@@ -13,4 +13,4 @@ Status: **Implemented and tested.** Reconstructed scenarios. Engineering built i
 
 ## What these tests do not show
 
-They prove that finished slides survive. They do not show whether people found the simpler slides useful. That needs a review of real decks, which I have not published.
+The regression checks covered whether finished slides survived. The table above reconstructs the expected behaviour. They do not show whether people found the simpler slides useful. That needs a review of real decks, which I have not published.

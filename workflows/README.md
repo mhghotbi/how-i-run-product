@@ -1,8 +1,6 @@
 # Workflows and agent skills
 
-> *An agent that follows a written procedure the same way every time is a colleague. One that improvises is a risk.*
-
-I run product work through written **skills**: step-by-step procedures an AI agent follows the same way every time. Across my workspaces I maintain more than 30 workflow skills, plus small helpers (writing, translation, data queries); a few are adapted from open source. A workflow skill says who decides, what counts as evidence and when to stop.
+I maintain 30+ workflow skills across projects, including some adapted from open source. They define what an agent investigates, what evidence it returns and where I review its work. A written step can be skipped. For critical actions I use [controls in code](#guard-rails).
 
 ## Three skills that carry the idea
 
