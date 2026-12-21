@@ -2,12 +2,14 @@
 
 Status: **Implemented and tested.** Reconstructed scenarios.
 
+*A separate problem from [disconnected runs](disconnect-recovery.md): here the agent runs out of generation budget mid-deck.*
+
 | Given | When | Then |
 |---|---|---|
 | A deck where one slide exceeds the output limit | Generation retries that slide alone | Earlier finished slides are untouched |
 | The slide fails again | The fallback runs | A simpler slide is built from its outline, and the fallback is recorded |
 | The budget is exhausted | A retry would be needed | No retry; finished slides are kept |
-| A temporary service error | The slide is retried | One retry is allowed |
+| A temporary service error | The slide fails | Another attempt is allowed |
 
 ## What these tests do not show
 

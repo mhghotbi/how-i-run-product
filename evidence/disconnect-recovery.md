@@ -1,6 +1,8 @@
 # Evidence: a disconnected user should not lose their work
 
-Status: **Implemented. No after-measurement yet.** Reconstructed scenarios.
+Status: **Implemented. No after-measurement yet.** The one-in-ten figure is from the work; the scenarios are reconstructed.
+
+*A separate problem from [unfinished presentations](slide-recovery.md): there the agent runs out of budget; here the user's connection drops.*
 
 ## Problem found
 
@@ -16,7 +18,7 @@ A user who starts a long task and loses signal expects the answer to be there on
 |---|---|
 | Show an error and ask the user to resend | Cheapest to build. Repeats paid work and loses trust. **Rejected.** |
 | Keep running after a connection drop; cancel only when the user presses Stop | Needs stored results and a way to reconnect. Some runs finish for users who never come back. **Chosen.** |
-| Never allow cancel | Spends money on work the user explicitly abandoned. Rejected. |
+| Keep today's rule: a dropped connection ends the run | This is what lost the work. Rejected. |
 
 The decision turns on one distinction: a dropped connection is not an intent to stop. Pressing Stop is.
 

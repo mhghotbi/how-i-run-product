@@ -331,7 +331,7 @@ const SKILLS = {
   roadmap: { n: ["roadmap", "نقشه‌ی راه"], src: "roadmap.md", d: [
     [RULE, ["Each row says what must become true for the customer, not which features ship.", "هر ردیف می‌گوید چه چیزی باید برای مشتری محقق شود، نه اینکه کدام قابلیت منتشر می‌شود."]],
     [["Adding work", "اضافه کردن کار"], ["Means writing down its cost", "هزینه‌اش هم باید نوشته شود"]]] },
-  spec: { n: ["spec writer", "نوشتن مشخصات"], src: "specs/B27-negotiated-usage-discount.md", d: [
+  spec: { n: ["spec writer", "نوشتن مشخصات"], src: "specs/B4-negotiated-usage-discount.md", d: [
     [["What it produces", "خروجی"], ["Rules with reasons, a worked example, and acceptance criteria that name the rule they prove", "قاعده‌ها با دلیل، یک مثال عددی، و معیارهای پذیرشی که می‌گویند کدام قاعده را اثبات می‌کنند"]],
     [["Open questions", "سؤال‌های باز"], ["Answered on the record, with the date", "جوابشان با تاریخ ثبت می‌شود"]]] },
   approve: { n: ["spec approval", "تأیید مشخصات"], src: "workflows/skill-spec-approve.md", d: [
@@ -417,8 +417,8 @@ const CASES = [
   opts: [["$40. Discount the whole call.", "۴۰ دلار. کل درخواست با تخفیف."], ["$42. Split the call at the cap.", "۴۲ دلار. درخواست در نقطه‌ی سقف تقسیم می‌شود."], ["$50. It doesn’t fit, so no discount.", "۵۰ دلار. در سقف جا نمی‌شود، پس تخفیف ندارد."]],
   mine: 1,
   off: { 0: ["That gives away more than was agreed. Only $40 of this call fits under the cap.", "این بیشتر از توافق است. فقط ۴۰ دلار از این درخواست زیر سقف جا می‌شود."], 2: ["That takes back a discount the customer still had. $40 of this call fits under the cap.", "با این کار، تخفیفی را که هنوز حق مشتری است از او می‌گیریم. ۴۰ دلار از این درخواست زیر سقف جا می‌شود."] },
-  why: ["$40 fits under the cap and costs $32. The last $10 is at list price. That is rule `GUARD-1`, decided on 16 August and checked by criterion `AC-3`: the used amount lands exactly on the cap.",
-        "۴۰ دلار زیر سقف است و با تخفیف ۳۲ دلار می‌شود. ۱۰ دلار آخر با قیمت اصلی حساب می‌شود. این قاعده‌ی `GUARD-1` است که ۱۶ اوت درباره‌اش تصمیم گرفته شد و با معیار `AC-3` بررسی می‌شود: مصرف ثبت‌شده باید دقیقاً به سقف برسد."],
+  why: ["$40 fits under the cap and costs $32. The last $10 is at list price. That is rule `GUARD-1`, decided in the first review round and checked by criterion `AC-3`: the used amount lands exactly on the cap.",
+        "۴۰ دلار زیر سقف است و با تخفیف ۳۲ دلار می‌شود. ۱۰ دلار آخر با قیمت اصلی حساب می‌شود. این قاعده‌ی `GUARD-1` است که در دور اول بازبینی درباره‌اش تصمیم گرفته شد و با معیار `AC-3` بررسی می‌شود: مصرف ثبت‌شده باید دقیقاً به سقف برسد."],
   deep: () => block(["A discount’s life, in five moments", "عمر یک تخفیف در پنج لحظه"], life())
     + block(["The imperfection I accepted", "نقصی که پذیرفتم"], para(["When several calls settle at the same instant, the discount can pass its cap by a little. Preventing it would mean new locking in the charge path. The overshoot is small and only ever favours the customer, so I accepted it. A lost count is never accepted: under rule `INV-16`, every settled call adds its discounted usage exactly once.",
         "وقتی چند درخواست هم‌زمان تسویه می‌شوند، ممکن است تخفیف کمی از سقف رد شود. برای جلوگیری از آن باید قفل (lock) تازه‌ای به مسیر برداشت پول اضافه می‌کردیم. این مقدار اضافه کم است و همیشه به نفع مشتری تمام می‌شود، پس آن را پذیرفتم. ولی از قلم افتادن مصرف پذیرفتنی نیست: طبق قاعده‌ی `INV-16`، مصرف تخفیف‌خورده‌ی هر درخواست تسویه‌شده دقیقاً یک بار حساب می‌شود."]))
@@ -428,7 +428,7 @@ const CASES = [
       ["`INV-12`", ["An account without a discount sees no discount section, so that customer is never told a negotiated price exists.", "مشتری بدون تخفیف، بخش تخفیف را نمی‌بیند و از وجود قیمت توافقی باخبر نمی‌شود."]]]))
     + para(["Below the rules, a line says **END OF CONTRACT**. How the discount is stored and where it is applied are left to the developer.",
             "زیر قاعده‌ها نوشته شده **END OF CONTRACT**، یعنی پایان بخش تعهدآور. توسعه‌دهنده تصمیم می‌گیرد تخفیف چطور ذخیره و کجا اعمال شود."]),
-  src: ["specs/B27-negotiated-usage-discount.md"] },
+  src: ["specs/B4-negotiated-usage-discount.md"] },
 
 { id: "decision", area: ["Decision", "تصمیم"],
   say: ["A decision keeps the options I rejected and the cost I accepted.", "کنار هر تصمیم، گزینه‌های ردشده و هزینه‌ای را که پذیرفته‌ام هم می‌نویسم."],
@@ -440,13 +440,13 @@ const CASES = [
   why: ["Delivered work is charged in full. If a customer can’t pay, the request is refused before the work starts. The cost I accepted is that a balance can now be negative, so the console must show it and top-ups must handle it.",
         "هزینه‌ی کار تحویل‌شده کامل ثبت می‌شود. اگر موجودی مشتری کافی نیست، درخواست باید پیش از شروع کار رد شود. در مقابل پذیرفتم که موجودی می‌تواند منفی شود. پس کنسول باید موجودی منفی را نشان بدهد و شارژ هم باید آن را درست حساب کند."],
   deep: () => block(["From the decision log", "از دفتر تصمیم‌ها"], pairs([
-      ["`ADR-017`", ["One work register, an outcome-shaped roadmap, one intake gate. Partly amended by 040.", "یک فهرست کار، یک نقشه‌ی راهِ نتیجه‌محور و یک مسیر ورود برای ایده‌ها. بخشی از آن با ۰۴۰ اصلاح شد."]],
-      ["`ADR-023`", ["A customer pays for what they received. Our own failures cost them nothing.", "مشتری پول چیزی را می‌دهد که به دستش رسیده. خطای ما برایش هزینه ندارد."]],
-      ["`ADR-026`", ["Settlement never refuses a delivered charge. Partly superseded by 036.", "هزینه‌ی کار تحویل‌شده هیچ‌وقت در تسویه رد نمی‌شود. بخشی از آن با ۰۳۶ جایگزین شد."]],
-      ["`ADR-036`", ["Limit how many calls a low balance can run at once, not how far one call overspends.", "با موجودی کم، تعداد درخواست‌های هم‌زمان محدود می‌شود، نه میزان اضافه‌خرج یک درخواست."]],
-      ["`ADR-040`", ["The roadmap lists every goal in order. Only the top few are committed.", "نقشه‌ی راه همه‌ی هدف‌ها را به ترتیب دارد، ولی فقط به چند هدف اول متعهدیم."]]]))
+      ["`ADR-2`", ["One work register, an outcome-shaped roadmap, one intake gate. Partly amended by 9.", "یک فهرست کار، یک نقشه‌ی راهِ نتیجه‌محور و یک مسیر ورود برای ایده‌ها. بخشی از آن با ۹ اصلاح شد."]],
+      ["`ADR-4`", ["A customer pays for what they received. Our own failures cost them nothing.", "مشتری پول چیزی را می‌دهد که به دستش رسیده. خطای ما برایش هزینه ندارد."]],
+      ["`ADR-6`", ["Settlement never refuses a delivered charge. Partly superseded by 8.", "هزینه‌ی کار تحویل‌شده هیچ‌وقت در تسویه رد نمی‌شود. بخشی از آن با ۸ جایگزین شد."]],
+      ["`ADR-8`", ["Limit how many calls a low balance can run at once, not how far one call overspends.", "با موجودی کم، تعداد درخواست‌های هم‌زمان محدود می‌شود، نه میزان اضافه‌خرج یک درخواست."]],
+      ["`ADR-9`", ["The roadmap lists every goal in order. Only the top few are committed.", "نقشه‌ی راه همه‌ی هدف‌ها را به ترتیب دارد، ولی فقط به چند هدف اول متعهدیم."]]]))
     + para(["A decision is never deleted. It is superseded, and the old text stays.", "هیچ تصمیمی پاک نمی‌شود. تصمیم تازه جایش را می‌گیرد و متن قبلی می‌ماند."]),
-  src: ["decisions/ADR-026-settlement-never-refuses.md", "decisions/README.md"] },
+  src: ["decisions/ADR-6-settlement-never-refuses.md", "decisions/README.md"] },
 
 { id: "tests", area: ["Tests", "تست"],
   say: ["Tests come from what was promised, not from what was built.", "تست را از روی قولی که داده‌ایم می‌نویسم، نه از روی چیزی که ساخته شده."],
@@ -593,9 +593,9 @@ const FILES = [
   [["Start here", "شروع"], [["README.md", ["The whole sample on one page, with five habits", "کل نمونه‌ها در یک صفحه، با پنج عادت کاری"]]]],
   [["Deciding", "تصمیم‌گیری"], [
     ["roadmap.md", ["Six outcomes in order, and what each change cost", "شش نتیجه به ترتیب، و هزینه‌ی هر تغییر"]],
-    ["specs/B27-negotiated-usage-discount.md", ["A feature spec: rules, criteria, dated decisions", "مشخصات یک قابلیت: قاعده‌ها، معیارها و تصمیم‌های تاریخ‌دار"]],
+    ["specs/B4-negotiated-usage-discount.md", ["A feature spec: rules, criteria, decisions by review round", "مشخصات یک قابلیت: قاعده‌ها، معیارها و تصمیم‌ها در هر دور بازبینی"]],
     ["decisions/README.md", ["The decision log", "دفتر تصمیم‌ها"]],
-    ["decisions/ADR-026-settlement-never-refuses.md", ["One decision, with options and accepted costs", "یک تصمیم، با گزینه‌ها و هزینه‌های پذیرفته‌شده"]]]],
+    ["decisions/ADR-6-settlement-never-refuses.md", ["One decision, with options and accepted costs", "یک تصمیم، با گزینه‌ها و هزینه‌های پذیرفته‌شده"]]]],
   [["Proving", "اثبات"], [
     ["tests/README.md", ["How a requirement becomes a test", "یک الزام چطور به تست تبدیل می‌شود"]],
     ["tests/hall-booking/RM-2.spec.ts", ["A filled test", "یک تست تکمیل‌شده"]],
@@ -771,21 +771,21 @@ const samples=[
    "عرضه شد"
   ],
   [
-   "Most images were synthetic. I would check handwriting, multiple images and errors involving names or amounts before expanding coverage. A tie on this set cannot establish general equivalence, and zero spend is a fact about one observed period, not a guarantee.",
-   "بیشتر تصاویر ساختگی بودند. پیش از گسترش استفاده، دست‌خط، چند تصویر هم‌زمان و خطا در خواندن نام و مبلغ را بررسی می‌کنم. نتیجهٔ برابر در این آزمون کوچک برابری کلی دو مدل را ثابت نمی‌کند، و هزینهٔ صفر مربوط به یک بازهٔ مشاهده‌شده است، نه تضمین."
+   "Most test images were synthetic. The test set did not cover handwriting, several images in one question, or misread names and amounts. Those are the next checks on live traffic, and the paid fallback stays until they pass. A tie on this set cannot establish general equivalence, and zero spend is a fact about one observed period, not a guarantee.",
+   "بیشتر تصاویر آزمون ساختگی بودند. دست‌خط، چند تصویر در یک سؤال و خطا در خواندن نام و مبلغ در آزمون نبود. این‌ها بررسی‌های بعدی روی ترافیک واقعی‌اند و مسیر جایگزین پولی تا قبولی آن‌ها می‌ماند. نتیجهٔ برابر در این آزمون کوچک برابری کلی دو مدل را ثابت نمی‌کند، و هزینهٔ صفر مربوط به یک بازهٔ مشاهده‌شده است، نه تضمین."
   ]
  ],
  [
   "disconnect",
-  ["Agent reliability","پایداری ایجنت"],
+  ["Disconnected runs","اجرای قطع‌شده"],
   ["When a disconnected user shouldn't lose their work","وقتی کاربرِ قطع‌شده نباید کارش را از دست بدهد"],
   ["About one in ten planned agent runs ended with no saved answer. Some were real errors. Some were users who lost signal or closed the tab while the agent was still working. What should a dropped connection do?","حدود یک از هر ده اجرای برنامه‌ریزی‌شدهٔ ایجنت بدون پاسخ ذخیره‌شده تمام می‌شد. بعضی خطای واقعی بودند و بعضی کاربرانی که سیگنال را از دست داده یا تب را بسته بودند، در حالی که ایجنت هنوز کار می‌کرد. قطع اتصال باید چه کند؟"],
-  [["Show an error and ask to resend","نمایش خطا و درخواست ارسال دوباره"],["Keep running; only Stop cancels","ادامهٔ اجرا؛ فقط توقف لغو می‌کند"],["Never allow cancel","هرگز لغو نشود"]],
+  [["Show an error and ask to resend","نمایش خطا و درخواست ارسال دوباره"],["Keep running; only Stop cancels","ادامهٔ اجرا؛ فقط توقف لغو می‌کند"],["Keep today’s rule: a drop ends the run","قاعدهٔ فعلی: قطع اتصال اجرا را تمام کند"]],
   1,
   ["It is the cheapest to build, but the user pays again for work already done, and learns that leaving the page loses everything.","ساختنش ارزان‌تر است، اما کاربر دوباره برای کار انجام‌شده هزینه می‌دهد و یاد می‌گیرد خروج از صفحه همه‌چیز را از بین می‌برد."],
   ["A lost connection is not an intent to stop. Pressing Stop is. Keeping them apart protects the user’s work and still respects a real cancel.","قطع اتصال یعنی تصمیم به توقف نیست؛ فشردن «توقف» است. جدا نگه‌داشتن این دو هم کار کاربر را حفظ می‌کند و هم لغو واقعی را محترم می‌شمارد."],
-  ["It spends money on work the user explicitly abandoned.","برای کاری که کاربر صریحاً رها کرده هزینه می‌کند."],
-  ["I found the problem in production data with an AI agent, noticed that users expected their answer to be waiting, and chose “a dropped connection continues, Stop cancels”. I rejected “show an error and ask to resend”. I wrote the acceptance scenarios, including that Stop is not recorded as a failure.","مسئله را با کمک یک ایجنت در داده‌های محصول پیدا کردم، دیدم کاربر انتظار دارد پاسخ منتظرش باشد، و «قطع اتصال ادامه می‌دهد، توقف لغو می‌کند» را انتخاب کردم. «نمایش خطا و ارسال دوباره» را رد کردم. سناریوهای پذیرش را نوشتم، از جمله اینکه توقف به‌عنوان شکست ثبت نشود."],
+  ["That is the behaviour that lost the work. It treats a train tunnel as a decision to quit.","همین رفتار بود که کار را از بین می‌برد. رفتن قطار به تونل را تصمیم به انصراف حساب می‌کند."],
+  ["I found the problem in production data with AI tools. A user who loses signal mid-task expects the answer to be waiting on return, so I chose “a dropped connection continues, Stop cancels”. I rejected “show an error and ask to resend”. I wrote the acceptance scenarios, including that Stop is not recorded as a failure.","مسئله را با کمک ابزارهای هوش مصنوعی در داده‌های محصول پیدا کردم. کاربری که وسط کار اتصالش قطع می‌شود انتظار دارد پاسخ منتظرش باشد، پس «قطع اتصال ادامه می‌دهد، توقف لغو می‌کند» را انتخاب کردم. «نمایش خطا و ارسال دوباره» را رد کردم. سناریوهای پذیرش را نوشتم، از جمله اینکه توقف به‌عنوان شکست ثبت نشود."],
   ["Implemented, not yet measured","پیاده‌سازی شد، هنوز اندازه‌گیری نشده"],
   ["The one-in-ten figure mixes errors and disconnects, so the true disconnect share is smaller. I have no defensible after-number and do not claim one. I would compare runs with no saved answer, split by cause, before and after.","عدد «یک از ده» خطا و قطع اتصال را با هم شمرده، پس سهم واقعی قطع اتصال کمتر است. عدد بعد از تغییر ندارم و ادعایی نمی‌کنم. اجراهای بدون پاسخ را به تفکیک علت، قبل و بعد مقایسه می‌کنم."]
  ],
@@ -793,16 +793,16 @@ const samples=[
  [
   "recovery",
   [
-   "Agent recovery",
-   "بازیابی کار ایجنت"
+   "Unfinished presentations",
+   "ارائهٔ نیمه‌تمام"
   ],
   [
    "What should survive a failed slide?",
    "اگر ساخت یک اسلاید شکست خورد، چه چیزی باید حفظ شود؟"
   ],
   [
-   "An assistant has finished most of a presentation. One complex slide keeps hitting the output limit. Each new attempt eats into the remaining budget. What would you ship?",
-   "دستیار بیشتر اسلایدها را ساخته، اما متن یک اسلاید پیچیده هر بار از سقف خروجی می‌گذرد. هر تلاش دوباره بخشی از بودجهٔ باقی‌مانده را مصرف می‌کند. چه تصمیمی می‌گیرید؟"
+   "A separate problem from disconnected runs. An assistant has finished most of a presentation. One complex slide keeps hitting the output limit. Each new attempt eats into the remaining budget. What would you ship?",
+   "مسئله‌ای جدا از اجرای قطع‌شده: دستیار بیشتر اسلایدها را ساخته، اما متن یک اسلاید پیچیده هر بار از سقف خروجی می‌گذرد. هر تلاش دوباره بخشی از بودجهٔ باقی‌مانده را مصرف می‌کند. چه تصمیمی می‌گیرید؟"
   ],
   [
    [
@@ -855,8 +855,8 @@ const samples=[
    "چه ظرفیتی را به مشتری قول می‌دهید؟"
   ],
   [
-   "A partner needs a quote. The server sustains the highest tested rate, but some requests are rejected there. Traffic comes in bursts. What belongs in the pricing model?",
-   "یک شریک تجاری قیمت می‌خواهد. سرور بالاترین نرخ آزموده‌شده را تحمل می‌کند، اما در آن نرخ بعضی درخواست‌ها رد می‌شوند. ترافیک هم جهشی است. برای قیمت‌گذاری چه فرضی می‌گذارید؟"
+   "A partner needs a quote. The servers sustain the highest tested rate, but some requests are rejected there. Traffic comes in bursts. What belongs in the pricing model?",
+   "یک شریک تجاری قیمت می‌خواهد. سرورها بالاترین نرخ آزموده‌شده را تحمل می‌کنند، اما در آن نرخ بعضی درخواست‌ها رد می‌شوند. ترافیک هم جهشی است. برای قیمت‌گذاری چه فرضی می‌گذارید؟"
   ],
   [
    [
@@ -886,16 +886,16 @@ const samples=[
    "میانگین، صف‌هایی را که هنگام جهش بار شکل می‌گیرند پنهان می‌کند."
   ],
   [
-   "I used AI tools to plan and analyse load tests. I recommended a lower sustained rate for pricing and checked how the server recovered after spikes. Planning around the peak would have made the quote look cheaper while increasing the risk of rejected requests.",
-   "با کمک ابزارهای هوش مصنوعی آزمون‌های بار را طراحی و تحلیل کردم. برای قیمت‌گذاری نرخ پایدار پایین‌تری پیشنهاد دادم و بازیابی سرور بعد از جهش بار را بررسی کردم. مبنا قرار دادن سقف ظرفیت، قیمت ظاهری را کم و احتمال رد شدن درخواست‌ها را زیاد می‌کرد."
+   "I used AI tools to plan and analyse load tests. I recommended a lower sustained rate for pricing and checked how the pool recovered after spikes. Planning around the peak would have made the quote look cheaper while increasing the risk of rejected requests.",
+   "با کمک ابزارهای هوش مصنوعی آزمون‌های بار را طراحی و تحلیل کردم. برای قیمت‌گذاری نرخ پایدار پایین‌تری پیشنهاد دادم و بازیابی سرورها بعد از جهش بار را بررسی کردم. مبنا قرار دادن سقف ظرفیت، قیمت ظاهری را کم و احتمال رد شدن درخواست‌ها را زیاد می‌کرد."
   ],
   [
    "Load tested",
    "آزمون بار انجام شد"
   ],
   [
-   "The replay used an existing workload. I would validate the partner’s request lengths and burst patterns before making a service commitment. The linked calculator example uses the same single-server setup, with invented numbers.",
-   "در بازپخش از بار کاری موجود استفاده کردیم. پیش از تعهد به مشتری باید طول درخواست‌ها و الگوی جهش بار او را هم سنجید. نمونهٔ محاسبهٔ قیمت در سند پیوست از همین ساختار تک‌سروری با اعداد ساختگی استفاده می‌کند."
+   "The replay used an existing workload. I would validate the partner’s request lengths and burst patterns before making a service commitment. The linked page is a separate pricing exercise on one server, with invented numbers. It shows the method, not this pool test.",
+   "در بازپخش از بار کاری موجود استفاده کردیم. پیش از تعهد به مشتری باید طول درخواست‌ها و الگوی جهش بار او را هم سنجید. سند پیوست یک تمرین قیمت‌گذاری جدا روی یک سرور با اعداد ساختگی است. روش را نشان می‌دهد، نه همین آزمون را."
   ]
  ]
 ];
@@ -910,7 +910,7 @@ function spot(){
  <h1>${pick(title)}</h1><p class="ask">${pick(prompt)}</p>
  <div class="choices">${choices.map((o,i)=>`<button data-choice="${i}" aria-pressed="${choice===i}">${pick(o)}</button>`).join('')}</div>
  <div aria-live="polite">${choice===undefined?`<p class="mute">${pick(['Choose an option to compare it with my decision.','برای مقایسه با تصمیم من یک گزینه را انتخاب کنید.'])}</p>`:`<div class="ans"><p>${pick(items[choice])}</p><strong>${pick(['My choice','انتخاب من'])} · ${pick(choices[mine])}</strong><p>${pick(why)}</p><strong>${pick(status)}</strong><p>${pick(limit)}</p><a href="${REPO+source}">${pick(['See the evidence behind this status','شواهد پشت این وضعیت'])}</a></div>`}</div>
- <p class="tail">${pick(['I use Claude and Codex to investigate failures, prototype changes and test ideas with engineers. These cases are adapted from real work. Identifying details are omitted and example figures are illustrative.','برای بررسی خطا، ساخت نمونه و آزمودن ایده‌ها با تیم فنی از کلود و کدکس کمک می‌گیرم. این نمونه‌ها برگرفته از کار واقعی‌اند. جزئیات هویتی حذف شده‌اند و اعداد مثال‌ها فرضی‌اند.'])}</p>
+ <p class="tail">${pick(['I use Claude and Codex to investigate failures, prototype changes and test ideas with engineers. These cases are adapted from real work, with identifying details omitted. Figures in the four cases are from the work; figures elsewhere are illustrative.','برای بررسی خطا، ساخت نمونه و آزمودن ایده‌ها با تیم فنی از کلود و کدکس کمک می‌گیرم. این نمونه‌ها برگرفته از کار واقعی‌اند و جزئیات هویتی حذف شده‌اند. اعداد چهار نمونهٔ بالا واقعی‌اند؛ اعداد بخش‌های دیگر فرضی‌اند.'])}</p>
  <div class="more"><a href="${hash+'billing'}">${pick(['Explore a billing decision','نمونهٔ تصمیم در صورتحساب'])}</a><a href="${hash+'system'}">${pick(['See the workflows','گردش کارها'])}</a><a href="${hash+'claims'}">${pick(['Try ten more decisions','ده تصمیم دیگر'])}</a></div>`;
  $('spot').onclick=e=>{const t=e.target.closest('[data-choice]');if(!t)return;calls[key]=+t.dataset.choice;spot();$('spot').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
 }

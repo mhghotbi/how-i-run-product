@@ -1,6 +1,6 @@
-# ADR-026: Settlement never refuses a delivered charge
+# ADR-6: Settlement never refuses a delivered charge
 
-Status: Accepted. Its change to the admission rule was later superseded by ADR-036; the settlement decision stands.
+Status: Accepted. Its change to the admission rule was later superseded by ADR-8; the settlement decision stands.
 
 ## Context
 
@@ -20,7 +20,7 @@ A charge for delivered work is recorded in full, even if the balance goes below 
 
 ## Consequences
 
-- New standing rule `R-BILL-11`.
+- New standing rule `R-BILL-2`.
 - A negative balance becomes a real state. The console must show it and top-ups must handle it.
 
 ## Accepted costs

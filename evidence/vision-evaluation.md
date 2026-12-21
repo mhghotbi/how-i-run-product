@@ -1,6 +1,6 @@
 # Evidence: replacing a paid vision model
 
-Status: **Rolled out.** Reconstructed design; illustrative scale.
+Status: **Rolled out.** The 24-of-25 scores, the rollout steps and the zero-spend result are from the work. The page layout is reconstructed.
 
 ## The question
 
@@ -21,18 +21,18 @@ A tie on 25 mostly synthetic cases says "no gap large enough to see here". It do
 
 ## Rollout
 
-| Step | Share of image-question traffic | Moves on when | Falls back when |
-|---|---|---|---|
-| 1 | 20% | no visible rise in failed or wrong answers | (stop conditions below) |
-| 2 | 60% | same | |
-| 3 | 100%, paid reader kept as fallback | same | |
+| Step | Share of image-question traffic |
+|---|---|
+| 1 | 20% |
+| 2 | 60% |
+| 3 | 100%, paid reader kept as fallback |
 
-Stop conditions (template I use; thresholds not published): a rise in failed requests, a rise in user-reported wrong answers on amounts or names, or the candidate being unavailable. In each case traffic returns to the paid reader.
+What I look for before each step, as a general template rather than a record of this rollout: no rise in failed requests, no rise in reported wrong answers on names or amounts, and the candidate staying available. If any fails, traffic returns to the paid reader. Real thresholds are not published.
 
 ## Result
 
 Paid API spend on that traffic was zero over the observed period. The paid model stayed configured as a fallback; a configured fallback is not the same as a used one, so the claim rests on recorded spend over a stated window.
 
-## Not shown
+## Next checks
 
-Handwriting, several images in one question, and misread amounts were not part of the 25 cases. The real spend figures are not published.
+Handwriting, several images in one question, and misread amounts were not in the 25 cases. They are the next checks on live traffic, and the paid fallback stays until they pass. Spend figures are not published.
