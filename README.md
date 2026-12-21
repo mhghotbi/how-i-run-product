@@ -2,7 +2,7 @@
 
 **Mohammad Hossein Ghotbi · Technical Product Manager · AI assistants and API platforms**
 
-[Try three decisions in English](https://mhghotbi.github.io/how-i-run-product/) · [نسخهٔ فارسی](https://mhghotbi.github.io/how-i-run-product/#fa)
+[Try four decisions in English](https://mhghotbi.github.io/how-i-run-product/) · [نسخهٔ فارسی](https://mhghotbi.github.io/how-i-run-product/#fa)
 
 What should a user get when an AI assistant finishes most of a presentation and gets stuck on one slide?
 
@@ -10,29 +10,35 @@ I work on an AI assistant and a model API. I use Claude and Codex throughout the
 
 These examples are adapted from real work. Names and internal references are removed. Numerical examples are illustrative. The status of each case describes the evidence available here.
 
-## Recovery
+## Four decisions
 
-**Implemented with regression tests** · [Make the call](https://mhghotbi.github.io/how-i-run-product/#recovery)
+Each case: what I decided, what I turned down, and what the evidence does and does not show. The status links to the evidence page. [All evidence](evidence/README.md) is reconstructed and labelled.
 
-A complex slide could exhaust the generation budget. Starting the entire presentation again put all the usable work at risk. I helped change the recovery behaviour so a difficult slide could be retried individually, then simplified using its outline. The system records when it takes that fallback.
+### Replacing a paid vision model
 
-The cost is less detail. A test can show that earlier slides survive. It takes review of the resulting decks to tell whether the fallback preserved what mattered.
+**Rolled out** · [Evidence](evidence/vision-evaluation.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#vision)
 
-## Vision
+A candidate model scored lower when answering image questions directly. In our workflow it only reads the image; a separate model writes the answer. I held the answer model constant and varied only the reader. The two tied at 24 of 25 on a small, mostly synthetic set. The evaluation justified a limited rollout: 20% of image traffic, then 60%, then 100%, with the paid model kept as a fallback. Paid API spend on that traffic fell to zero over the observed period.
 
-**Evaluation completed** · [Choose the comparison](https://mhghotbi.github.io/how-i-run-product/#vision)
+Turned down: choosing by direct-answer score. Not covered: handwriting, several images, misread amounts. See also the [decision model proposal](initiatives/decision-model-gate.md).
 
-A candidate model performed worse when answering image questions directly. In our workflow, a separate model writes the answer. I held that second model constant and varied only the image reader, using the same questions and images. The gap disappeared on a small, mostly synthetic set.
+### When a disconnected user shouldn't lose their work
 
-That gave us a reason to test a narrower rollout with fallback. I would check difficult handwriting, multiple images and errors in amounts before expanding. The separate [decision model proposal](initiatives/decision-model-gate.md) shows how I would approach a different model choice.
+**Implemented, not yet measured** · [Evidence](evidence/disconnect-recovery.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#disconnect)
 
-## Capacity
+About one in ten planned agent runs ended with no saved answer, mixing real errors and dropped connections. I decided that a dropped connection continues the run and only Stop cancels it. I rejected "show an error and ask to resend". There is no defensible after-number yet, so I do not claim one.
 
-**Load tested** · [Choose a planning assumption](https://mhghotbi.github.io/how-i-run-product/#capacity)
+### Recovering unfinished presentations
 
-The highest sustained rate included rejected requests. I recommended planning below that ceiling and pricing in headroom. We also looked at recovery after bursts. A different mix of partner requests could change the recommendation.
+**Implemented and tested** · [Evidence](evidence/slide-recovery.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#recovery)
 
-The [capacity and pricing example](initiatives/capacity-and-pricing.md) illustrates the calculator using a separate single-server exercise.
+A complex slide could exhaust the generation budget, and restarting the deck put finished work at risk. A difficult slide is retried alone, then simplified from its outline, and the fallback is recorded. The cost is less detail. Tests show earlier slides survive; they cannot show whether the simpler slides were useful.
+
+### Pricing an external API
+
+**Load tested** · [Evidence](initiatives/capacity-and-pricing.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#capacity)
+
+The highest sustained rate included rejected requests. I recommended pricing below that ceiling with headroom, and checking recovery after bursts. A different partner traffic mix could change the answer. The calculator example uses a separate single-server exercise.
 
 ## Billing and delivery
 
@@ -99,4 +105,4 @@ An internal reporting site I designed and run, built with AI coding agents. Lead
 ---
 
 > [!NOTE]
-> **About this sample.** Adapted from real working documents, translated into plain English and shortened. Company, customer, product and people names are removed; internal paths and commit IDs are removed or replaced; test helper names are kept. **All money, traffic and metric values, and all example report entries, are invented.** Counts of my own work (skills, specs, test files, skill runs) are real. The supporting documents omit release status and open defects. The two test files are real, lightly renamed and trimmed; their helper code is not included, so they are for reading, not running.
+> **About this sample.** Built from my working method, with employer-specific details removed or replaced. Company, customer, product and people names are removed. Test examples are reconstructed from scratch with an invented product and invented IDs. Evidence pages are reconstructed and labelled as such. Money, traffic and metric values are invented unless a page says otherwise. Counts of my own work are real. The supporting documents omit release status and open defects.
