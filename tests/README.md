@@ -16,25 +16,25 @@ flowchart LR
 1. **At spec approval:** one file per requirement is created. It holds the requirement's text, taken from the spec and not from the code, and is marked *not yet written* (`test.fixme`).
 2. **After delivery:** the file is filled in. The code may decide *how* to check, never *what*.
 
-I run this mainly on a booking product: 28 specs have about 2,100 acceptance tests, in about 2,000 files. They are written at approval and filled in as each feature ships.
+I write skeletons when a spec is approved and fill them in as each feature ships. A skeleton counts as a requirement with its text fixed, not as a proven check.
 
 ## One spec, from rule to test
 
-From SPEC-09, *teacher calendar and free time*. The problem it solves: a student pays without waiting for the teacher to approve, so the teacher's declared free time is the only thing protecting their hours.
+> **These examples are reconstructed.** The product (a hall-booking app), the spec number, the IDs and the helpers are invented. They show the shape of the method and are not copies of any employer's tests or specs. They cannot run.
+
+From SPEC-HALL-1, *open hours for a hall*. The problem it solves: a renter pays at once, so the hall's declared open hours are the only thing protecting the hall's day.
 
 | ID | Rule | Test |
 |---|---|---|
-| `EDGE-2` | A free range shorter than the session offers no start time | [filled](availability/EDGE-2.spec.ts) |
-| `EDGE-3` | A teacher changes timezone: free time follows the teacher, sold sessions stay at the moment the student paid for | [skeleton](availability/EDGE-3.spec.ts) |
-
-`EDGE` is an unusual case with a required answer.
+| `RM-2` | An open window shorter than the rental offers no start time | [filled](hall-booking/RM-2.spec.ts) |
+| `RM-3` | The hall changes timezone: open hours follow the hall, confirmed rentals stay at the moment the renter paid for | [skeleton](hall-booking/RM-3.spec.ts) |
 
 ## What the filled test does, in plain words
 
-1. A teacher declares 30 free minutes on one day.
-2. A student asks for a 50-minute session that day.
+1. A manager opens the hall for 60 minutes on one day.
+2. A renter asks for a 90-minute rental that day.
 3. The system must offer no start time.
 
-## About these two files
+## How these were made
 
-They are real test files, lightly renamed and trimmed. Their shared helper code is not included, so they are for reading, not running.
+Rebuilt from the method, not from any real test: a new scenario, new IDs, no dates, no helper code. Real work of this kind exists, but publishing it would publish an employer's requirements.

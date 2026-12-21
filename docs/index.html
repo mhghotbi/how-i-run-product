@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I run product work</title>
-<meta name="description" content="Mohammad Hossein Ghotbi • Technical Product Manager. Try three product decisions about agent recovery, vision evaluation and API pricing.">
+<meta name="description" content="Mohammad Hossein Ghotbi • Technical Product Manager. Try four product decisions about model evaluation, agent recovery and API pricing.">
 <link rel="canonical" href="https://mhghotbi.github.io/how-i-run-product/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mhghotbi.github.io/how-i-run-product/">
 <meta property="og:title" content="How I run product work">
-<meta property="og:description" content="What should survive a failed slide? Three decisions from AI product work.">
+<meta property="og:description" content="What if the weaker model is good enough? Four decisions from AI product work.">
 <meta property="og:image" content="https://mhghotbi.github.io/how-i-run-product/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="How I run product work • Three decisions in AI products">
+<meta property="og:image:alt" content="How I run product work • Four decisions in AI products">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1d33'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23ffe070' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -450,29 +450,29 @@ const CASES = [
 
 { id: "tests", area: ["Tests", "تست"],
   say: ["Tests come from what was promised, not from what was built.", "تست را از روی قولی که داده‌ایم می‌نویسم، نه از روی چیزی که ساخته شده."],
-  ask: ["On a booking product, a teacher has declared free hours and has already sold one session. Then they change their timezone. What moves?",
-        "در یک محصول رزرو، معلمی ساعت‌های آزادش را اعلام کرده و یک جلسه هم فروخته است. بعد منطقه‌ی زمانی‌اش را عوض می‌کند. چه چیزی جابه‌جا می‌شود؟"],
-  opts: [["Both move to the teacher’s new local time.", "هر دو به وقت محلی جدید معلم منتقل می‌شوند."], ["Neither. Both stay at the same moment in time.", "هیچ‌کدام. هر دو در همان لحظه‌ی قبلی می‌مانند."], ["Free hours follow the teacher. The sold session stays put.", "ساعت‌های آزاد به وقت جدید معلم حساب می‌شوند. زمان جلسه‌ی فروخته‌شده عوض نمی‌شود."]],
+  ask: ["In a hall-booking product, a manager has declared open hours and already confirmed one rental. Then the hall changes timezone. What moves?",
+        "در یک محصول رزرو سالن، مدیر سالن ساعت‌های بازبودن را اعلام کرده و یک اجاره را هم تأیید کرده است. بعد منطقهٔ زمانی سالن عوض می‌شود. چه چیزی جابه‌جا می‌شود؟"],
+  opts: [["Both move to the hall’s new local time.", "هر دو به وقت محلی جدید سالن منتقل می‌شوند."], ["Neither. Both stay at the same moment in time.", "هیچ‌کدام. هر دو در همان لحظه‌ی قبلی می‌مانند."], ["Open hours follow the hall. The confirmed rental stays put.", "ساعت‌های بازبودن به وقت جدید سالن حساب می‌شوند. زمان اجارهٔ تأییدشده عوض نمی‌شود."]],
   mine: 2,
-  off: { 0: ["The student paid for a specific moment, and it would move.", "شاگرد برای زمان مشخصی پول داده است و آن زمان جابه‌جا می‌شد."], 1: ["“I work nine to five” means local time. The teacher’s working day would shift on their own clock.", "«از ۹ تا ۵ کار می‌کنم» یعنی به وقت محلی. با این انتخاب، ساعت کاری معلم به وقت خودش عوض می‌شد."] },
-  why: ["Declared hours mean “the hours I work”, so they follow the teacher. Sold time does not move, because a student paid for it. This is requirement `EDGE-3`. Its test file was created from the approved spec, so the requirement was fixed before anyone wrote the check.",
-        "ساعت اعلام‌شده یعنی «ساعت‌هایی که کار می‌کنم»، پس به وقت محلی معلم می‌ماند. زمان جلسه‌ی فروخته‌شده عوض نمی‌شود، چون شاگرد پولش را داده است. این الزام `EDGE-3` است. فایل تستش از روی سند تأییدشده ساخته شده، پس متن الزام پیش از نوشتن خود تست قطعی بوده است."],
+  off: { 0: ["The renter paid for a specific moment, and it would move.", "مستأجر برای زمان مشخصی پول داده است و آن زمان جابه‌جا می‌شد."], 1: ["“Open nine to five” means local time. The hall’s day would shift on its own clock.", "«۹ تا ۵ باز است» یعنی به وقت محلی. با این انتخاب، ساعت کاری سالن به وقت خودش عوض می‌شد."] },
+  why: ["Declared hours mean “the hours we are open”, so they follow the hall. Confirmed time does not move, because a renter paid for it. This is requirement `RM-3` in a reconstructed example: invented product, invented IDs. Its test file is created from the approved spec, so the requirement is fixed before anyone writes the check.",
+        "ساعت اعلام‌شده یعنی «ساعت‌هایی که باز هستیم»، پس به وقت محلی سالن می‌ماند. زمان اجارهٔ تأییدشده عوض نمی‌شود، چون مستأجر پولش را داده است. این الزام `RM-3` در یک نمونهٔ بازسازی‌شده است: محصول و شناسه‌ها ساختگی‌اند. فایل تستش از روی سند تأییدشده ساخته می‌شود، پس متن الزام پیش از نوشتن خود تست قطعی است."],
   deep: () => block(["How a requirement becomes a test", "یک الزام چطور به تست تبدیل می‌شود"], tabs("test", [
-      [["The rule", "قاعده"], para(["`EDGE-2`: a free range shorter than the session offers no start time. A thirty-minute range cannot host a fifty-minute session.", "`EDGE-2`: اگر بازه‌ی آزاد از جلسه کوتاه‌تر باشد، هیچ ساعت شروعی پیشنهاد نمی‌شود. جلسه‌ی پنجاه‌دقیقه‌ای در بازه‌ی سی‌دقیقه‌ای جا نمی‌شود."])],
+      [["The rule", "قاعده"], para(["`RM-2`: an open window shorter than the rental offers no start time. A sixty-minute window cannot host a ninety-minute rental.", "`RM-2`: اگر بازهٔ بازبودن از مدت اجاره کوتاه‌تر باشد، هیچ ساعت شروعی پیشنهاد نمی‌شود. اجارهٔ نودوقیقه‌ای در بازهٔ شصت‌دقیقه‌ای جا نمی‌شود."])],
       [["At approval", "هنگام تأیید"], pre(`// Requirement text transcribed from the approved spec.
 // Filling this in: take HOW from the code, never WHAT.
 
-test.fixme("EDGE-3: a timezone change leaves declared
-  clock times and every confirmed session's stored
-  instant unchanged", async () => {});`) + para(["A skeleton: the requirement is fixed, the check is not written yet.", "اسکلت تست: متن الزام قطعی است و خود بررسی هنوز نوشته نشده."])],
-      [["After delivery", "پس از تحویل"], pre(`// Thirty minutes declared, fifty minutes requested
-putWeekly(request, teacher.token,
-  [{ weekday, slots: [{ from: '09:00', to: '09:30' }] }])
+test.fixme("RM-3: a timezone change keeps open hours
+  as clock times and every confirmed rental
+  at its stored instant", async () => {});`) + para(["A skeleton: the requirement is fixed, the check is not written yet.", "اسکلت تست: متن الزام قطعی است و خود بررسی هنوز نوشته نشده."])],
+      [["After delivery", "پس از تحویل"], pre(`// Sixty minutes open, ninety minutes requested
+api.setOpenWindow(request,
+  { hall: 'H1', date, from: '09:00', to: '10:00' })
 
-getBookableAvailability(request, student, teacher.userId,
-  { from: date, to: date, durationMinutes: 50 })
+api.getStartTimes(request,
+  { hall: 'H1', date, minutes: 90 })
 
-expect(day?.bookableStartTimes ?? []).toEqual([]);`) + para(["The core of the filled `EDGE-2` test, shortened.", "بخش اصلی تست تکمیل‌شده‌ی `EDGE-2`، به‌صورت خلاصه."])]]))
+expect(offers.startTimes).toEqual([]);`) + para(["The core of the filled `RM-2` test, reconstructed with an invented product.", "بخش اصلی تست تکمیل‌شدهٔ `RM-2`، بازسازی‌شده با یک محصول ساختگی."])]]))
     + block(["A spec is approved only when", "سند مشخصات فقط وقتی تأیید می‌شود که"], bullets([
       ["Every requirement has exactly one row in the contract ledger, checked by a script.", "هر الزام دقیقاً یک ردیف در جدول تعهدها داشته باشد. این را یک اسکریپت بررسی می‌کند."],
       ["No open question blocks a criterion.", "هیچ معیاری معطل یک سؤال باز نباشد."],
@@ -480,7 +480,7 @@ expect(day?.bookableStartTimes ?? []).toEqual([]);`) + para(["The core of the fi
       ["The test environment and accounts are named.", "محیط و حساب‌های تست مشخص شده باشند."],
       ["Each excluded item says ruled out, owned elsewhere or deferred.", "برای هر مورد بیرون از محدوده نوشته شده باشد که رد شده، جای دیگری ثبت شده یا به بعد افتاده است."]]))
     + para(["If the test and the code disagree, that is a finding. Nobody edits the test to make it pass.", "اگر تست و کد با هم نخوانند، این اختلاف به‌عنوان یافته ثبت می‌شود. کسی تست را عوض نمی‌کند تا قبول شود."]),
-  src: ["tests/README.md", "tests/availability/EDGE-2.spec.ts", "tests/availability/EDGE-3.spec.ts", "workflows/skill-spec-approve.md"] },
+  src: ["tests/README.md", "tests/hall-booking/RM-2.spec.ts", "tests/hall-booking/RM-3.spec.ts", "workflows/skill-spec-approve.md"] },
 
 { id: "acceptance", area: ["Acceptance", "پذیرش"],
   say: ["“Done” is a claim until someone runs a check.", "«انجام شد» تا وقتی کسی امتحانش نکرده، فقط یک ادعاست."],
@@ -598,8 +598,8 @@ const FILES = [
     ["decisions/ADR-026-settlement-never-refuses.md", ["One decision, with options and accepted costs", "یک تصمیم، با گزینه‌ها و هزینه‌های پذیرفته‌شده"]]]],
   [["Proving", "اثبات"], [
     ["tests/README.md", ["How a requirement becomes a test", "یک الزام چطور به تست تبدیل می‌شود"]],
-    ["tests/availability/EDGE-2.spec.ts", ["A filled test", "یک تست تکمیل‌شده"]],
-    ["tests/availability/EDGE-3.spec.ts", ["A skeleton, not yet filled", "اسکلت تستی که هنوز پر نشده"]]]],
+    ["tests/hall-booking/RM-2.spec.ts", ["A filled test", "یک تست تکمیل‌شده"]],
+    ["tests/hall-booking/RM-3.spec.ts", ["A skeleton, not yet filled", "اسکلت تستی که هنوز پر نشده"]]]],
   [["Working with agents", "کار با ایجنت‌ها"], [
     ["workflows/README.md", ["Workflows, principles and guard rails", "جریان‌های کار، اصول و محدودیت‌ها"]],
     ["workflows/operating-rules.md", ["Rules my agents load", "قاعده‌هایی که ایجنت‌هایم می‌خوانند"]],
@@ -722,6 +722,75 @@ const drawAllButton = () => { $("all").textContent = pick(opened.size === CASES.
 
 const samples=[
  [
+  "vision",
+  [
+   "Model evaluation",
+   "ارزیابی مدل"
+  ],
+  [
+   "What if the weaker model is good enough?",
+   "اگر مدل ضعیف‌تر برای این کار کافی باشد چه؟"
+  ],
+  [
+   "A candidate model answers image questions less accurately than the incumbent. In the product it only reads the image. A second model writes the answer. Which test should guide the decision?",
+   "مدل جدید در پاسخ مستقیم به سؤال‌های تصویری ضعیف‌تر است. در محصول فقط تصویر را می‌خواند و مدل دیگری پاسخ را می‌نویسد. کدام آزمون مبنای تصمیم باشد؟"
+  ],
+  [
+   [
+    "Trust direct answers",
+    "پاسخ مستقیم"
+   ],
+   [
+    "Choose by speed",
+    "سرعت مدل"
+   ],
+   [
+    "Test the reader inside the real pipeline",
+    "آزمون مدل تصویرخوان در مسیر واقعی"
+   ]
+  ],
+  2,
+  [
+   "That tests a skill the reader does not need in this workflow.",
+   "این آزمون توانایی‌ای را می‌سنجد که در این مسیر از مدل تصویرخوان نمی‌خواهیم."
+  ],
+  [
+   "A quick description that misses a key number can corrupt the final answer.",
+   "توصیف سریع تصویر اگر عدد مهمی را جا بیندازد، پاسخ نهایی را خراب می‌کند."
+  ],
+  [
+   "Keep the answer model fixed and change only the reader. Then a difference can only come from the reader.",
+   "مدل پاسخ‌دهنده را ثابت نگه می‌دارم و فقط تصویرخوان را عوض می‌کنم. پس هر تفاوتی فقط از تصویرخوان می‌آید."
+  ],
+  [
+   "I compared the same images and questions with the same answer model, changing only the reader. Both scored 24 of 25 on our small set. That justified a limited rollout: 20% of image traffic, then 60%, then 100%, with the paid model kept as a fallback. Paid API spend on that traffic fell to zero over the observed period.",
+   "تصویرها، سؤال‌ها و مدل پاسخ‌دهنده را ثابت نگه داشتم و فقط مدل تصویرخوان را تغییر دادم. در مجموعهٔ کوچک ما هر دو ۲۴ از ۲۵ درست پاسخ دادند. این نتیجه عرضهٔ محدود را توجیه کرد: ۲۰٪ ترافیک تصویری، بعد ۶۰٪، بعد ۱۰۰٪، با نگه‌داشتن مدل پولی به‌عنوان مسیر جایگزین. هزینهٔ API پولی روی این ترافیک در بازهٔ مشاهده‌شده به صفر رسید."
+  ],
+  [
+   "Rolled out",
+   "عرضه شد"
+  ],
+  [
+   "Most images were synthetic. I would check handwriting, multiple images and errors involving names or amounts before expanding coverage. A tie on this set cannot establish general equivalence, and zero spend is a fact about one observed period, not a guarantee.",
+   "بیشتر تصاویر ساختگی بودند. پیش از گسترش استفاده، دست‌خط، چند تصویر هم‌زمان و خطا در خواندن نام و مبلغ را بررسی می‌کنم. نتیجهٔ برابر در این آزمون کوچک برابری کلی دو مدل را ثابت نمی‌کند، و هزینهٔ صفر مربوط به یک بازهٔ مشاهده‌شده است، نه تضمین."
+  ]
+ ],
+ [
+  "disconnect",
+  ["Agent reliability","پایداری ایجنت"],
+  ["When a disconnected user shouldn't lose their work","وقتی کاربرِ قطع‌شده نباید کارش را از دست بدهد"],
+  ["About one in ten planned agent runs ended with no saved answer. Some were real errors. Some were users who lost signal or closed the tab while the agent was still working. What should a dropped connection do?","حدود یک از هر ده اجرای برنامه‌ریزی‌شدهٔ ایجنت بدون پاسخ ذخیره‌شده تمام می‌شد. بعضی خطای واقعی بودند و بعضی کاربرانی که سیگنال را از دست داده یا تب را بسته بودند، در حالی که ایجنت هنوز کار می‌کرد. قطع اتصال باید چه کند؟"],
+  [["Show an error and ask to resend","نمایش خطا و درخواست ارسال دوباره"],["Keep running; only Stop cancels","ادامهٔ اجرا؛ فقط توقف لغو می‌کند"],["Never allow cancel","هرگز لغو نشود"]],
+  1,
+  ["It is the cheapest to build, but the user pays again for work already done, and learns that leaving the page loses everything.","ساختنش ارزان‌تر است، اما کاربر دوباره برای کار انجام‌شده هزینه می‌دهد و یاد می‌گیرد خروج از صفحه همه‌چیز را از بین می‌برد."],
+  ["A lost connection is not an intent to stop. Pressing Stop is. Keeping them apart protects the user’s work and still respects a real cancel.","قطع اتصال یعنی تصمیم به توقف نیست؛ فشردن «توقف» است. جدا نگه‌داشتن این دو هم کار کاربر را حفظ می‌کند و هم لغو واقعی را محترم می‌شمارد."],
+  ["It spends money on work the user explicitly abandoned.","برای کاری که کاربر صریحاً رها کرده هزینه می‌کند."],
+  ["I found the problem in production data with an AI agent, noticed that users expected their answer to be waiting, and chose “a dropped connection continues, Stop cancels”. I rejected “show an error and ask to resend”. I wrote the acceptance scenarios, including that Stop is not recorded as a failure.","مسئله را با کمک یک ایجنت در داده‌های محصول پیدا کردم، دیدم کاربر انتظار دارد پاسخ منتظرش باشد، و «قطع اتصال ادامه می‌دهد، توقف لغو می‌کند» را انتخاب کردم. «نمایش خطا و ارسال دوباره» را رد کردم. سناریوهای پذیرش را نوشتم، از جمله اینکه توقف به‌عنوان شکست ثبت نشود."],
+  ["Implemented, not yet measured","پیاده‌سازی شد، هنوز اندازه‌گیری نشده"],
+  ["The one-in-ten figure mixes errors and disconnects, so the true disconnect share is smaller. I have no defensible after-number and do not claim one. I would compare runs with no saved answer, split by cause, before and after.","عدد «یک از ده» خطا و قطع اتصال را با هم شمرده، پس سهم واقعی قطع اتصال کمتر است. عدد بعد از تغییر ندارم و ادعایی نمی‌کنم. اجراهای بدون پاسخ را به تفکیک علت، قبل و بعد مقایسه می‌کنم."]
+ ],
+
+ [
   "recovery",
   [
    "Agent recovery",
@@ -776,60 +845,6 @@ const samples=[
   ]
  ],
  [
-  "vision",
-  [
-   "Model evaluation",
-   "ارزیابی مدل"
-  ],
-  [
-   "What if the weaker model is good enough?",
-   "اگر مدل ضعیف‌تر برای این کار کافی باشد چه؟"
-  ],
-  [
-   "A candidate model answers image questions less accurately than the incumbent. In the product it only reads the image. A second model writes the answer. Which test should guide the decision?",
-   "مدل جدید در پاسخ مستقیم به سؤال‌های تصویری ضعیف‌تر است. در محصول فقط تصویر را می‌خواند و مدل دیگری پاسخ را می‌نویسد. کدام آزمون مبنای تصمیم باشد؟"
-  ],
-  [
-   [
-    "Trust direct answers",
-    "پاسخ مستقیم"
-   ],
-   [
-    "Choose by speed",
-    "سرعت مدل"
-   ],
-   [
-    "Test both stages together",
-    "آزمون کل مسیر"
-   ]
-  ],
-  2,
-  [
-   "That tests a skill the reader does not need in this workflow.",
-   "این آزمون توانایی‌ای را می‌سنجد که در این مسیر از مدل تصویرخوان نمی‌خواهیم."
-  ],
-  [
-   "A quick description that misses a key number can corrupt the final answer.",
-   "توصیف سریع تصویر اگر عدد مهمی را جا بیندازد، پاسخ نهایی را خراب می‌کند."
-  ],
-  [
-   "The downstream model must stay fixed for a useful comparison.",
-   "برای مقایسهٔ معتبر باید مدل پاسخ‌دهنده را ثابت نگه داشت."
-  ],
-  [
-   "I compared the same images and questions with the same answer model, changing only the reader. The two configurations tied on our small set. That was enough to explore a limited rollout with a fallback.",
-   "تصویرها، سؤال‌ها و مدل پاسخ‌دهنده را ثابت نگه داشتم و فقط مدل تصویرخوان را تغییر دادم. در مجموعهٔ کوچک ما تعداد پاسخ‌های درست برابر شد. این نتیجه برای بررسی عرضهٔ محدود با مسیر جایگزین کافی بود."
-  ],
-  [
-   "Evaluation completed",
-   "ارزیابی انجام شد"
-  ],
-  [
-   "Most images were synthetic. I would check handwriting, multiple images and errors involving names or amounts before expanding coverage. A tie on this set cannot establish general equivalence.",
-   "بیشتر تصاویر ساختگی بودند. پیش از گسترش استفاده، دست‌خط، چند تصویر هم‌زمان و خطا در خواندن نام و مبلغ را بررسی می‌کنم. نتیجهٔ برابر در این آزمون کوچک برابری کلی دو مدل را ثابت نمی‌کند."
-  ]
- ],
- [
   "capacity",
   [
    "API pricing",
@@ -840,8 +855,8 @@ const samples=[
    "چه ظرفیتی را به مشتری قول می‌دهید؟"
   ],
   [
-   "A partner needs a quote. The servers sustain the highest tested rate, but some requests are rejected there. Traffic comes in bursts. What belongs in the pricing model?",
-   "یک شریک تجاری قیمت می‌خواهد. سرورها بالاترین نرخ آزموده‌شده را تحمل می‌کنند، اما در آن نرخ بعضی درخواست‌ها رد می‌شوند. ترافیک هم جهشی است. برای قیمت‌گذاری چه فرضی می‌گذارید؟"
+   "A partner needs a quote. The server sustains the highest tested rate, but some requests are rejected there. Traffic comes in bursts. What belongs in the pricing model?",
+   "یک شریک تجاری قیمت می‌خواهد. سرور بالاترین نرخ آزموده‌شده را تحمل می‌کند، اما در آن نرخ بعضی درخواست‌ها رد می‌شوند. ترافیک هم جهشی است. برای قیمت‌گذاری چه فرضی می‌گذارید؟"
   ],
   [
    [
@@ -871,16 +886,16 @@ const samples=[
    "میانگین، صف‌هایی را که هنگام جهش بار شکل می‌گیرند پنهان می‌کند."
   ],
   [
-   "I used AI tools to plan and analyse load tests. I recommended a lower sustained rate for pricing and checked how the pool recovered after spikes. Planning around the peak would have made the quote look cheaper while increasing the risk of rejected requests.",
-   "با کمک ابزارهای هوش مصنوعی آزمون‌های بار را طراحی و تحلیل کردم. برای قیمت‌گذاری نرخ پایدار پایین‌تری پیشنهاد دادم و بازیابی سرورها بعد از جهش بار را بررسی کردم. مبنا قرار دادن سقف ظرفیت، قیمت ظاهری را کم و احتمال رد شدن درخواست‌ها را زیاد می‌کرد."
+   "I used AI tools to plan and analyse load tests. I recommended a lower sustained rate for pricing and checked how the server recovered after spikes. Planning around the peak would have made the quote look cheaper while increasing the risk of rejected requests.",
+   "با کمک ابزارهای هوش مصنوعی آزمون‌های بار را طراحی و تحلیل کردم. برای قیمت‌گذاری نرخ پایدار پایین‌تری پیشنهاد دادم و بازیابی سرور بعد از جهش بار را بررسی کردم. مبنا قرار دادن سقف ظرفیت، قیمت ظاهری را کم و احتمال رد شدن درخواست‌ها را زیاد می‌کرد."
   ],
   [
    "Load tested",
    "آزمون بار انجام شد"
   ],
   [
-   "The replay used an existing workload. I would validate the partner’s request lengths and burst patterns before making a service commitment. The linked calculator example covers a separate single-server test.",
-   "در بازپخش از بار کاری موجود استفاده کردیم. پیش از تعهد به مشتری باید طول درخواست‌ها و الگوی جهش بار او را هم سنجید. نمونهٔ محاسبهٔ قیمت در سند پیوست به آزمونی جدا روی یک سرور مربوط است."
+   "The replay used an existing workload. I would validate the partner’s request lengths and burst patterns before making a service commitment. The linked calculator example uses the same single-server setup, with invented numbers.",
+   "در بازپخش از بار کاری موجود استفاده کردیم. پیش از تعهد به مشتری باید طول درخواست‌ها و الگوی جهش بار او را هم سنجید. نمونهٔ محاسبهٔ قیمت در سند پیوست از همین ساختار تک‌سروری با اعداد ساختگی استفاده می‌کند."
   ]
  ]
 ];
@@ -889,12 +904,12 @@ function spot(){
  const entry=samples.find(a=>location.hash.split(/[#/]/).includes(a[0]))||samples[0];
  const [key,topic,title,prompt,choices,mine,...items]=entry;
  const [a,b,c,why,status,limit]=items,choice=calls[key],hash=lang==='fa'?'#fa/':'#';
- const source=key==='capacity'?'initiatives/capacity-and-pricing.md':'README.md#'+key;
+ const source={vision:'evidence/vision-evaluation.md',disconnect:'evidence/disconnect-recovery.md',recovery:'evidence/slide-recovery.md',capacity:'initiatives/capacity-and-pricing.md'}[key];
  $('spot').innerHTML=`<div class="by">${pick(['Mohammad Hossein Ghotbi · Technical Product Manager','محمدحسین قطبی · مدیر محصول فنی'])}</div>
  <nav class="pills">${samples.map((z,i)=>`<a href="${hash+z[0]}" ${key===z[0]?'aria-current="page"':''}>${num(i+1)} · ${pick(z[1])}</a>`).join('')}</nav>
  <h1>${pick(title)}</h1><p class="ask">${pick(prompt)}</p>
  <div class="choices">${choices.map((o,i)=>`<button data-choice="${i}" aria-pressed="${choice===i}">${pick(o)}</button>`).join('')}</div>
- <div aria-live="polite">${choice===undefined?`<p class="mute">${pick(['Choose an option to compare it with my decision.','برای مقایسه با تصمیم من یک گزینه را انتخاب کنید.'])}</p>`:`<div class="ans"><p>${pick(items[choice])}</p><strong>${pick(['My choice','انتخاب من'])} · ${pick(choices[mine])}</strong><p>${pick(why)}</p><strong>${pick(status)}</strong><p>${pick(limit)}</p><a href="${REPO+source}">${pick(['Read the work sample','مطالعهٔ نمونه‌کار'])}</a></div>`}</div>
+ <div aria-live="polite">${choice===undefined?`<p class="mute">${pick(['Choose an option to compare it with my decision.','برای مقایسه با تصمیم من یک گزینه را انتخاب کنید.'])}</p>`:`<div class="ans"><p>${pick(items[choice])}</p><strong>${pick(['My choice','انتخاب من'])} · ${pick(choices[mine])}</strong><p>${pick(why)}</p><strong>${pick(status)}</strong><p>${pick(limit)}</p><a href="${REPO+source}">${pick(['See the evidence behind this status','شواهد پشت این وضعیت'])}</a></div>`}</div>
  <p class="tail">${pick(['I use Claude and Codex to investigate failures, prototype changes and test ideas with engineers. These cases are adapted from real work. Identifying details are omitted and example figures are illustrative.','برای بررسی خطا، ساخت نمونه و آزمودن ایده‌ها با تیم فنی از کلود و کدکس کمک می‌گیرم. این نمونه‌ها برگرفته از کار واقعی‌اند. جزئیات هویتی حذف شده‌اند و اعداد مثال‌ها فرضی‌اند.'])}</p>
  <div class="more"><a href="${hash+'billing'}">${pick(['Explore a billing decision','نمونهٔ تصمیم در صورتحساب'])}</a><a href="${hash+'system'}">${pick(['See the workflows','گردش کارها'])}</a><a href="${hash+'claims'}">${pick(['Try ten more decisions','ده تصمیم دیگر'])}</a></div>`;
  $('spot').onclick=e=>{const t=e.target.closest('[data-choice]');if(!t)return;calls[key]=+t.dataset.choice;spot();$('spot').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
