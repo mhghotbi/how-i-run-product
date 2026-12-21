@@ -1,6 +1,6 @@
 # Evidence: recovering an unfinished presentation
 
-Status: **Implemented and tested.** Reconstructed scenarios.
+Status: **Implemented and tested.** Reconstructed scenarios. Engineering built it; this page shows the behaviour, not who wrote which part.
 
 *A separate problem from [disconnected runs](disconnect-recovery.md): here the agent runs out of generation budget mid-deck.*
 

@@ -15,7 +15,9 @@ I run product work through written **skills**: step-by-step procedures an AI age
 
 ## The workflows
 
-These are patterns; not every product uses every step.
+These are patterns; not every product uses every step. Steps with their own page are linked above or in the [index](../README.md#behind-the-four-cases); the others are used but not published here.
+
+**Not everything takes the full path.** A bug, a copy change or a config change goes from intake straight to a one-day task. Specs and approval gates are for features that change money, permissions or behaviour customers rely on.
 
 | Workflow | Steps | What a person decides |
 |---|---|---|
@@ -28,7 +30,7 @@ These are patterns; not every product uses every step.
 | Discovery | competitor scan → market radar → opportunity brief | What becomes work |
 | Improving the setup | retro → writing for agents | Which rule changes |
 
-**Used, not just written.** One workspace logs skill runs: spec writer 33, rule intake 30, task writer 27, test writer 19, spec approval 11.
+**Used, not just written.** One workspace, a booking product's spec work, logs skill runs: spec writer 33, rule intake 30, task writer 27, test writer 19, spec approval 11. The investigation workspace keeps no such log, so those skills have no count here.
 
 ## Design principles
 
@@ -55,3 +57,5 @@ Instructions can be ignored, so some rules are enforced by code.
 **A check people bypass protects nothing.** Matters of taste, such as length limits, only warn: a blocking check that annoys gets switched off, and the important checks go with it.
 
 One safeguard is a procedure, not code: before a serious finding is reported, a second agent re-reads the code and answers confirmed, wrong, name-only or unsure.
+
+**When the agent is wrong anyway:** [a rate-limit wave misjudged](../evidence/agent-mistake-rate-limit.md), how it was caught, and the rule it produced.

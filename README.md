@@ -30,6 +30,8 @@ Turned down: choosing by direct-answer score. Not covered by the test set: handw
 
 **Implemented, early result** · [Evidence](evidence/disconnect-recovery.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#disconnect)
 
+**Found by** my [production investigation workflow](workflows/README.md#the-workflows) (scan → root cause → task).
+
 About one in ten planned agent runs ended with no saved answer, mixing real errors and dropped connections. I decided that a dropped connection continues the run and only Stop cancels it. I rejected "show an error and ask to resend". I set the acceptance target (under 2% within a week of release). Engineering shipped it with a different mechanism from my spec's; the rule held. A follow-up review found fewer runs ending with no saved answer. I have no figure to set against the 2% target, so I do not claim it was met.
 
 ### Recovering unfinished presentations (failure recovery)
@@ -42,6 +44,8 @@ A complex slide could exhaust the generation budget, and restarting the deck put
 
 ### Pricing a self-hosted LLM API (inference economics)
 
+**Method:** [load tests to a price](initiatives/capacity-and-pricing.md), pass rule written before the test.
+
 **Load tested** · [Method](initiatives/capacity-and-pricing.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#capacity)
 
 The API serves around 3 million requests a month. I shaped capacity planning and pricing for it. In load tests, the highest sustained rate included rejected requests. I recommended pricing below that ceiling with headroom, and checking recovery after bursts. A different partner traffic mix could change the answer. The [linked page](initiatives/capacity-and-pricing.md) is a separate single-server pricing exercise with invented numbers: it shows the method, not this pool test.
@@ -53,6 +57,7 @@ The cases above are the summary. The rest is the method behind them, in more det
 | Area | Read | What it shows | What is real |
 |---|---|---|---|
 | Agent workflows | [Workflows and guard rails](workflows/README.md) · [operating rules](workflows/operating-rules.md) | The written procedures my AI agents follow, who decides, and the guard rails that stop them | Real method; skills adapted |
+| When an agent got it wrong | [A rate-limit wave misjudged](evidence/agent-mistake-rate-limit.md) | The agent's wrong rating, how it was caught, the rule it produced, and a later lapse | Real case, sanitized |
 | Investigation and reporting | [Reporting system](reporting/README.md) | Production investigations, changelogs and dashboard checks, built with AI coding agents | Real system; every example entry invented |
 | Data product | [What people ask the assistant for](initiatives/conversation-analytics.md) | Sampled, weighted, versioned LLM labels | Real pipeline design; no figures shown |
 | Pricing method | [Capacity and pricing](initiatives/capacity-and-pricing.md) | From load tests to a price | Method real; a separate single-server exercise, numbers invented |
