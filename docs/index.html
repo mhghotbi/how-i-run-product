@@ -103,6 +103,8 @@ html[lang=fa] .decide{line-height:1.8}
 .skill dl{margin:6px 0 12px}
 .under{display:grid;grid-template-columns:3fr 2fr;gap:40px 56px;margin-top:48px}
 .under p{margin-top:12px;color:var(--mute);font-size:15px}
+#mistake{margin-top:44px;max-width:760px}
+#mistake p{margin:8px 0 10px}
 
 /* ledger */
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
@@ -238,6 +240,14 @@ footer a{font-weight:600}
 </header>
 <main class="wrap">
   <section id="spot"></section>
+  <section id="system">
+    <h2 data-i="sTitle"></h2>
+    <p class="facts" data-i="facts"></p>
+    <p class="key"><span><i class="k1"></i><span data-i="k1"></span></span><span><i class="k2"></i><span data-i="k2"></span></span><span data-i="k3"></span></p>
+    <div id="flows"></div>
+    <div class="under"><div id="guards"></div><div id="runs"></div></div>
+    <div id="mistake"></div>
+  </section>
   <div class="hero" id="billing">
     <h2 id="sentence"></h2>
     <div class="hidden">
@@ -246,13 +256,6 @@ footer a{font-weight:600}
     </div>
     <nav class="routes" id="routes"></nav>
   </div>
-  <section id="system">
-    <h2 data-i="sTitle"></h2>
-    <p class="facts" data-i="facts"></p>
-    <p class="key"><span><i class="k1"></i><span data-i="k1"></span></span><span><i class="k2"></i><span data-i="k2"></span></span><span data-i="k3"></span></p>
-    <div id="flows"></div>
-    <div class="under"><div id="guards"></div><div id="runs"></div></div>
-  </section>
   <section id="claims">
     <div class="head"><div><h2 data-i="cTitle"></h2><p class="sub" data-i="cSub"></p></div><button class="btn alt" id="all"></button></div>
     <div id="rows"></div>
@@ -278,7 +281,7 @@ const UI = {
   sTitle: ["The system behind my work", "سیستم کاری من"],
   k1: ["What a person decides", "تصمیم‌هایی که انسان می‌گیرد"],
   k2: ["Tap to see how it works", "برای دیدن جزئیات بزنید"],
-  k3: ["These are patterns. Not every product uses every step.", "این‌ها الگو هستند و همه‌ی قدم‌ها در همه‌ی محصول‌ها اجرا نمی‌شوند."],
+  k3: ["These are patterns. Not every product uses every step. Steps without a box are used but not published here. Small fixes skip the spec and go straight to a task.", "این‌ها الگو هستند و همه‌ی قدم‌ها در همه‌ی محصول‌ها اجرا نمی‌شوند. قدم‌های بدون کادر استفاده می‌شوند ولی اینجا منتشر نشده‌اند. اصلاح‌های کوچک بدون سند مشخصات مستقیم به تسک می‌رسند."],
   cTitle: ["Ten claims about my work. Check them.", "ده ادعا درباره‌ی کارم. خودتان بررسی کنید."],
   cSub: ["Each claim opens with a situation. Make your call, compare it with mine, then read the document behind it.",
          "هر ادعا با یک موقعیت شروع می‌شود. اول شما تصمیم بگیرید، بعد با تصمیم من مقایسه کنید و سندش را ببینید."],
@@ -603,6 +606,7 @@ const FILES = [
   [["Working with agents", "کار با ایجنت‌ها"], [
     ["workflows/README.md", ["Workflows, principles and guard rails", "جریان‌های کار، اصول و محدودیت‌ها"]],
     ["workflows/operating-rules.md", ["Rules my agents load", "قاعده‌هایی که ایجنت‌هایم می‌خوانند"]],
+    ["evidence/agent-mistake-rate-limit.md", ["When my investigation agent got it wrong", "وقتی ایجنت بررسی من اشتباه کرد"]],
     ["workflows/skill-intake.md", ["Skill: one door to the backlog", "دستورالعمل ورود ایده"]],
     ["workflows/skill-spec-approve.md", ["Skill: approval is a gate", "دستورالعمل تأیید مشخصات"]],
     ["workflows/skill-ac-check.md", ["Skill: don’t take “done” on trust", "دستورالعمل بررسی پذیرش"]]]],
@@ -682,6 +686,7 @@ function drawMap() {
   }).join("");
   $("guards").innerHTML = GUARDS();
   $("runs").innerHTML = RUNS();
+  $("mistake").innerHTML = MISTAKE();
 }
 const GUARDS = () => block(["Guard rails in code", "محدودیت‌هایی که کد اعمال می‌کند"], pairs([
       [["An agent edits a shared design file", "ایجنت فایل طراحی مشترک را ویرایش کند"], ["Its edit tools are blocked.", "ابزارهای ویرایشش بسته‌اند."]],
@@ -690,11 +695,13 @@ const GUARDS = () => block(["Guard rails in code", "محدودیت‌هایی ک
       [["A helper silently inherits the main model", "ایجنت کمکی بی‌خبر با مدل اصلی اجرا شود"], ["Blocked until a model is named.", "تا مدلش مشخص نشود، اجرا نمی‌شود."]],
       [["Rule files drift apart", "فایل‌های قاعده با هم ناهماهنگ شوند"], ["A check blocks the commit.", "یک بررسی خودکار جلوی کامیت را می‌گیرد."]]]))
     + para(["Checks on matters of taste only warn. A blocking check that annoys people gets switched off, and the important ones go with it.", "بررسی‌های سلیقه‌ای فقط هشدار می‌دهند. اگر بررسیِ آزاردهنده‌ای جلوی کار را بگیرد، آن را خاموش می‌کنند و بررسی‌های مهم هم همراهش خاموش می‌شوند."]);
-const RUNS = () => block(["Skill runs logged in one workspace", "تعداد اجرای ثبت‌شده در یک فضای کاری"], `<div class="runs">${[[["Spec writer", "نوشتن مشخصات"], 33], [["Rule intake", "ثبت قاعده"], 30], [["Task writer", "نوشتن تسک"], 27], [["Test writer", "نوشتن تست"], 19], [["Spec approval", "تأیید مشخصات"], 11]].map(([l, n]) => `<div><span>${x(l)}</span><i style="--n:${n}">${num(n)}</i></div>`).join("")}</div>`);
+const MISTAKE = () => block(["When my investigation agent got it wrong", "وقتی ایجنت بررسی من اشتباه کرد"], para(["A scan rated a wave of rejected requests as a possible outage, because every web visitor shared one logged identifier. I required a source check: traces showed one external client behind almost all of them, so it became a warning. The same day, “find who before rating” became a rule in the scan skill. Three weeks later a scan skipped it, which is why the rules that protect money, data and servers are enforced in code.", "یک اسکن موجی از درخواست‌های ردشده را احتمال قطعی سرویس ارزیابی کرد، چون همهٔ بازدیدکننده‌های وب یک شناسهٔ مشترک در لاگ داشتند. بررسی منبع را الزامی کردم: ردپاها نشان داد تقریباً همهٔ آن‌ها از یک کلاینت بیرونی آمده‌اند، پس به هشدار تبدیل شد. همان روز قاعدهٔ «اول منبع، بعد شدت» به دستورالعمل اسکن اضافه شد. سه هفته بعد یک اسکن آن را رعایت نکرد؛ به همین دلیل قاعده‌هایی که از پول، داده و سرورها محافظت می‌کنند با کد اعمال می‌شوند."]) + link("evidence/agent-mistake-rate-limit.md"));
+const RUNS = () => block(["Skill runs logged in the booking-product workspace", "تعداد اجرای ثبت‌شده در فضای کاری محصول رزرو"], `<div class="runs">${[[["Spec writer", "نوشتن مشخصات"], 33], [["Rule intake", "ثبت قاعده"], 30], [["Task writer", "نوشتن تسک"], 27], [["Test writer", "نوشتن تست"], 19], [["Spec approval", "تأیید مشخصات"], 11]].map(([l, n]) => `<div><span>${x(l)}</span><i style="--n:${n}">${num(n)}</i></div>`).join("")}</div>` + para(["Spec and test skills only. The investigation workspace keeps no such log.", "فقط دستورالعمل‌های مشخصات و تست. فضای کاری بررسی خطا چنین ثبتی ندارد."]));
 const drawRow = c => { $(c.id).innerHTML = rowHTML(c); };
 
 function drawScore() {
   const n = done().length, k = agreed(), all = n === CASES.length;
+  $("ticks").style.display = n ? "" : "none";
   $("tally").textContent = n ? (lang === "fa" ? `${num(n)} از ۱۰` : `${n} of 10`) : "";
   [...$("ticks").children].forEach((b, i) => {
     const c = CASES[i];
@@ -785,9 +792,9 @@ const samples=[
   ["It is the cheapest to build, but the user pays again for work already done, and learns that leaving the page loses everything.","ساختنش ارزان‌تر است، اما کاربر دوباره برای کار انجام‌شده هزینه می‌دهد و یاد می‌گیرد خروج از صفحه همه‌چیز را از بین می‌برد."],
   ["A lost connection is not an intent to stop. Pressing Stop is. Keeping them apart protects the user’s work and still respects a real cancel.","قطع اتصال یعنی تصمیم به توقف نیست؛ فشردن «توقف» است. جدا نگه‌داشتن این دو هم کار کاربر را حفظ می‌کند و هم لغو واقعی را محترم می‌شمارد."],
   ["That is the behaviour that lost the work. It treats a train tunnel as a decision to quit.","همین رفتار بود که کار را از بین می‌برد. رفتن قطار به تونل را تصمیم به انصراف حساب می‌کند."],
-  ["I found the problem in production data with AI tools. A user who loses signal mid-task expects the answer to be waiting on return, so I chose “a dropped connection continues, Stop cancels”. I rejected “show an error and ask to resend”. I set the acceptance target: runs with no saved answer fall from about one in ten to under 2% within a week of release. Engineering shipped it with a different mechanism from the one my spec proposed; the rule held.","مسئله را با کمک ابزارهای هوش مصنوعی در داده‌های محصول پیدا کردم. کاربری که وسط کار اتصالش قطع می‌شود انتظار دارد پاسخ منتظرش باشد، پس «قطع اتصال ادامه می‌دهد، توقف لغو می‌کند» را انتخاب کردم. «نمایش خطا و ارسال دوباره» را رد کردم. معیار پذیرش را تعیین کردم: اجراهای بدون پاسخ ذخیره‌شده در هفتهٔ بعد از انتشار از حدود یک در ده به زیر ۲٪ برسد. تیم فنی آن را با سازوکاری متفاوت از پیشنهاد سند من ساخت؛ قاعده همان ماند."],
-  ["Implemented, not yet measured","پیاده‌سازی شد، هنوز اندازه‌گیری نشده"],
-  ["The one-in-ten figure mixes errors and disconnects, so the true disconnect share is smaller. The after-number has not been measured against that target, so I do not claim one. I would compare runs with no saved answer, split by cause, before and after.","عدد «یک از ده» خطا و قطع اتصال را با هم شمرده، پس سهم واقعی قطع اتصال کمتر است. عدد بعد از تغییر هنوز با این معیار اندازه‌گیری نشده، پس ادعایی نمی‌کنم. اجراهای بدون پاسخ را به تفکیک علت، قبل و بعد مقایسه می‌کنم."]
+  ["My production investigation workflow (scan, root cause, task) found the problem. A user who loses signal mid-task expects the answer to be waiting on return, so I chose “a dropped connection continues, Stop cancels”. I rejected “show an error and ask to resend”. I set the acceptance target: runs with no saved answer fall from about one in ten to under 2% within a week of release. Engineering shipped it with a different mechanism from the one my spec proposed; the rule held.","گردش کار بررسی خطا در محیط عملیاتی (اسکن، ریشه‌یابی، تسک) این مسئله را پیدا کرد. کاربری که وسط کار اتصالش قطع می‌شود انتظار دارد پاسخ منتظرش باشد، پس «قطع اتصال ادامه می‌دهد، توقف لغو می‌کند» را انتخاب کردم. «نمایش خطا و ارسال دوباره» را رد کردم. معیار پذیرش را تعیین کردم: اجراهای بدون پاسخ ذخیره‌شده در هفتهٔ بعد از انتشار از حدود یک در ده به زیر ۲٪ برسد. تیم فنی آن را با سازوکاری متفاوت از پیشنهاد سند من ساخت؛ قاعده همان ماند."],
+  ["Implemented, early result","پیاده‌سازی شد، نتیجهٔ اولیه"],
+  ["The one-in-ten figure mixes errors and disconnects, so the true disconnect share is smaller. A follow-up review found fewer runs ending with no saved answer. I have no figure to set against that target, so I do not claim it was met. I would compare runs with no saved answer, split by cause, before and after.","عدد «یک از ده» خطا و قطع اتصال را با هم شمرده، پس سهم واقعی قطع اتصال کمتر است. بازبینی بعدی نشان داد اجراهای بدون پاسخ ذخیره‌شده کمتر شده‌اند، اما عددی برای مقایسه با آن معیار ندارم و نمی‌گویم محقق شده است. اجراهای بدون پاسخ را به تفکیک علت، قبل و بعد مقایسه می‌کنم."]
  ],
 
  [
@@ -832,8 +839,8 @@ const samples=[
    "توقف جلوی خروجی گمراه‌کننده را می‌گیرد، اما کار مفید را هم از بین می‌برد."
   ],
   [
-   "I worked on a recovery rule with AI coding tools. Retry the difficult slide on its own. If that fails, use its outline for a simpler slide and record the fallback. A temporary service issue can justify another try. An exhausted budget cannot.",
-   "با کمک ابزارهای کدنویسی هوش مصنوعی روی قاعدهٔ بازیابی کار کردم. فقط همان اسلاید را دوباره می‌سازیم. اگر نشد، نسخه‌ای ساده‌تر از روی طرح اولیه می‌سازیم و این اتفاق را ثبت می‌کنیم. اختلال موقت سرویس می‌تواند دلیل تلاش دوباره باشد، اما وقتی بودجه تمام شده، تکرار بی‌فایده است."
+   "The recovery rule, built by engineering: retry the difficult slide on its own. If that fails, use its outline for a simpler slide and record the fallback. A temporary service issue can justify another try. An exhausted budget cannot.",
+   "قاعدهٔ بازیابی، که تیم فنی ساخت: فقط همان اسلاید را دوباره می‌سازیم. اگر نشد، نسخه‌ای ساده‌تر از روی طرح اولیه می‌سازیم و این اتفاق را ثبت می‌کنیم. اختلال موقت سرویس می‌تواند دلیل تلاش دوباره باشد، اما وقتی بودجه تمام شده، تکرار بی‌فایده است."
   ],
   [
    "Implemented and tested",

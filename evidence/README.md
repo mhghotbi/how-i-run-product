@@ -7,6 +7,7 @@ Each status on the site (*Evaluation completed*, *Rolled out*, *Load tested*, *I
 | Case | Status | Evidence |
 |---|---|---|
 | Replacing a paid vision model | Rolled out | [vision-evaluation.md](vision-evaluation.md) |
-| Recovering disconnected agent runs | Implemented, not yet measured | [disconnect-recovery.md](disconnect-recovery.md) |
+| Recovering disconnected agent runs | Implemented, early result | [disconnect-recovery.md](disconnect-recovery.md) |
 | Recovering unfinished presentations | Implemented and tested | [slide-recovery.md](slide-recovery.md) |
+| When my investigation agent got it wrong | Real case, sanitized | [agent-mistake-rate-limit.md](agent-mistake-rate-limit.md) |
 | Pricing a self-hosted LLM API | Load tested | [Pricing method](../initiatives/capacity-and-pricing.md): a separate single-server exercise with invented numbers. The pool load test itself is not published. |
