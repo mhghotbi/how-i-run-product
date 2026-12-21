@@ -1,6 +1,6 @@
 # Evidence: a disconnected user should not lose their work
 
-Status: **Implemented. No after-measurement yet.** The one-in-ten figure is from the work; the scenarios are reconstructed.
+Status: **Implemented. Early result: fewer lost runs; target not measured.** The one-in-ten figure is from the work; the scenarios are reconstructed.
 
 *A separate problem from [unfinished presentations](slide-recovery.md): there the agent runs out of budget; here the user's connection drops.*
 
@@ -39,4 +39,4 @@ Engineering shipped the behaviour with a different mechanism from the one my spe
 
 ## Unknown
 
-How many of the lost runs this recovers. The after-number has not been measured against the target, so I do not publish one. What I would watch: runs with no saved answer, split by cause, before and after.
+How many of the lost runs this recovers. A follow-up review found fewer runs ending with no saved answer, but I have no figure to set against the target, so I do not publish one or claim it was met. What I would watch: runs with no saved answer, split by cause, before and after.

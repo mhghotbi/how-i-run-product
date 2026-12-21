@@ -28,9 +28,9 @@ Turned down: choosing by direct-answer score. Not covered by the test set: handw
 
 ### When a disconnected user shouldn't lose their work (failure recovery)
 
-**Implemented, not yet measured** · [Evidence](evidence/disconnect-recovery.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#disconnect)
+**Implemented, early result** · [Evidence](evidence/disconnect-recovery.md) · [Make the call](https://mhghotbi.github.io/how-i-run-product/#disconnect)
 
-About one in ten planned agent runs ended with no saved answer, mixing real errors and dropped connections. I decided that a dropped connection continues the run and only Stop cancels it. I rejected "show an error and ask to resend". I set the acceptance target (under 2% within a week of release). Engineering shipped it with a different mechanism from my spec's; the rule held. The after-number has not been measured against the target, so I do not claim one.
+About one in ten planned agent runs ended with no saved answer, mixing real errors and dropped connections. I decided that a dropped connection continues the run and only Stop cancels it. I rejected "show an error and ask to resend". I set the acceptance target (under 2% within a week of release). Engineering shipped it with a different mechanism from my spec's; the rule held. A follow-up review found fewer runs ending with no saved answer. I have no figure to set against the 2% target, so I do not claim it was met.
 
 ### Recovering unfinished presentations (failure recovery)
 
