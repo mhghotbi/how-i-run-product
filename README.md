@@ -46,36 +46,22 @@ A complex slide could exhaust the generation budget, and restarting the deck put
 
 The API serves around 3 million requests a month. I shaped capacity planning and pricing for it. In load tests, the highest sustained rate included rejected requests. I recommended pricing below that ceiling with headroom, and checking recovery after bursts. A different partner traffic mix could change the answer. The [linked page](initiatives/capacity-and-pricing.md) is a separate single-server pricing exercise with invented numbers: it shows the method, not this pool test.
 
-## Billing and delivery
+## Behind the four cases
 
-[Explore a negotiated discount](https://mhghotbi.github.io/how-i-run-product/#billing) · [See the workflows](https://mhghotbi.github.io/how-i-run-product/#system) · [Try ten more decisions](https://mhghotbi.github.io/how-i-run-product/#claims)
+The cases above are the summary. The rest is the method behind them, in more detail. The last column says how much of each page is real.
 
-```mermaid
-flowchart LR
-    B[Intake<br/>search the code first] --> C[Spec<br/>rules with reasons]
-    C --> D[Approval<br/>my call]
-    D --> E[Tests<br/>before the code]
-    E --> F[Acceptance<br/>evidence, not trust]
-```
+| Area | Read | What it shows | What is real |
+|---|---|---|---|
+| Agent workflows | [Workflows and guard rails](workflows/README.md) · [operating rules](workflows/operating-rules.md) | The written procedures my AI agents follow, who decides, and the guard rails that stop them | Real method; skills adapted |
+| Investigation and reporting | [Reporting system](reporting/README.md) | Production investigations, changelogs and dashboard checks, built with AI coding agents | Real system; every example entry invented |
+| Data product | [What people ask the assistant for](initiatives/conversation-analytics.md) | Sampled, weighted, versioned LLM labels | Real pipeline design; no figures shown |
+| Pricing method | [Capacity and pricing](initiatives/capacity-and-pricing.md) | From load tests to a price | Method real; a separate single-server exercise, numbers invented |
+| Model adoption | [Adoption gate for a new model](initiatives/decision-model-gate.md) | Replace nothing until it proves itself | A proposal that was not pursued |
+| Specs and billing | [Spec B4](specs/B4-negotiated-usage-discount.md) · [ADR-6](decisions/ADR-6-settlement-never-refuses.md) · [roadmap](roadmap.md) | One feature from rule to acceptance criteria, and the standing rule it had to respect | Adapted from a real feature; IDs renumbered, numbers invented |
+| Tests | [Acceptance tests](tests/README.md) | How a requirement becomes a test | Method real; the example is an invented hall-booking product |
+| Experiments and planning | [First message experiment](initiatives/first-message-experiment.md) · [half-year roadmap](initiatives/technical-roadmap.md) | Goal, bet, story, measured result; outcomes with stop criteria | Structure real; values invented |
 
-## Where to start
-
-| If you have | Read | You will see |
-|---|---|---|
-| 30 seconds | [Five habits](#five-habits), below | How I work, in five sentences |
-| 2 minutes | [Spec B4: a negotiated discount](specs/B4-negotiated-usage-discount.md#a-grants-life-in-five-moments) | One feature in five moments, then its rules, acceptance criteria and key decisions by review round |
-| 5 minutes | [Workflows and agent skills](workflows/README.md) | The written procedures my AI agents follow, and the guard rails that stop them |
-| 10 minutes | [The reporting system](reporting/README.md) | A portal I designed so people look instead of asking |
-
-## Follow one thread
-
-| | Step | What it shows |
-|---|---|---|
-| 1 | [Feature spec B4](specs/B4-negotiated-usage-discount.md) | The shape, a worked example, rules with their reasons, acceptance criteria (AC), and each decision by review round |
-| 2 | [Decision ADR-6](decisions/ADR-6-settlement-never-refuses.md) | A standing rule the feature had to respect |
-| 3 | [Roadmap](roadmap.md) | The outcome the work serves (goal M2) |
-
-**And see rules become tests** in another product: [acceptance tests](tests/README.md), reconstructed with an invented booking product.
+Interactive versions, in English and Persian: [billing walkthrough](https://mhghotbi.github.io/how-i-run-product/#billing) · [workflow map](https://mhghotbi.github.io/how-i-run-product/#system) · [ten more decisions](https://mhghotbi.github.io/how-i-run-product/#claims)
 
 ## Five habits
 
@@ -86,27 +72,6 @@ flowchart LR
 | **3** | **The roadmap is a list of outcomes.** | Each row says what must become true for the customer, not which features ship. Adding work means writing down its cost. → [roadmap](roadmap.md) |
 | **4** | **Acceptance tests belong to the product side.** | Skeletons are written from the approved criteria, not from the code. The code may decide *how* a test checks, never *what*. → [tests](tests/README.md) |
 | **5** | **Every number says what it means, where it comes from, and when it was last checked.** | Metric promises live in a registry and are never deleted. A number with no trustworthy source is shown as missing, not estimated. → [example](initiatives/first-message-experiment.md) |
-
-## The reporting system
-
-An internal reporting site I designed and run, built with AI coding agents. Leadership, product and developers each find their own view.
-
-| Report | The question it answers |
-|---|---|
-| [System health](reporting/system-health.md) | What went wrong in production, and who is hurt? |
-| [Changelogs](reporting/changelogs.md) | What really shipped, told four ways |
-| [Monitoring watch](reporting/monitoring-watch.md) | Can we still trust our dashboards? |
-| [Opportunity briefs](reporting/opportunity-briefs.md) | What should we work on that nobody has asked for? |
-
-## Initiatives
-
-| Initiative | The idea |
-|---|---|
-| [Capacity and pricing](initiatives/capacity-and-pricing.md) | From load tests to a price |
-| [What people ask the assistant for](initiatives/conversation-analytics.md) | A data product: sampled, weighted, versioned LLM labels |
-| [First message in partner apps](initiatives/first-message-experiment.md) | Goal → bet → story → experiment |
-| [Adoption gate for a new model](initiatives/decision-model-gate.md) | Replace nothing until it proves itself |
-| [Half-year technical roadmap](initiatives/technical-roadmap.md) | Outcomes, evidence, and when to stop |
 
 ---
 
